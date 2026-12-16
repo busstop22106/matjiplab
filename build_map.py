@@ -6,7 +6,7 @@ Re-run after extraction completes and matching is regenerated to refresh the map
 UX: full-bleed map, floating search + region dropdown, viewport-based markers
 (top 100 by recommender count, clustered), card popup on marker click.
 """
-import json, sys, collections, pathlib, html as htmlmod, re, urllib.request, math
+import base64, json, sys, collections, pathlib, html as htmlmod, re, urllib.request, math
 
 ROOT = pathlib.Path(__file__).parent
 out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else ROOT / 'map.html'
@@ -77,6 +77,8 @@ for bid, group in by.items():
         'quotes': quotes[:3],
         'category': s.get('indsSclsNm') or s.get('indsMclsNm') or '',
         'sido': s['ctprvnNm'], 'sigungu': s['signguNm'],
+        'dong': ' '.join(x for x in dict.fromkeys(
+            [s.get('adongNm') or '', s.get('ldongNm') or '']) if x),
         'address': s['rdnmAdr'] or s['lnoAdr'],
         'lat': s['lat'], 'lon': s['lon'],
     })
@@ -108,11 +110,6 @@ note_html = (f'<span class="note" id="note">{htmlmod.escape(note)}</span>' if no
 VENDOR = {
     'leaflet.js': 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
     'leaflet.css': 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
-    # MapLibre GL + Leaflet 플러그인: OpenFreeMap 벡터 지도 배경용.
-    # 라이브러리는 인라인하고 스타일/타일 JSON만 네트워크에서 로드한다.
-    'maplibre-gl.js': 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
-    'maplibre-gl.css': 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
-    'leaflet-maplibre-gl.js': 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js',
     'markercluster.js': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js',
     'MarkerCluster.css': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',
     'MarkerCluster.Default.css': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css',
@@ -303,9 +300,10 @@ note_html = (f'<span class="note" id="note">{htmlmod.escape(note)}</span>' if no
              else '<span class="note" id="note" hidden></span>')
 
 template = (ROOT / 'map_template.html').read_text(encoding='utf-8')
-page = (template.replace('__MAPLIBRE_CSS__', vendor_text['maplibre-gl.css'])
-            .replace('__MAPLIBRE_JS__', vendor_text['maplibre-gl.js'])
-            .replace('__LEAFLET_MAPLIBRE_JS__', vendor_text['leaflet-maplibre-gl.js'])
+logo_b64 = base64.b64encode((ROOT/'vendor'/'daetganjip-logo.png').read_bytes()).decode()
+favicon_b64 = base64.b64encode((ROOT/'vendor'/'daetganjip-favicon.png').read_bytes()).decode()
+page = (template.replace('__LOGO_B64__', logo_b64)
+            .replace('__FAVICON_B64__', favicon_b64)
             .replace('__LEAFLET_CSS__', leaflet_css)
             .replace('__CLUSTER_CSS__', vendor_text['MarkerCluster.css'])
             .replace('__CLUSTER_DEFAULT_CSS__', vendor_text['MarkerCluster.Default.css'])
