@@ -1,0 +1,8 @@
+__pycache__/
+data/comments/
+data/sbiz_cache/
+data/*.log
+data/extracted.jsonl
+data/filtered.jsonl
+data/candidates.jsonl
+data/places_sbiz.jsonl
