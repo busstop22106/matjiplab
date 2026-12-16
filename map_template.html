@@ -97,6 +97,8 @@ html[data-theme="dark"] .pin.sel{background:#fff;color:#0F172A}
 .panel-head{flex:none;padding:16px 20px 0}
 .grabber{display:none}
 .brand{display:flex;align-items:center;gap:10px}
+.brand-home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;cursor:pointer;border-radius:12px}
+.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .brand-mark{width:36px;height:36px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;
   background:linear-gradient(135deg,#0F172A,#1E3A5F);color:#FACC15;font-size:17px;font-weight:800;box-shadow:var(--shadow-sm)}
 .brand h1{font-size:17px;font-weight:800;line-height:1.2;margin:0}
@@ -316,11 +318,13 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   <button class="grabber" id="grabber" aria-label="목록 펼치기/접기"><i></i></button>
   <div class="panel-head">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true">맛</div>
-      <div>
-        <h1>맛집연구소</h1>
-        <div class="sub">또간집 댓글 맛집 지도 · 추천 __TOTAL__곳</div>
-      </div>
+      <a class="brand-home" href="/" aria-label="맛집연구소 홈으로 이동">
+        <div class="brand-mark" aria-hidden="true">맛</div>
+        <div>
+          <h1>맛집연구소</h1>
+          <div class="sub">또간집 댓글 맛집 지도 · 추천 __TOTAL__곳</div>
+        </div>
+      </a>
       <div class="head-actions">
         <button class="icon-btn" id="themeBtn" title="다크 모드" aria-label="다크 모드 전환">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
