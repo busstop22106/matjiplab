@@ -108,6 +108,11 @@ note_html = (f'<span class="note" id="note">{htmlmod.escape(note)}</span>' if no
 VENDOR = {
     'leaflet.js': 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
     'leaflet.css': 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css',
+    # MapLibre GL + Leaflet 플러그인: OpenFreeMap 벡터 지도 배경용.
+    # 라이브러리는 인라인하고 스타일/타일 JSON만 네트워크에서 로드한다.
+    'maplibre-gl.js': 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js',
+    'maplibre-gl.css': 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css',
+    'leaflet-maplibre-gl.js': 'https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js',
     'markercluster.js': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js',
     'MarkerCluster.css': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css',
     'MarkerCluster.Default.css': 'https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css',
@@ -298,7 +303,10 @@ note_html = (f'<span class="note" id="note">{htmlmod.escape(note)}</span>' if no
              else '<span class="note" id="note" hidden></span>')
 
 template = (ROOT / 'map_template.html').read_text(encoding='utf-8')
-page = (template.replace('__LEAFLET_CSS__', leaflet_css)
+page = (template.replace('__MAPLIBRE_CSS__', vendor_text['maplibre-gl.css'])
+            .replace('__MAPLIBRE_JS__', vendor_text['maplibre-gl.js'])
+            .replace('__LEAFLET_MAPLIBRE_JS__', vendor_text['leaflet-maplibre-gl.js'])
+            .replace('__LEAFLET_CSS__', leaflet_css)
             .replace('__CLUSTER_CSS__', vendor_text['MarkerCluster.css'])
             .replace('__CLUSTER_DEFAULT_CSS__', vendor_text['MarkerCluster.Default.css'])
             .replace('__LEAFLET_JS__', vendor_text['leaflet.js'])

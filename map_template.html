@@ -13,6 +13,7 @@
 <meta name="twitter:description" content="댓글에서 직접 추천한 맛집 2,095곳, 추천자 수 랭킹과 지도로 한눈에.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232563EB' d='M50 5a32 32 0 0 0-32 32c0 24 32 58 32 58s32-34 32-58A32 32 0 0 0 50 5z'/%3E%3Ccircle cx='50' cy='37' r='13' fill='white'/%3E%3C/svg%3E">
 <style>__LEAFLET_CSS__</style>
+<style>__MAPLIBRE_CSS__</style>
 <style>__CLUSTER_CSS__</style>
 <style>__CLUSTER_DEFAULT_CSS__</style>
 <style>
@@ -62,8 +63,9 @@ html[data-theme="dark"] .muni-label{color:#7C8DA6}
   color:var(--body)!important;background:var(--surface)!important;border:none!important}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.72)!important;color:#64748B}
 html[data-theme="dark"] .leaflet-control-attribution{background:rgba(11,18,32,.72)!important}
-/* 다크 모드: OSM 타일을 CSS 필터로 어둡게 (키 필요한 다크 타일 소스 대신) */
-html[data-theme="dark"] .osm-tiles{filter:invert(90%) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.65)}
+/* OpenFreeMap 벡터 지도 (MapLibre GL, Leaflet 안에 레이어로) */
+.maplibregl-canvas{outline:none}
+.maplibregl-ctrl-attrib{display:none}
 
 /* 마커: Airbnb 가격 핀처럼 숫자 알약 */
 .pin{width:max-content;display:flex;align-items:center;gap:3px;justify-content:center;height:30px;padding:0 10px;border-radius:999px;
@@ -391,6 +393,8 @@ window.addEventListener('unhandledrejection',function(e){
 });
 </script>
 <script>__LEAFLET_JS__</script>
+<script>__MAPLIBRE_JS__</script>
+<script>__LEAFLET_MAPLIBRE_JS__</script>
 <script>__CLUSTER_JS__</script>
 <script>
 const PLACES=__DATA__;
@@ -428,7 +432,7 @@ if(typeof L==='undefined'){
 
 /* ---------- 지도 ---------- */
 const KOREA={center:[36.45,127.85],zoom:7};
-const map=L.map('map',{zoomControl:false,zoomSnap:.5,zoomDelta:.5,
+const map=L.map('map',{zoomControl:false,zoomSnap:.5,zoomDelta:.5,maxZoom:19,
   wheelPxPerZoomLevel:90}).setView(KOREA.center,isMobile()?6.5:KOREA.zoom);
 L.control.zoom({position:'bottomright'}).addTo(map);
 map.attributionControl.addAttribution('행정구역 경계 © 통계청');
@@ -487,29 +491,48 @@ function refreshLabels(){
 }
 refreshLabels();
 
-/* 타일: OpenStreetMap 표준 타일 (키 불필요). 다크 모드는 CSS 필터로 처리.
-   CARTO basemaps는 API 키를 요구해 워터마크가 찍히므로 쓰지 않는다.
-   타일 실패 시 행정구역 벡터 배경 유지 */
-let tileLayer=null,tileErrors=0,tileNoticeShown=false;
-function setTiles(){
-  if(tileLayer){map.removeLayer(tileLayer);tileLayer=null;}
-  tileErrors=0;
-  tileLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-    {attribution:'© OpenStreetMap contributors',maxZoom:19,className:'osm-tiles'});
-  tileLayer.on('tileload',()=>{
-    if(!tilesLoaded){tilesLoaded=true;labelLayer.eachLayer(m=>m.setOpacity(0));}
-  });
-  tileLayer.on('tileerror',()=>{
-    if(++tileErrors>=6)tileFailNotice();
-  });
-  tileLayer.addTo(map);
-}
-function tileFailNotice(){
-  if(tileNoticeShown)return;tileNoticeShown=true;
+/* 배경 지도: OpenFreeMap 벡터 타일 (API 키·가입·사용량 제한 없음, 상업 사용 가능).
+   MapLibre GL을 leaflet-maplibre-gl 플러그인으로 Leaflet 레이어 안에 넣어
+   기존 마커/클러스터/리스트 연동을 그대로 유지한다.
+   라이트=Positron(연한 회색 미니멀이라 추천 핀이 도드라짐), 다크=Dark.
+   스타일/타일 로드 실패 시 행정구역 벡터 배경이 그대로 보인다. */
+const GL_STYLES={
+  light:'https://tiles.openfreemap.org/styles/positron',
+  dark:'https://tiles.openfreemap.org/styles/dark'
+};
+let glLayer=null,glMap=null,glErrors=0,glNoticeShown=false;
+map.attributionControl.addAttribution(
+  '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> '+
+  '© <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> '+
+  '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors');
+function glFailNotice(){
+  if(glNoticeShown||tilesLoaded)return;glNoticeShown=true;
   toast('지도 타일을 불러오지 못해 행정구역 배경으로 표시 중이에요.');
 }
-setTiles();
-window.__onTheme=t=>{styleBoundaries(t==='dark');setTiles();};
+function setGlStyle(theme){
+  const style=GL_STYLES[theme]||GL_STYLES.light;
+  if(glMap){glMap.setStyle(style);return;}
+  if(typeof L.maplibreGL!=='function'||typeof maplibregl==='undefined'){
+    glFailNotice();return;
+  }
+  try{
+    glLayer=L.maplibreGL({style,interactive:false,attributionControl:false});
+    glLayer.addTo(map);
+    glMap=glLayer.getMaplibreMap();
+  }catch(e){glLayer=null;glMap=null;glFailNotice();return;}
+  glMap.on('style.load',()=>{
+    tilesLoaded=true;
+    labelLayer.eachLayer(m=>m.setOpacity(0));
+  });
+  glMap.on('error',e=>{
+    /* 개별 타일/글리프 오류는 무시하고, 스타일 자체가 안 뜬 경우만 안내 */
+    if(++glErrors>=6)glFailNotice();
+  });
+  /* 네트워크 차단 등으로 스타일이 영영 안 오면 폴백 안내 */
+  setTimeout(glFailNotice,9000);
+}
+setGlStyle(document.documentElement.dataset.theme);
+window.__onTheme=t=>{styleBoundaries(t==='dark');setGlStyle(t);};
 
 /* ---------- 상태 ---------- */
 const state={sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,
