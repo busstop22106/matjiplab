@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="댓간집 · 또간집 댓글 맛집 지도">
+  <rect width="1200" height="630" fill="#14594a"/>
+  <g font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR','Nanum Gothic',sans-serif">
+    <!-- 로고: 초록 테두리 박스 3개 + 빨간 글자 -->
+    <g>
+      <rect x="255" y="82" width="690" height="252" fill="#0e4a3d"/>
+      <rect x="267" y="94" width="214" height="228" fill="#f7f5ee"/>
+      <rect x="493" y="94" width="214" height="228" fill="#f7f5ee"/>
+      <rect x="719" y="94" width="214" height="228" fill="#f7f5ee"/>
+      <g fill="#c62f1d" font-size="168" font-weight="900" text-anchor="middle">
+        <text x="374" y="272">댓</text>
+        <text x="600" y="272">간</text>
+        <text x="826" y="272">집</text>
+      </g>
+    </g>
+    <!-- 부제 -->
+    <text x="600" y="440" fill="#ffffff" font-size="64" font-weight="800" text-anchor="middle" letter-spacing="-1">또간집 댓글 맛집 지도</text>
+    <text x="600" y="500" fill="#d8e8e1" font-size="36" font-weight="400" text-anchor="middle">댓글 40,522개 분석 · 맛집 2,095곳</text>
+    <rect x="566" y="528" width="68" height="9" rx="4.5" fill="#c62f1d"/>
+  </g>
+</svg>
