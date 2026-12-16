@@ -796,6 +796,8 @@ html[data-theme="dark"] .muni-label{color:#7C8DA6}
   color:var(--body)!important;background:var(--surface)!important;border:none!important}
 .leaflet-control-attribution{font-size:10px;background:rgba(255,255,255,.72)!important;color:#64748B}
 html[data-theme="dark"] .leaflet-control-attribution{background:rgba(11,18,32,.72)!important}
+/* 다크 모드: OSM 타일을 CSS 필터로 어둡게 (키 필요한 다크 타일 소스 대신) */
+html[data-theme="dark"] .osm-tiles{filter:invert(90%) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.65)}
 
 /* 마커: Airbnb 가격 핀처럼 숫자 알약 */
 .pin{width:max-content;display:flex;align-items:center;gap:3px;justify-content:center;height:30px;padding:0 10px;border-radius:999px;
@@ -1225,31 +1227,20 @@ function refreshLabels(){
 }
 refreshLabels();
 
-/* 타일: 테마별 CARTO/OSM, 실패 시 벡터 배경 유지 */
+/* 타일: OpenStreetMap 표준 타일 (키 불필요). 다크 모드는 CSS 필터로 처리.
+   CARTO basemaps는 API 키를 요구해 워터마크가 찍히므로 쓰지 않는다.
+   타일 실패 시 행정구역 벡터 배경 유지 */
 let tileLayer=null,tileErrors=0,tileNoticeShown=false;
 function setTiles(){
-  const dark=document.documentElement.dataset.theme==='dark';
   if(tileLayer){map.removeLayer(tileLayer);tileLayer=null;}
   tileErrors=0;
-  const url=dark
-    ?'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-    :'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-  tileLayer=L.tileLayer(url,{attribution:dark?'© OpenStreetMap © CARTO':'© OpenStreetMap contributors',
-    subdomains:'abcd',maxZoom:19});
+  tileLayer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {attribution:'© OpenStreetMap contributors',maxZoom:19,className:'osm-tiles'});
   tileLayer.on('tileload',()=>{
     if(!tilesLoaded){tilesLoaded=true;labelLayer.eachLayer(m=>m.setOpacity(0));}
   });
   tileLayer.on('tileerror',()=>{
-    if(++tileErrors===6&&!dark){
-      /* OSM 실패 시 CARTO light로 한 번 전환 */
-      map.removeLayer(tileLayer);
-      tileLayer=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        {attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19});
-      let e2=0;
-      tileLayer.on('tileload',()=>{if(!tilesLoaded){tilesLoaded=true;labelLayer.eachLayer(m=>m.setOpacity(0));}});
-      tileLayer.on('tileerror',()=>{if(++e2>=6)tileFailNotice();});
-      tileLayer.addTo(map);
-    }else if(tileErrors>=6){tileFailNotice();}
+    if(++tileErrors>=6)tileFailNotice();
   });
   tileLayer.addTo(map);
 }
