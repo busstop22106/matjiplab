@@ -8,7 +8,12 @@
 <meta property="og:title" content="댓간집 · 또간집 댓글 맛집 지도">
 <meta property="og:description" content="또간집 전 회차 댓글 40,522개를 분석해 구독자들이 직접 추천한 맛집 2,095곳을 추천자 수 랭킹과 지도로 모았어요.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://matjiplab.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="댓간집 · 또간집 댓글 맛집 지도">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://matjiplab.netlify.app/og.png">
 <meta name="twitter:title" content="댓간집 · 또간집 댓글 맛집 지도">
 <meta name="twitter:description" content="댓글에서 직접 추천한 맛집 2,095곳, 추천자 수 랭킹과 지도로 한눈에.">
 <link rel="icon" type="image/png" href="data:image/png;base64,__FAVICON_B64__">
@@ -148,7 +153,7 @@ html[data-theme="dark"] .pin.sel{background:#fff;color:#0F172A}
 /* 필터 칩 */
 .mode-bar{display:flex;gap:6px;align-items:center;padding:10px 20px 0;flex-wrap:wrap}
 .mode-btn{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
-  font-size:13px;font-weight:700;color:var(--body);transition:transform .15s,background .15s}
+  font-size:13px;font-weight:700;color:var(--body);white-space:nowrap;transition:transform .15s,background .15s}
 .mode-btn:active{transform:scale(.96)}
 .mode-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .near-seg{display:none;gap:4px}
@@ -338,7 +343,8 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   .brand-logo{height:30px}
   .brand .sub{font-size:11px}
   .note{font-size:11px}
-  .mode-btn{font-size:12px;padding-left:10px;padding-right:10px}
+  .mode-bar{gap:5px}
+  .mode-btn{font-size:12px;padding-left:9px;padding-right:9px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -384,9 +390,11 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
       <div class="near-seg" id="nearSeg" aria-label="반경 선택">
         <button data-km="1">1km</button><button data-km="3" class="on">3km</button><button data-km="5">5km</button>
       </div>
-      <button class="mode-btn" id="menuBtn">🍜 메뉴로 찾기</button>
+      <button class="mode-btn" id="menuBtn" aria-expanded="false">🍜 메뉴로 찾기</button>
+      <button class="mode-btn" id="regionBtn" aria-expanded="false">🏆 지역 랭킹</button>
     </div>
     <nav class="chips" id="menuChips" aria-label="인기 메뉴" style="display:none"></nav>
+    <nav class="chips" id="regionChips" aria-label="지역 랭킹" style="display:none"></nav>
     <div class="active-banner" id="activeBanner"><span id="activeBannerText"></span>
       <button id="activeClear" aria-label="필터 해제">✕ 해제</button></div>
     <nav class="chips" id="sidoChips" aria-label="지역 필터">__SIDO_CHIPS__</nav>
@@ -664,6 +672,7 @@ function updateBanner(){
   $('nearbyBtn').classList.toggle('on',!!state.nearbyKm);
   $('nearSeg').classList.toggle('show',!!state.nearbyKm);
   $('menuBtn').classList.toggle('on',!!state.menu);
+  $('regionBtn').classList.toggle('on',!!state.region);
 }
 function sorted(list){
   if(state.nearbyKm&&state.userLoc){
@@ -951,16 +960,55 @@ $('vpToggle').addEventListener('click',()=>{
   refresh();
 });
 $('activeClear').addEventListener('click',clearModes);
-$('menuBtn').addEventListener('click',()=>{
-  const row=$('menuChips');
+function toggleChipRow(rowId,btnId,build){
+  const row=$(rowId);
   const show=row.style.display==='none';
+  /* 메뉴/지역 칩 행은 한 번에 하나만 연다 */
+  [['menuChips','menuBtn'],['regionChips','regionBtn']].forEach(([r,b])=>{
+    if(r!==rowId){$(r).style.display='none';$(b).setAttribute('aria-expanded','false');}
+  });
   row.style.display=show?'flex':'none';
-  if(show&&!row.children.length){
+  $(btnId).setAttribute('aria-expanded',String(show));
+  if(show&&!row.children.length)build(row);
+}
+$('menuBtn').addEventListener('click',()=>{
+  toggleChipRow('menuChips','menuBtn',row=>{
     row.innerHTML=POPULAR.map(m=>
       `<button class="chip" data-menu="${esc(m)}">${esc(m)}</button>`).join('');
     row.querySelectorAll('.chip').forEach(c=>
       c.addEventListener('click',()=>applyMenu(c.dataset.menu)));
-  }
+  });
+});
+/* 지역 랭킹 칩: 데이터에서 가게 수 많은 지역 순으로 자동 산출.
+   광역시·특별시는 시도 단위(서울·부산…), 그 외는 시군구 첫 토큰의
+   시/군 접미사를 뗀 이름(전주시 완산구→전주)으로 묶는다. 이름 부분일치
+   (applyRegion)로 다시 셌을 때 개수가 어긋나는 후보(다른 지역 동 이름
+   등과 겹치는 경우)는 제외해 칩 개수와 실제 결과가 일치하게 한다. */
+function topRegions(limit=12){
+  const METRO={'서울특별시':'서울','부산광역시':'부산','인천광역시':'인천',
+    '대구광역시':'대구','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종'};
+  const agg=new Map();
+  PLACES.forEach(p=>{
+    const name=METRO[p.sido]||(p.sigungu||'').split(' ')[0].replace(/(시|군)$/,'');
+    if(!name)return;
+    const a=agg.get(name)||{name,count:0,authors:0};
+    a.count++;a.authors+=p.authors;agg.set(name,a);
+  });
+  return [...agg.values()]
+    .filter(a=>PLACES.reduce((n,p)=>n+(p._region.includes(norm(a.name))?1:0),0)===a.count)
+    .sort((x,y)=>y.count-x.count||y.authors-x.authors)
+    .slice(0,limit);
+}
+$('regionBtn').addEventListener('click',()=>{
+  toggleChipRow('regionChips','regionBtn',row=>{
+    row.innerHTML=topRegions().map(r=>
+      `<button class="chip" data-region="${esc(r.name)}">${esc(r.name)}<span class="n">${r.count}</span></button>`).join('');
+    row.querySelectorAll('.chip').forEach(c=>
+      c.addEventListener('click',()=>{
+        row.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
+        applyRegion(c.dataset.region);
+      }));
+  });
 });
 $('nearbyBtn').addEventListener('click',()=>{
   if(state.nearbyKm){clearModes();return;}
