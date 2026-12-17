@@ -238,14 +238,11 @@ html[data-theme="dark"] .chip.on{background:#F1F5F9;border-color:#F1F5F9;color:#
   background:var(--gold-soft);border-radius:999px;padding:4px 10px}
 .d-name{font-size:26px;font-weight:800;line-height:1.22;margin:10px 0 6px;letter-spacing:-.03em}
 .d-meta{font-size:14px;color:var(--muted);font-weight:600}
-.d-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0 6px}
+.d-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:18px 0 0}
 .stat{background:var(--bg);border:1px solid var(--line-soft);border-radius:14px;padding:12px;text-align:center}
 .stat .v{font-size:19px;font-weight:800;line-height:1.2}
 .stat .v.blue{color:var(--accent-deep)}
 .stat .k{font-size:12px;color:var(--faint);font-weight:700;margin-top:2px}
-.d-gauge{margin:12px 0 4px}
-.d-gauge .gauge{height:6px;margin-top:0}
-.d-gauge-cap{font-size:12px;color:var(--faint);font-weight:600;margin-top:6px}
 .d-sec{font-size:13px;font-weight:800;color:var(--faint);letter-spacing:.03em;margin:20px 0 8px}
 .d-addr{font-size:14px;color:var(--body);line-height:1.6;display:flex;gap:8px;align-items:flex-start}
 .copy-btn{flex:none;font-size:12px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);
@@ -843,7 +840,6 @@ function selectPlace(p,{fly}){
 function openDetail(p){
   $('listView').style.display='none';
   const d=$('detail');
-  const pct=Math.max(3,Math.round(p.authors/MAX_AUTHORS*100));
   const kakao=`https://map.kakao.com/link/map/${encodeURIComponent(p.name)},${p.lat},${p.lon}`;
   const naver=`https://map.naver.com/p/search/${encodeURIComponent(p.name+' '+p.sigungu)}`;
   d.innerHTML=`
@@ -856,8 +852,6 @@ function openDetail(p){
       <div class="stat"><div class="v">${p.mentions}회</div><div class="k">댓글 언급</div></div>
       <div class="stat"><div class="v">${p.negative}회</div><div class="k">부정 언급</div></div>
     </div>
-    <div class="d-gauge"><div class="gauge"><i style="width:${pct}%"></i></div>
-      <div class="d-gauge-cap">${p.rank===1?'가장 많은 추천을 받은 가게예요':`1위 ${esc(PLACES[0].name)}(${MAX_AUTHORS}명) 대비 추천 규모`}</div></div>
     <div class="d-sec">주소</div>
     <div class="d-addr"><span style="flex:1">${esc(p.address)}</span>
       <button class="copy-btn" id="copyAddr">복사</button></div>
