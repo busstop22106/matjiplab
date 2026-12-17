@@ -1,8 +1,8 @@
 import { ImageResponse } from '@vercel/og';
 
-export const config = {
-  runtime: 'edge',
-};
+// Node.js 런타임(기본값)으로 실행한다.
+// Edge Function은 Hobby 한도 1MB를 @vercel/og 번들(1.23MB)이 초과해 배포 실패.
+// Node 함수는 한도가 훨씬 커서 문제없고, @vercel/og 1.2.0은 Node 빌드를 제공한다.
 
 // 한글 폰트: ImageResponse 기본 폰트는 한글을 지원하지 않아
 // Pretendard 정적 woff를 CDN에서 가져와 fonts 옵션에 넣는다.
@@ -67,7 +67,7 @@ function logoCell(char) {
   );
 }
 
-export default async function handler() {
+export default async function handler(req, res) {
   const fonts = await loadFonts();
 
   const image = el(
@@ -132,12 +132,18 @@ export default async function handler() {
     ],
   );
 
-  return new ImageResponse(image, {
+  const response = new ImageResponse(image, {
     width: 1200,
     height: 630,
     ...(fonts ? { fonts } : {}),
-    headers: {
-      'Cache-Control': 'public, max-age=86400, s-maxage=604800, immutable',
-    },
   });
+
+  // Node 핸들러(req/res)라 Response를 버퍼로 변환해 보낸다.
+  const buffer = Buffer.from(await response.arrayBuffer());
+  res.setHeader('Content-Type', 'image/png');
+  res.setHeader(
+    'Cache-Control',
+    'public, max-age=86400, s-maxage=604800, immutable',
+  );
+  res.status(200).send(buffer);
 }
