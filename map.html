@@ -942,10 +942,6 @@ html[data-theme="dark"] .chip.on{background:#F1F5F9;border-color:#F1F5F9;color:#
 .place-menus{display:flex;gap:4px;flex-wrap:wrap;margin-top:7px}
 .mchip{font-size:12px;font-weight:600;color:var(--body);background:var(--bg);border:1px solid var(--line-soft);
   border-radius:999px;padding:2px 8px}
-.gauge{height:4px;border-radius:999px;background:var(--line-soft);margin-top:9px;overflow:hidden}
-.gauge i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#60A5FA);
-  transform-origin:left;animation:grow .6s var(--ease) both}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .place-side{flex:none;text-align:right}
 .authors{font-size:16px;font-weight:800;color:var(--accent-deep);line-height:1.2}
 .authors small{font-size:11px;color:var(--faint);font-weight:700}
@@ -1196,7 +1192,6 @@ const POPULAR=["칼국수", "국밥", "곱창", "돈까스", "고기", "짬뽕",
 const CAP=120, PAGE=40;
 const $=id=>document.getElementById(id);
 const isMobile=()=>innerWidth<1024;
-const MAX_AUTHORS=PLACES.length?PLACES[0].authors:1;
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function norm(s){return String(s??'').toLowerCase().replace(/\s+/g,'');}
 const store={
@@ -1499,7 +1494,6 @@ function renderList(list,baseCount,inViewCount){
   const page=list.slice(0,state.listLimit);
   el.innerHTML=page.map((p,i)=>{
     const d=state.userLoc?distKm(state.userLoc,[p.lat,p.lon]):null;
-    const pct=Math.max(4,Math.round(p.authors/MAX_AUTHORS*100));
     return `<article class="place${p.rank<=3?' top':''}${state.selected&&state.selected.rank===p.rank?' sel':''}"
       role="listitem" tabindex="0" data-rank="${p.rank}" style="animation-delay:${Math.min(i,10)*28}ms">
       <div class="rank">${p.rank}</div>
@@ -1507,7 +1501,6 @@ function renderList(list,baseCount,inViewCount){
         <div class="place-name"><span class="nm">${esc(p.name)}</span></div>
         <div class="place-meta">${esc(p.sido)} ${esc(p.sigungu)}${p.category?' · '+esc(p.category):''}</div>
         ${p.menus.length?`<div class="place-menus">${p.menus.slice(0,3).map(m=>`<span class="mchip">${esc(m)}</span>`).join('')}</div>`:''}
-        <div class="gauge"><i style="width:${pct}%"></i></div>
       </div>
       <div class="place-side">
         <div class="authors">${p.authors}<small> 명 추천</small></div>
