@@ -1210,15 +1210,16 @@ let toastTimer;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('error');t.classList.add('show');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
 
-/* 테마 */
-function applyTheme(t){
+/* 테마: 기본값은 라이트. 토글로 고른 경우에만 저장하고 그 선택을 존중한다.
+   저장 키를 v2로 바꿔, 예전에 시스템 다크 설정을 따라 자동 저장된 값은 무시한다. */
+function applyTheme(t,persist){
   document.documentElement.dataset.theme=t;
-  store.set('matjip-theme',t);
+  if(persist)store.set('matjip-theme-v2',t);
   if(window.__onTheme)window.__onTheme(t);
 }
-applyTheme(store.get('matjip-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+applyTheme(store.get('matjip-theme-v2')==='dark'?'dark':'light');
 $('themeBtn').addEventListener('click',()=>{
-  applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+  applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
 });
 
 if(typeof L==='undefined'){
