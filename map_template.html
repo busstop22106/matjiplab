@@ -214,6 +214,13 @@ html[data-theme="dark"] .src-btn[data-src="all"].on{background:#F1F5F9;border-co
   color:var(--accent-deep);font-size:13px;font-weight:700;align-items:center;gap:8px}
 .active-banner.show{display:flex}
 .active-banner button{margin-left:auto;font-weight:800;color:inherit}
+.region-eps{margin:2px 6px 10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.region-eps-head{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.region-eps-list{display:flex;flex-wrap:wrap;gap:6px}
+.rep-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--body);transition:border-color .14s}
+.rep-chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+.rep-chip b{color:var(--ink);font-weight:800}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
@@ -552,6 +559,7 @@ let META=__META__;
 let POPULAR=__POPULAR__;
 let PLACES=[];
 let SHOW_META={episodesCovered:0,winners:0,featured:0,mapped:0};
+let SHOW_EPS=[];
 const placeByUid=new Map();
 const placeByCommentRank=new Map();
 const BUILT_NAVER_KEY=__NAVER_KEY__;
@@ -1113,7 +1121,18 @@ function mergeDatasets(commentPayload,showPayload){
     indexItem(obj);
     if(obj.commentRank)byCommentRank.set(obj.commentRank,obj);
   }
+  SHOW_EPS=[];
+  const epMap=new Map();
   for(const sp of (showPayload?.places||[])){
+    if(!epMap.has(sp.ep)){
+      epMap.set(sp.ep,{
+        ep:sp.ep,epLabel:sp.epLabel||('EP.'+sp.ep),videoId:sp.videoId,
+        epTitle:sp.epTitle||'',publishedAt:sp.publishedAt||'',epRegion:sp.epRegion||'',
+        winners:[]
+      });
+    }
+    const epObj=epMap.get(sp.ep);
+    if(sp.role==='winner'&&!epObj.winners.includes(sp.name))epObj.winners.push(sp.name);
     if(sp.overseas||typeof sp.lat!=='number'||typeof sp.lon!=='number')continue;
     if(sp.lat<33||sp.lat>38.7||sp.lon<124.5||sp.lon>131)continue;
     const nk=normAlnum(sp.name);
@@ -1171,6 +1190,7 @@ function mergeDatasets(commentPayload,showPayload){
       indexItem(obj);
     }
   }
+  SHOW_EPS=[...epMap.values()].sort((a,b)=>a.ep-b.ep);
   PLACES=list;
   placeByUid.clear();
   placeByCommentRank.clear();
@@ -1207,6 +1227,17 @@ const dataReadyPromise=(async function loadDatasets(){
     mergeDatasets({meta:META,popular:POPULAR,places:[]},{meta:{},places:[]});
   }
 })();
+function matchRegion(p,nr){
+  if(!nr)return true;
+  if(nr==='대구')return p.sido==='대구광역시';
+  if(nr==='광주')return p.sido==='광주광역시'||(p.sido==='전남광주통합특별시'&&/^(동구|서구|남구|북구|광산구)$/.test(p.sigungu));
+  return p._region.includes(nr);
+}
+function getRegionEpisodes(name){
+  const nr=norm(name);
+  if(!nr)return[];
+  return SHOW_EPS.filter(e=>norm(e.epRegion).includes(nr)||norm(e.epTitle).includes(nr));
+}
 function filtered(){
   const nm=norm(state.menu),nr=norm(state.region);
   return PLACES.filter(p=>
@@ -1217,7 +1248,7 @@ function filtered(){
     (!state.sido||p.sido===state.sido)&&
     (!state.cat||p.category===state.cat)&&
     (!nm||p._menus.some(m=>m.includes(nm)))&&
-    (!nr||p._region.includes(nr))&&
+    matchRegion(p,nr)&&
     (!state.nearbyKm||(state.userLoc&&
       distKm(state.userLoc,[p.lat,p.lon])<=state.nearbyKm))&&
     (state.min===0||p.authors>=state.min));
@@ -1227,7 +1258,10 @@ function updateBanner(){
   const b=$('activeBanner');let txt='';
   if(state.nearbyKm)txt=`📍 내 주변 ${state.nearbyKm}km 맛집`;
   else if(state.menu)txt=`🍜 '${state.menu}' 메뉴 전국 랭킹`;
-  else if(state.region)txt=`🏆 ${state.region} 맛집 TOP 20`;
+  else if(state.region){
+    const eps=getRegionEpisodes(state.region);
+    txt=`🏆 ${state.region} 댓글 언급 랭킹`+(eps.length?` · 또간집 ${eps.length}편`:'');
+  }
   b.classList.toggle('show',!!txt);
   $('activeBannerText').textContent=txt;
   $('nearbyBtn').classList.toggle('on',!!state.nearbyKm);
@@ -1237,6 +1271,10 @@ function updateBanner(){
 }
 function sorted(list){
   const roleRank=p=>p.showRole==='winner'?2:p.showRole==='featured'?1:0;
+  if(state.region){
+    return [...list].sort((a,b)=>
+      (b.mentions||0)-(a.mentions||0)||(b.authors||0)-(a.authors||0)||roleRank(b)-roleRank(a)||(b.latestEp??-1)-(a.latestEp??-1));
+  }
   if(state.nearbyKm&&state.userLoc){
     return [...list].sort((a,b)=>
       distKm(state.userLoc,[a.lat,a.lon])-distKm(state.userLoc,[b.lat,b.lon])
@@ -1277,11 +1315,13 @@ function renderList(list,baseCount,inViewCount){
   $('listCount').innerHTML=state.nearbyKm
     ?`내 주변 ${state.nearbyKm}km <b>${baseCount.toLocaleString()}</b>곳`
     :state.menu?`'${esc(state.menu)}' 맛집 <b>${baseCount.toLocaleString()}</b>곳`
-    :state.region?`${esc(state.region)} TOP <b>${Math.min(20,baseCount)}</b>`
+    :state.region?`${esc(state.region)} 댓글 언급 TOP <b>${Math.min(state.listLimit,baseCount)}</b>`
     :state.viewportOnly
     ?`지도 안 맛집 <b>${inViewCount.toLocaleString()}</b>곳`
     :`맛집 <b>${baseCount.toLocaleString()}</b>곳`;
-  $('listHint').textContent=(state.nearbyKm||(state.sort==='near'&&state.userLoc))
+  $('listHint').textContent=state.region
+    ?'댓글 언급 많은 순'
+    :(state.nearbyKm||(state.sort==='near'&&state.userLoc))
     ?'가까운 순 · 추천순':state.sort==='ep'?'최신 회차 순':'추천자 많은 순';
   if(!list.length){
     el.innerHTML=`<div class="empty"><div class="big">🍽️</div>
@@ -1290,10 +1330,19 @@ function renderList(list,baseCount,inViewCount){
     $('resetFilters').onclick=resetFilters;
     return;
   }
+  const regionEps=state.region?getRegionEpisodes(state.region):[];
+  const epsHtml=regionEps.length
+    ?`<div class="region-eps">
+        <div class="region-eps-head">🎬 또간집 ‘${esc(state.region)}’ 방영 회차 (${regionEps.length}편) · 댓글 언급 순위</div>
+        <div class="region-eps-list">${regionEps.map(ep=>`<a class="rep-chip" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}" target="_blank" rel="noopener"><b>${esc(ep.epLabel)}</b><span>${esc(ep.publishedAt)}${ep.winners.length?' · 🏆 '+esc(ep.winners[0]):''}</span><span aria-hidden="true">▶</span></a>`).join('')}</div>
+      </div>`:'';
   const page=list.slice(0,state.listLimit);
-  el.innerHTML=page.map((p,i)=>{
+  el.innerHTML=epsHtml+page.map((p,i)=>{
     const d=state.userLoc?distKm(state.userLoc,[p.lat,p.lon]):null;
-    const rankBox=p.hasComment
+    const isReg=!!state.region;
+    const rankBox=isReg
+      ?`<div class="rank">${i+1}</div>`
+      :p.hasComment
       ?`<div class="rank">${p.commentRank}</div>`
       :p.showRole==='winner'
       ?`<div class="rank win">🏆</div>`
@@ -1302,12 +1351,14 @@ function renderList(list,baseCount,inViewCount){
       ?`<div class="place-badges">${p.showEps.slice(0,2).map(ep=>ep.role==='winner'
           ?`<span class="sbadge win">🏆 ${esc(ep.epLabel)} 1등</span>`
           :`<span class="sbadge show">🎬 ${esc(ep.epLabel)} 출연</span>`).join('')}</div>`:'';
-    const sideMain=p.hasComment
+    const sideMain=isReg&&p.hasComment
+      ?`<div class="authors">${p.mentions}<small> 회 언급</small></div><div class="dist">${p.authors}명 추천</div>`
+      :p.hasComment
       ?`<div class="authors">${p.authors}<small> 명 추천</small></div>`
       :p.showRole==='winner'
       ?`<div class="authors" style="color:#C62F1D;font-size:14px">1등집</div>`
       :`<div class="authors" style="color:#14594A;font-size:14px">본편 출연</div>`;
-    return `<article class="place${p.hasComment&&p.commentRank<=3?' top':''}${state.selected&&state.selected.uid===p.uid?' sel':''}"
+    return `<article class="place${(isReg?i<3:(p.hasComment&&p.commentRank<=3))?' top':''}${state.selected&&state.selected.uid===p.uid?' sel':''}"
       role="listitem" tabindex="0" data-uid="${p.uid}" style="animation-delay:${Math.min(i,10)*28}ms">
       ${rankBox}
       <div class="place-main">
@@ -1318,7 +1369,7 @@ function renderList(list,baseCount,inViewCount){
       </div>
       <div class="place-side">
         ${sideMain}
-        ${d!==null?`<div class="dist">${d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km'}</div>`:''}
+        ${!(isReg&&p.hasComment)&&d!==null?`<div class="dist">${d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km'}</div>`:''}
       </div>
     </article>`;
   }).join('')+(list.length>page.length
@@ -1550,7 +1601,7 @@ $('menuBtn').addEventListener('click',()=>{
    시/군 접미사를 뗀 이름(전주시 완산구→전주)으로 묶는다. 이름 부분일치
    (applyRegion)로 다시 셌을 때 개수가 어긋나는 후보(다른 지역 동 이름
    등과 겹치는 경우)는 제외해 칩 개수와 실제 결과가 일치하게 한다. */
-function topRegions(limit=12){
+function topRegions(limit=18){
   const METRO={'서울특별시':'서울','부산광역시':'부산','인천광역시':'인천',
     '대구광역시':'대구','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종'};
   const agg=new Map();
@@ -1561,7 +1612,7 @@ function topRegions(limit=12){
     a.count++;a.authors+=p.authors;agg.set(name,a);
   });
   return [...agg.values()]
-    .filter(a=>PLACES.reduce((n,p)=>n+(p._region.includes(norm(a.name))?1:0),0)===a.count)
+    .filter(a=>PLACES.reduce((n,p)=>n+(matchRegion(p,norm(a.name))?1:0),0)===a.count)
     .sort((x,y)=>y.count-x.count||y.authors-x.authors)
     .slice(0,limit);
 }
