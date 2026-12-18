@@ -2344,7 +2344,7 @@ function renderList(list,baseCount,inViewCount){
     :state.region?`${esc(state.region)} 댓글 언급 TOP <b>${Math.min(state.listLimit,baseCount)}</b>`
     :state.cat?`'${esc(state.cat)}' 맛집 <b>${baseCount.toLocaleString()}</b>곳`
     :state.viewportOnly
-    ?`지도 안 맛집 <b>${inViewCount.toLocaleString()}</b>곳`
+    ?`현재 지도 맛집 <b>${inViewCount.toLocaleString()}</b>곳`
     :`맛집 <b>${baseCount.toLocaleString()}</b>곳`;
   $('listHint').textContent=state.region&&state.ep!==null
     ?'해당 회차 댓글 언급 순'
@@ -2904,7 +2904,7 @@ function pick(p){
     q.blur();
     resetFiltersSoft();
     if(mapApi)mapApi.flyTo(p.area.lat,p.area.lon,p.area.zoom,.9);
-    toast(p.area.name+' 인근으로 이동했어요. 지도 안 가게를 확인해 보세요.');
+    toast(p.area.name+' 인근으로 이동했어요. 주변 맛집을 확인해 보세요.');
     return;
   }
   pushRecent(p.name);
@@ -3150,7 +3150,7 @@ function openFeedbackModal(){
           <option value="기능·개선 의견">기능·개선 의견</option>
           <option value="기타 문의">기타 문의</option>
         </select>
-        <textarea class="fb-textarea" id="fbBody" placeholder="내용을 적고 아래 버튼을 누르면 메일 앱이 열려요. (비워두고 바로 보내셔도 됩니다)"></textarea>
+        <textarea class="fb-textarea" id="fbBody" placeholder="제보하실 내용을 입력해 주세요."></textarea>
         <div style="display:flex;gap:8px;margin-top:4px">
           <a class="btn primary" id="fbMailLink" href="${buildMailto('버그 제보','')}" style="flex:1">메일 앱으로 보내기</a>
           <button type="button" class="btn ghost" id="fbCancelBtn">닫기</button>
