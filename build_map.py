@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Build a full-screen map app from places_sbiz.jsonl (matched rows only).
+"""Build the map app from comment_places.json + show_places.json (or places_sbiz.jsonl).
 
-Usage: python3 build_map.py [output.html] [--min-authors 3] [--note "..."]
-Re-run after extraction completes and matching is regenerated to refresh the map.
-UX: full-bleed map, floating search + region dropdown, viewport-based markers
-(top 100 by recommender count, clustered), card popup on marker click.
+Usage:
+  python3 build_map.py index.html --naver-key KEY            # runtime fetch (lightweight)
+  python3 build_map.py map.html --inline --naver-key KEY     # single-file offline HTML
 """
 import base64, json, sys, collections, pathlib, html as htmlmod, re, urllib.request, math, os
 
@@ -17,6 +16,7 @@ note_set = False
 naver_key = (os.environ.get('NAVER_MAP_KEY') or os.environ.get('NAVER_MAP_CLIENT_ID') or '').strip()
 from_html = None
 sync_index = False
+inline_data = False
 args = sys.argv[1:]
 i = 0
 while i < len(args):
@@ -31,6 +31,8 @@ while i < len(args):
         from_html = pathlib.Path(args[i+1]); i += 2
     elif a == '--sync-index':
         sync_index = True; i += 1
+    elif a == '--inline':
+        inline_data = True; i += 1
     elif not a.startswith('--') and out is None:
         out = pathlib.Path(a); i += 1
     else:
@@ -61,6 +63,9 @@ def extract_js_const(html_text, name):
     return json.loads(m.group(1))
 
 sbiz_path = ROOT / 'data' / 'places_sbiz.jsonl'
+comment_json_path = ROOT / 'data' / 'comment_places.json'
+show_json_path = ROOT / 'data' / 'show_places.json'
+
 if sbiz_path.exists():
     rows = [json.loads(l) for l in open(sbiz_path, encoding='utf-8')]
 
@@ -133,9 +138,30 @@ if sbiz_path.exists():
     meta_obj = {'minAuthors': min_authors, 'note': note, 'total': len(places)}
     menu_counts = collections.Counter(m for p in places for m in p['menus'])
     popular = [m for m, _ in menu_counts.most_common(10)]
+    comment_payload = {'meta': meta_obj, 'popular': popular, 'places': places}
+    comment_json_path.parent.mkdir(parents=True, exist_ok=True)
+    comment_json_path.write_text(json.dumps(comment_payload, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+elif comment_json_path.exists():
+    comment_payload = json.loads(comment_json_path.read_text(encoding='utf-8'))
+    places = comment_payload['places']
+    prev_meta = comment_payload.get('meta', {})
+    popular = comment_payload.get('popular', [])
+    if min_authors_set:
+        places = [p for p in places if p['authors'] >= min_authors]
+        for idx, p in enumerate(places):
+            p['rank'] = idx + 1
+    else:
+        min_authors = prev_meta.get('minAuthors', min_authors)
+    if not note_set:
+        note = prev_meta.get('note', '')
+    meta_obj = {'minAuthors': min_authors, 'note': note, 'total': len(places)}
+    comment_payload = {'meta': meta_obj, 'popular': popular, 'places': places}
+    print(f'loaded {len(places)} comment places from {comment_json_path}')
 else:
     src_html = get_fallback_html()
     places = extract_js_const(src_html, 'PLACES')
+    if places is None:
+        raise SystemExit('Neither data/comment_places.json nor inline PLACES found')
     prev_meta = extract_js_const(src_html, 'META')
     popular = extract_js_const(src_html, 'POPULAR')
     if min_authors_set:
@@ -147,7 +173,14 @@ else:
     if not note_set:
         note = prev_meta.get('note', '')
     meta_obj = {'minAuthors': min_authors, 'note': note, 'total': len(places)}
+    comment_payload = {'meta': meta_obj, 'popular': popular, 'places': places}
     print(f'loaded {len(places)} places from {from_html}')
+
+if show_json_path.exists():
+    show_payload = json.loads(show_json_path.read_text(encoding='utf-8'))
+    print(f"loaded {len(show_payload.get('places', []))} show entries from {show_json_path}")
+else:
+    show_payload = {'meta': {'episodesCovered': 0, 'winners': 0, 'featured': 0, 'mapped': 0}, 'places': []}
 
 sido_counts = collections.Counter(p['sido'] for p in places)
 data = js_json(places)
@@ -392,12 +425,13 @@ page = (template.replace('__LOGO_B64__', logo_b64)
             .replace('__NOTE_HTML__', note_html)
             .replace('__POPULAR__', js_json(popular))
             .replace('__NAVER_KEY__', js_json(naver_key))
-            .replace('__DATA__', data)
+            .replace('__INLINE_COMMENT_DATA__', js_json(comment_payload) if inline_data else 'null')
+            .replace('__INLINE_SHOW_DATA__', js_json(show_payload) if inline_data else 'null')
             .replace('__META__', meta))
 
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding='utf-8')
-print(f"{out} places={len(places)} bytes={out.stat().st_size} naver_key={'set' if naver_key else 'empty'}")
+print(f"{out} mode={'inline' if inline_data else 'fetch'} comment={len(places)} show={len(show_payload.get('places', []))} bytes={out.stat().st_size} naver_key={'set' if naver_key else 'empty'}")
 if sync_index and out.resolve() != (ROOT / 'index.html').resolve():
     index_out = ROOT / 'index.html'
     index_out.write_text(page, encoding='utf-8')
