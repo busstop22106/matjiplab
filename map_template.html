@@ -143,6 +143,14 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
 .note{display:inline-block;margin-top:10px;font-size:12px;font-weight:600;color:var(--gold);
   background:var(--gold-soft);border:1px solid rgba(180,83,9,.25);border-radius:999px;padding:3px 10px}
 .note[hidden],.note:empty{display:none}
+.basis-banner{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--bg);
+  border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--body)}
+.basis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;
+  font-size:12px;font-weight:800;color:var(--ink)}
+.basis-more{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
+.basis-more:hover{text-decoration:underline}
+.basis-banner p{margin:0}
+.basis-banner b{color:var(--ink);font-weight:700}
 
 /* 검색 */
 .search-wrap{position:relative;margin-top:14px}
@@ -395,6 +403,8 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   .active-banner{margin-left:calc(16px + env(safe-area-inset-left));margin-right:calc(16px + env(safe-area-inset-right))}
   .map-legend{top:10px;right:10px;max-width:calc(100vw - 20px);padding:5px 9px;gap:6px;font-size:11px}
   .lg-pill{height:18px;font-size:10px;padding:0 4px}
+  .basis-banner{margin-top:8px;padding:8px 10px;font-size:11.5px;line-height:1.45}
+  .basis-head{font-size:11.5px;margin-bottom:2px}
 }
 @media(max-width:380px){
   .brand-logo{height:30px}
@@ -433,6 +443,13 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
         </button>
       </div>
+    </div>
+    <div class="basis-banner" id="basisBanner">
+      <div class="basis-head">
+        <span>📌 댓간집 맛집 표시 기준</span>
+        <button type="button" class="basis-more" id="basisMoreBtn">자세히 ›</button>
+      </div>
+      <p><b>🏆 1등집 · 🎬 본편 출연</b>은 또간집 유튜브 영상의 1등·인터뷰 맛집이며, <b>💬 댓글</b>은 전 회차 유튜브 댓글을 수집해 <b>언급 횟수</b>로 표시합니다.</p>
     </div>
     __NOTE_HTML__
     <div class="search-wrap">
@@ -1841,6 +1858,7 @@ $('infoBtn').addEventListener('click',()=>{
   $('infoClose').onclick=closeInfo;
 });
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeInfo();});
+if($('basisMoreBtn'))$('basisMoreBtn').addEventListener('click',()=>$('infoBtn').click());
 
 /* ---------- 시작 및 엔진 부트스트랩 ---------- */
 function applyInitialHash(){
