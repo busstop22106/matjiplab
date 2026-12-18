@@ -932,7 +932,6 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
 .src-btn[data-src="winner"].on{background:#C62F1D;border-color:#C62F1D;color:#fff}
 .src-btn[data-src="show"].on{background:#0F766E;border-color:#0F766E;color:#fff}
 .src-btn[data-src="comment"].on{background:var(--accent);border-color:var(--accent);color:#fff}
-html[data-theme="dark"] .src-btn[data-src="all"].on{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
 .mode-bar{flex:none;display:flex;gap:6px;align-items:center;padding:10px 20px 0;flex-wrap:wrap}
 .mode-btn{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
   font-size:13px;font-weight:700;color:var(--body);white-space:nowrap;transition:transform .15s,background .15s}
@@ -1304,10 +1303,9 @@ details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
 
   <div id="listView" style="display:flex;flex-direction:column;flex:1;min-height:0">
     <div class="source-bar" id="sourceBar" role="group" aria-label="출처 필터">
-      <button class="src-btn on" data-src="all" aria-pressed="true">전체<span class="n" id="cntAll">2,095</span></button>
-      <button class="src-btn" data-src="winner" aria-pressed="false">🏆 1등집<span class="n" id="cntWin">0</span></button>
-      <button class="src-btn" data-src="show" aria-pressed="false">🎬 본편 출연<span class="n" id="cntShow">0</span></button>
-      <button class="src-btn" data-src="comment" aria-pressed="false">💬 댓글 추천<span class="n" id="cntComment">0</span></button>
+      <button class="src-btn on" data-src="winner" aria-pressed="true">🏆 1등집<span class="n" id="cntWin">0</span></button>
+      <button class="src-btn on" data-src="show" aria-pressed="true">🎬 본편 출연<span class="n" id="cntShow">0</span></button>
+      <button class="src-btn on" data-src="comment" aria-pressed="true">💬 댓글 추천<span class="n" id="cntComment">0</span></button>
     </div>
     <div class="mode-bar">
       <button class="mode-btn" id="nearbyBtn">📍 내 주변 맛집</button>
@@ -1955,7 +1953,8 @@ function createNaverMapEngine(el,initialView){
 }
 
 /* ---------- 상태 & 데이터 병합 ---------- */
-const state={sources:new Set(),sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
+const ALL_SOURCES=['winner','show','comment'];
+const state={sources:new Set(ALL_SOURCES),sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
   selected:null,userLoc:null,listLimit:PAGE};
 let dataLoaded=false;
 
@@ -1965,14 +1964,12 @@ function placeSource(p){
   return'comment';
 }
 function sourceSig(){
-  return state.sources.size?[...state.sources].sort().join(','):'all';
+  return state.sources.size?[...state.sources].sort().join(','):'none';
 }
 function syncSourceBarUI(){
   const bar=$('sourceBar');if(!bar)return;
-  const allOn=state.sources.size===0;
   bar.querySelectorAll('.src-btn').forEach(b=>{
-    const s=b.dataset.src;
-    const on=s==='all'?allOn:state.sources.has(s);
+    const on=state.sources.has(b.dataset.src);
     b.classList.toggle('on',on);
     b.setAttribute('aria-pressed',String(on));
   });
@@ -2205,7 +2202,7 @@ function epRoleRank(p,ep){
 function filtered(){
   const nm=norm(state.menu);
   return PLACES.filter(p=>
-    (state.sources.size===0||state.sources.has(placeSource(p)))&&
+    state.sources.has(placeSource(p))&&
     (!state.sido||p.sido===state.sido)&&
     (!state.cat||p.category===state.cat)&&
     (!nm||p._menus.some(m=>m.includes(nm)))&&
@@ -2291,8 +2288,9 @@ function refresh(){
   updateBanner();
   const list=sorted(listBase);
   renderList(list,base.length,inView.length);
-  const srcLabel=[['winner','1등집'],['show','본편 출연'],['comment','댓글 추천']]
-    .filter(([k])=>state.sources.has(k)).map(([,l])=>l).join('+');
+  const srcLabel=state.sources.size===ALL_SOURCES.length?'':(state.sources.size===0?'선택 없음'
+    :[['winner','1등집'],['show','본편 출연'],['comment','댓글 추천']]
+      .filter(([k])=>state.sources.has(k)).map(([,l])=>l).join('+'));
   const zoomHint=(culled&&zoom<14)?' · <span class="cap">확대 시 모두 표시</span>':'';
   $('countbar').innerHTML=(srcLabel
     ?`${srcLabel} · 지도 내 <b>${inView.length.toLocaleString()}</b> / <b>${base.length.toLocaleString()}</b>곳${zoomHint}`
@@ -2564,19 +2562,14 @@ function closeDetail(){
 $('sourceBar').addEventListener('click',e=>{
   const btn=e.target.closest('.src-btn');if(!btn)return;
   const src=btn.dataset.src;
-  if(src==='all'){
-    state.sources.clear();
-  }else{
-    if(state.sources.has(src))state.sources.delete(src);
-    else state.sources.add(src);
-    if(state.sources.size===3)state.sources.clear();
-  }
+  if(state.sources.has(src))state.sources.delete(src);
+  else state.sources.add(src);
   syncSourceBarUI();
   state.listLimit=PAGE;listSig='';
   if(state.sources.size>0&&!state.sources.has('comment')&&state.sort==='authors'){
     state.sort='ep';
     $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='ep'));
-  }else if((state.sources.size===0||state.sources.has('comment'))&&state.sort==='ep'){
+  }else if(state.sources.has('comment')&&state.sort==='ep'){
     state.sort='authors';
     $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
   }
@@ -2731,7 +2724,7 @@ document.querySelectorAll('#nearSeg button').forEach(b=>
     refresh();
   }));
 function resetFilters(){
-  state.sources.clear();state.sido='';state.cat='';state.min=0;state.sort='authors';
+  state.sources=new Set(ALL_SOURCES);state.sido='';state.cat='';state.min=0;state.sort='authors';
   state.viewportOnly=true;state.listLimit=PAGE;
   state.menu='';state.region='';state.ep=null;state.nearbyKm=0;listSig='';
   closeChipRows();
@@ -3048,10 +3041,12 @@ if($('basisMoreBtn'))$('basisMoreBtn').addEventListener('click',()=>$('infoBtn')
 function applyInitialHash(){
   const hashSrc=/src=([a-z,]+)/.exec(location.hash);
   if(hashSrc){
-    const parts=hashSrc[1].split(',').filter(s=>s==='winner'||s==='show'||s==='comment');
-    state.sources.clear();
-    if(parts.length&&parts.length<3&&!hashSrc[1].split(',').includes('all')){
-      parts.forEach(s=>state.sources.add(s));
+    const raw=hashSrc[1].split(',');
+    if(raw.includes('all')){
+      state.sources=new Set(ALL_SOURCES);
+    }else{
+      const parts=raw.filter(s=>s==='winner'||s==='show'||s==='comment');
+      if(parts.length)state.sources=new Set(parts);
     }
     syncSourceBarUI();
     if(state.sources.size>0&&!state.sources.has('comment')&&state.sort==='authors'){
