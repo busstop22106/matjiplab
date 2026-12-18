@@ -44,7 +44,7 @@ html[data-theme="dark"]{
   --shadow:0 8px 32px rgba(0,0,0,.5),0 2px 8px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html,body{height:100%;overscroll-behavior-x:none}
 body{margin:0;overflow:hidden;background:var(--sea);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
@@ -148,6 +148,8 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
   border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--body)}
 .basis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:3px;
   font-size:12px;font-weight:800;color:var(--ink)}
+.basis-head > span{color:#C72505}
+html[data-theme="dark"] .basis-head > span{color:#F87171}
 .basis-more{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
 .basis-more:hover{text-decoration:underline}
 .basis-banner p{margin:0}
@@ -187,7 +189,7 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
 .result-empty{padding:20px 16px;font-size:14px;color:var(--muted);text-align:center;line-height:1.6}
 
 /* 필터 칩 */
-.source-bar{flex:none;display:flex;gap:5px;padding:12px 20px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.source-bar{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 0;overscroll-behavior-x:contain}
 .source-bar::-webkit-scrollbar{display:none}
 .src-btn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:999px;
   border:1px solid var(--line);background:var(--surface);font-size:12.5px;font-weight:700;color:var(--body);
@@ -252,7 +254,7 @@ html[data-theme="dark"] .region-ep-note.withdrawn{background:#2A1215;border-colo
 .rp-search input{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;font-size:13px;color:var(--ink)}
 .rp-search input::placeholder{color:var(--faint)}
 .rp-reset{flex:none;padding:6px 9px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);white-space:nowrap}
-.rp-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rp-tabs{display:flex;gap:5px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rp-tabs::-webkit-scrollbar{display:none}
 .rp-tab{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
   font-size:11.5px;font-weight:700;color:var(--body);white-space:nowrap;transition:all .14s}
@@ -270,7 +272,13 @@ html[data-theme="dark"] .rp-tab.on{background:#F1F5F9;border-color:#F1F5F9;color
 .rp-ep{padding:1px 5px;border-radius:999px;background:var(--bg);color:var(--accent-deep);font-weight:800;font-size:10px}
 .rp-item.on .rp-ep{background:rgba(255,255,255,.22);color:#fff}
 .rp-empty{grid-column:1 / -1;padding:18px 8px;text-align:center;font-size:12.5px;color:var(--muted)}
-.chips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:12px 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.menu-picker{flex:none;margin:10px 20px 2px;background:var(--bg);border:1px solid var(--line);
+  border-radius:16px;padding:11px 12px;display:flex;flex-direction:column;gap:9px;max-height:270px;overflow-y:auto}
+.mp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;color:var(--ink)}
+.mp-sec-label{font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.02em;margin-top:2px}
+.mp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.mp-chips .chip{padding:6px 11px;min-height:32px;font-size:12.5px}
+.chips{flex:none;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;padding:12px 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
   font-size:13px;font-weight:700;color:var(--body);transition:all .16s var(--ease);min-height:36px}
@@ -279,10 +287,9 @@ html[data-theme="dark"] .rp-tab.on{background:#F1F5F9;border-color:#F1F5F9;color
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
 html[data-theme="dark"] .chip.on{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
 .chip .n{opacity:.55;font-weight:600;font-size:12px;margin-left:2px}
-.filter-row{flex:none;display:flex;align-items:center;gap:8px;padding:8px 20px 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.filter-row::-webkit-scrollbar{display:none}
+.filter-row{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 20px 0}
 .seg{flex:none;display:flex;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
-.seg button{padding:6px 11px;white-space:nowrap;border-radius:8px;font-size:13px;font-weight:700;color:var(--muted);transition:all .16s var(--ease)}
+.seg button{padding:5px 9px;white-space:nowrap;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--muted);transition:all .16s var(--ease)}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
 .viewport-toggle{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer;min-height:36px}
 .switch{width:38px;height:22px;border-radius:999px;background:var(--line);position:relative;transition:background .2s var(--ease);flex:none}
@@ -459,6 +466,10 @@ details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
 .info-notes{border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);padding:11px 13px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);line-height:1.55}
 .info-note-item{display:flex;align-items:flex-start;gap:7px}
 .info-note-item .ico{flex:none;line-height:1.4}
+.info-letter{margin-top:12px;border-radius:14px;padding:12px 14px;background:#FFF7ED;border:1px solid #FED7AA;font-size:12.5px;line-height:1.65;color:#7C2D12}
+.info-letter-head{font-weight:800;margin-bottom:4px;color:#9A3412}
+html[data-theme="dark"] .info-letter{background:#2A1810;border-color:#7C2D12;color:#FED7AA}
+html[data-theme="dark"] .info-letter-head{color:#FDBA74}
 
 /* ---------- 데스크톱: 사이드 패널 + 지도 ---------- */
 @media(min-width:1024px){
@@ -547,7 +558,7 @@ details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
     </div>
     <div class="basis-banner" id="basisBanner">
       <div class="basis-head">
-        <span>📌 또간집 맛집 표시 안내</span>
+        <span>또간집 맛집 표시 안내</span>
         <button type="button" class="basis-more" id="basisMoreBtn">자세히 ›</button>
       </div>
       <ul class="basis-list">
@@ -578,10 +589,10 @@ details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
       <div class="near-seg" id="nearSeg" aria-label="반경 선택">
         <button data-km="1">1km</button><button data-km="3" class="on">3km</button><button data-km="5">5km</button>
       </div>
-      <button class="mode-btn" id="menuBtn" aria-expanded="false">🍜 메뉴로 찾기</button>
+      <button class="mode-btn" id="menuBtn" aria-expanded="false">🍜 메뉴 랭킹 ▾</button>
       <button class="mode-btn" id="regionBtn" aria-expanded="false">🏆 지역 랭킹 ▾</button>
     </div>
-    <nav class="chips" id="menuChips" aria-label="인기 메뉴" style="display:none"></nav>
+    <div class="menu-picker" id="menuChips" aria-label="메뉴 및 업종으로 찾기" style="display:none"></div>
     <div class="region-picker" id="regionPicker" aria-label="또간집 지역 랭킹 선택" style="display:none">
       <div class="rp-head">
         <label class="rp-search" aria-label="또간집 지역 검색">
@@ -595,7 +606,6 @@ details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
     </div>
     <div class="active-banner" id="activeBanner"><span id="activeBannerText"></span>
       <button id="activeClear" aria-label="필터 해제">✕ 해제</button></div>
-    <nav class="chips" id="catChips" aria-label="카테고리 필터" style="padding-top:10px">__CAT_CHIPS__</nav>
     <div class="filter-row">
       <div class="seg" id="sortSeg" role="tablist" aria-label="정렬">
         <button data-sort="authors" class="on">추천순</button>
@@ -659,6 +669,7 @@ let PLACES=[];
 let SHOW_META={episodesCovered:0,winners:0,featured:0,mapped:0};
 let SHOW_EPS=[];
 let SHOW_RULES=[];
+let TOP_CATS=[];
 let TT_REGIONS=[];
 let TT_REGION_MAP=new Map();
 const placeByUid=new Map();
@@ -1281,10 +1292,8 @@ function rebuildUIStats(){
   for(const p of PLACES){
     if(p.category)catMap.set(p.category,(catMap.get(p.category)||0)+1);
   }
-  const cats=[...catMap.entries()].filter(([,v])=>v>=20).sort((a,b)=>b[1]-a[1]).slice(0,12);
-  const curCat=state.cat||'';
-  $('catChips').innerHTML=`<button class="chip${curCat===''?' on':''}" data-cat="">전체 메뉴</button>`+
-    cats.map(([k,v])=>`<button class="chip${curCat===k?' on':''}" data-cat="${esc(k)}">${esc(k)}<span class="n">${v}</span></button>`).join('');
+  TOP_CATS=[...catMap.entries()].filter(([,v])=>v>=20).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  if($('menuChips').style.display!=='none')renderMenuPicker();
 }
 
 function mergeDatasets(commentPayload,showPayload){
@@ -1472,7 +1481,7 @@ function filtered(){
       distKm(state.userLoc,[p.lat,p.lon])<=state.nearbyKm))&&
     (state.min===0||p.authors>=state.min));
 }
-function modeActive(){return !!(state.menu||state.region||state.nearbyKm);}
+function modeActive(){return !!(state.menu||state.cat||state.region||state.nearbyKm);}
 function updateBanner(){
   const b=$('activeBanner');let txt='';
   if(state.nearbyKm)txt=`📍 내 주변 ${state.nearbyKm}km 맛집`;
@@ -1483,16 +1492,24 @@ function updateBanner(){
     txt=curEp
       ?`🏆 ${state.region} · ${curEp.epLabel} 댓글 랭킹`
       :`🏆 ${state.region} 댓글 언급 랭킹`+(eps.length?` · 또간집 ${eps.length}편`:'');
+    if(state.cat)txt+=` · ${state.cat}`;
+  }else if(state.cat){
+    txt=`🍽️ '${state.cat}' 업종 맛집`;
   }
   b.classList.toggle('show',!!txt);
   $('activeBannerText').textContent=txt;
   $('nearbyBtn').classList.toggle('on',!!state.nearbyKm);
   $('nearSeg').classList.toggle('show',!!state.nearbyKm);
-  $('menuBtn').classList.toggle('on',!!state.menu);
+  $('menuBtn').classList.toggle('on',!!(state.menu||state.cat));
+  $('menuBtn').textContent=state.menu?`🍜 ${state.menu} ▾`:state.cat?`🍜 ${state.cat} ▾`:'🍜 메뉴 랭킹 ▾';
   $('regionBtn').classList.toggle('on',!!state.region);
   $('regionBtn').textContent=state.region?`🏆 ${state.region} ▾`:'🏆 지역 랭킹 ▾';
   if($('regionReset'))$('regionReset').hidden=!state.region;
-  document.querySelectorAll('#menuChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.menu===state.menu));
+  if($('menuReset'))$('menuReset').hidden=!(state.menu||state.cat);
+  document.querySelectorAll('#menuChips .chip').forEach(c=>{
+    const on=c.dataset.menu?c.dataset.menu===state.menu:c.dataset.cat===state.cat;
+    c.classList.toggle('on',on);
+  });
   document.querySelectorAll('#rpGrid .rp-item').forEach(b=>b.classList.toggle('on',b.dataset.region===state.region));
 }
 function sorted(list){
@@ -1559,7 +1576,7 @@ function refresh(){
 let listSig='';
 function renderList(list,baseCount,inViewCount){
   const el=$('list');
-  const sig=[sourceSig(),baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.region,state.ep,state.nearbyKm,
+  const sig=[sourceSig(),baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.cat,state.region,state.ep,state.nearbyKm,
     state.selected?state.selected.uid:0,
     list.slice(0,state.listLimit).map(p=>p.uid).join(',')].join('|');
   if(sig===listSig)return;listSig=sig;
@@ -1571,6 +1588,7 @@ function renderList(list,baseCount,inViewCount){
     :state.menu?`'${esc(state.menu)}' 맛집 <b>${baseCount.toLocaleString()}</b>곳`
     :state.region&&activeEpObj?`${esc(state.region)} · ${esc(activeEpLabel)} <b>${baseCount.toLocaleString()}</b>곳`
     :state.region?`${esc(state.region)} 댓글 언급 TOP <b>${Math.min(state.listLimit,baseCount)}</b>`
+    :state.cat?`'${esc(state.cat)}' 맛집 <b>${baseCount.toLocaleString()}</b>곳`
     :state.viewportOnly
     ?`지도 안 맛집 <b>${inViewCount.toLocaleString()}</b>곳`
     :`맛집 <b>${baseCount.toLocaleString()}</b>곳`;
@@ -1858,8 +1876,15 @@ function applyRegion(name,fly=true,ep=null){
   refresh();
 }
 function applyMenu(menu){
-  state.menu=menu;state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  state.menu=menu;state.cat='';state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  closeChipRows();
   if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
+  if(isMobile())setSheet('half');
+  refresh();
+}
+function applyCat(cat){
+  state.cat=cat;state.menu='';state.listLimit=PAGE;listSig='';
+  closeChipRows();
   if(isMobile())setSheet('half');
   refresh();
 }
@@ -1869,12 +1894,11 @@ function closeChipRows(){
   });
 }
 function clearModes(){
-  state.menu='';state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  state.menu='';state.cat='';state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
   closeChipRows();
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   refresh();
 }
-chipGroup('catChips','cat',v=>{state.cat=v;});
 function segGroup(id,attr,apply){
   $(id).querySelectorAll('button').forEach(b=>{
     b.addEventListener('click',()=>{
@@ -1909,14 +1933,37 @@ function toggleChipRow(rowId,btnId,build){
   $(btnId).setAttribute('aria-expanded',String(show));
   if(show)build(row);
 }
+function renderMenuPicker(){
+  const row=$('menuChips');
+  if(!row)return;
+  row.innerHTML=`
+    <div class="mp-head">
+      <span>🍜 메뉴 · 업종 랭킹</span>
+      <button type="button" class="rp-reset" id="menuReset"${state.menu||state.cat?'':' hidden'}>전체 보기</button>
+    </div>
+    <div class="mp-sec-label">인기 메뉴</div>
+    <div class="mp-chips">${POPULAR.map(m=>
+      `<button type="button" class="chip${state.menu===m?' on':''}" data-menu="${esc(m)}">${esc(m)}</button>`).join('')}
+    </div>
+    ${TOP_CATS.length?`<div class="mp-sec-label">업종별</div>
+    <div class="mp-chips">${TOP_CATS.map(([k,v])=>
+      `<button type="button" class="chip${state.cat===k?' on':''}" data-cat="${esc(k)}">${esc(k)}<span class="n">${v}</span></button>`).join('')}
+    </div>`:''}`;
+  row.querySelectorAll('.chip[data-menu]').forEach(c=>
+    c.addEventListener('click',()=>{
+      if(state.menu===c.dataset.menu){state.menu='';closeChipRows();refresh();}
+      else applyMenu(c.dataset.menu);
+    }));
+  row.querySelectorAll('.chip[data-cat]').forEach(c=>
+    c.addEventListener('click',()=>{
+      if(state.cat===c.dataset.cat){state.cat='';closeChipRows();refresh();}
+      else applyCat(c.dataset.cat);
+    }));
+  const rst=$('menuReset');
+  if(rst)rst.addEventListener('click',()=>{state.menu='';state.cat='';state.listLimit=PAGE;listSig='';closeChipRows();refresh();});
+}
 $('menuBtn').addEventListener('click',()=>{
-  toggleChipRow('menuChips','menuBtn',row=>{
-    if(row.children.length)return;
-    row.innerHTML=POPULAR.map(m=>
-      `<button class="chip" data-menu="${esc(m)}">${esc(m)}</button>`).join('');
-    row.querySelectorAll('.chip').forEach(c=>
-      c.addEventListener('click',()=>applyMenu(c.dataset.menu)));
-  });
+  toggleChipRow('menuChips','menuBtn',renderMenuPicker);
 });
 const TT_GROUP_ORDER=['인기','전체','서울','경기·인천','강원','충청·대전·세종','전라·광주','경상·부산·대구·울산','제주'];
 let rpGroup='인기';
@@ -1990,7 +2037,6 @@ function resetFilters(){
   closeChipRows();
   syncSourceBarUI();
   $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
-  document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===''));
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
   $('vpToggle').classList.add('on');
   if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
@@ -2289,6 +2335,10 @@ $('infoBtn').addEventListener('click',()=>{
       <div class="info-notes">
         <div class="info-note-item"><span class="ico" aria-hidden="true">⚡</span><span>신규 또간집 에피소드는 방영 직후 바로 데이터 수집과 지도 반영을 시작해요.</span></div>
         <div class="info-note-item"><span class="ico" aria-hidden="true">ℹ️</span><span>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있으니 방문 전 영업 여부를 확인해 주세요.</span></div>
+      </div>
+      <div class="info-letter">
+        <div class="info-letter-head">💌 풍자 언니에게 보내는 작은 편지</div>
+        <div>풍자 언니 진짜 팬이에요! 또간집 오랜 구독자로서 매 회차 너무 재미있게 잘 보고 있습니다. 언젠가 <b>위례</b>에도 한 번만 더 와주시면 안 될까요? 늘 응원하고 있어요!</div>
       </div>
     </div>`;
   overlay.classList.add('open');
