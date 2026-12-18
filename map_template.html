@@ -544,17 +544,9 @@ html[data-theme="dark"] .info-letter-head{color:#FDBA74}
         <img class="brand-logo" src="data:image/png;base64,__LOGO_B64__" alt="또간집">
         <div>
           <h1 class="sr-only">또간집</h1>
-          <div class="sub" id="brandSub">또간집 본편·댓글 맛집 지도 · 총 __TOTAL__곳</div>
+          <div class="sub" id="brandSub">본편·댓글 맛집 지도 · 총 __TOTAL__곳</div>
         </div>
       </a>
-      <div class="head-actions">
-        <button class="icon-btn" id="themeBtn" title="다크 모드" aria-label="다크 모드 전환">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
-        </button>
-        <button class="icon-btn" id="infoBtn" title="데이터 수집 및 표시 안내" aria-label="데이터 수집 및 표시 안내">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-        </button>
-      </div>
     </div>
     <div class="basis-banner" id="basisBanner">
       <div class="basis-head">
@@ -706,7 +698,7 @@ function applyTheme(t,persist){
 }
 const hashTheme=/theme=(dark|light)/.exec(location.hash);
 applyTheme(hashTheme?hashTheme[1]:(store.get('matjip-theme-v2')==='dark'?'dark':'light'));
-$('themeBtn').addEventListener('click',()=>{
+if($('themeBtn'))$('themeBtn').addEventListener('click',()=>{
   applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
 });
 window.__onTheme=t=>{if(mapApi)mapApi.setTheme(t);};
@@ -1282,7 +1274,7 @@ function rebuildUIStats(){
   const winCnt=PLACES.filter(p=>placeSource(p)==='winner').length;
   const showCnt=PLACES.filter(p=>placeSource(p)==='show').length;
   const comCnt=PLACES.filter(p=>placeSource(p)==='comment').length;
-  if($('brandSub'))$('brandSub').textContent=`또간집 본편·댓글 맛집 지도 · 총 ${PLACES.length.toLocaleString()}곳`;
+  if($('brandSub'))$('brandSub').textContent=`본편·댓글 맛집 지도 · 총 ${PLACES.length.toLocaleString()}곳`;
   if($('cntAll'))$('cntAll').textContent=PLACES.length.toLocaleString();
   if($('cntWin'))$('cntWin').textContent=winCnt.toLocaleString();
   if($('cntShow'))$('cntShow').textContent=showCnt.toLocaleString();
@@ -2321,7 +2313,7 @@ const DEFAULT_RULES=[
   '어떠한 서비스나 협찬도 받지 않아요.',
   '최종 1등 맛집엔 풍자 포스터(삐라)를 증정해요.'
 ];
-$('infoBtn').addEventListener('click',()=>{
+function openInfoModal(){
   const rulesList=(SHOW_RULES.length?SHOW_RULES:DEFAULT_RULES).map(r=>r.replace(/지역\s*內/g,'지역 안'));
   sheet.innerHTML=`
     <button class="close" id="infoClose" aria-label="닫기">✕</button>
@@ -2366,15 +2358,16 @@ $('infoBtn').addEventListener('click',()=>{
         <div class="info-note-item"><span class="ico" aria-hidden="true">ℹ️</span><span>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있으니 방문 전 영업 여부를 확인해 주세요.</span></div>
       </div>
       <div class="info-letter">
-        <div class="info-letter-head">💌 풍자 언니에게 보내는 작은 편지</div>
-        <div>풍자 언니 진짜 팬이에요! 또간집 오랜 구독자로서 매 회차 너무 재미있게 잘 보고 있습니다. 언젠가 <b>위례</b>에도 한 번만 더 와주시면 안 될까요? 늘 응원하고 있어요!</div>
+        <div class="info-letter-head">💌 풍자 언니 · 스튜디오 수제 제작진께</div>
+        <div>풍자 언니 진짜 팬이에요! 또간집 오랜 구독자로서 매 회차 너무 재미있게 잘 보고 있습니다. 그리고 스튜디오 수제 제작진분들도 앞으로 <b>댓간집</b> 촬영하실 때 이 사이트를 편하게 활용하시면 좋겠어요! 늘 응원하고 있습니다.</div>
       </div>
     </div>`;
   overlay.classList.add('open');
   $('infoClose').onclick=closeInfo;
-});
+}
+if($('infoBtn'))$('infoBtn').addEventListener('click',openInfoModal);
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeInfo();});
-if($('basisMoreBtn'))$('basisMoreBtn').addEventListener('click',()=>$('infoBtn').click());
+if($('basisMoreBtn'))$('basisMoreBtn').addEventListener('click',openInfoModal);
 
 /* ---------- 시작 및 엔진 부트스트랩 ---------- */
 function applyInitialHash(){
