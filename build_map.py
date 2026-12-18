@@ -402,12 +402,12 @@ def load_b64_asset(file_path, regex_pattern, label):
 
 template = (ROOT / 'map_template.html').read_text(encoding='utf-8')
 logo_b64 = load_b64_asset(
-    ROOT / 'vendor' / 'daetganjip-logo.png',
+    ROOT / 'vendor' / 'ttoganjip-logo.png',
     r'class="brand-logo"\s+src="data:image/png;base64,([A-Za-z0-9+/=]+)"',
     'logo',
 )
 favicon_b64 = load_b64_asset(
-    ROOT / 'vendor' / 'daetganjip-favicon.png',
+    ROOT / 'vendor' / 'ttoganjip-favicon.png',
     r'rel="icon"[^>]*href="data:image/png;base64,([A-Za-z0-9+/=]+)"',
     'favicon',
 )

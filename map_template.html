@@ -1,22 +1,22 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>댓간집 · 또간집 댓글 맛집 지도</title>
-<meta name="description" content="또간집 전 회차 댓글에서 구독자들이 직접 추천한 맛집 2,095곳을 추천자 수 랭킹과 지도로 보여주는 댓간집 지도">
+<title>또간집 · 본편·댓글 맛집 지도</title>
+<meta name="description" content="또간집 전 회차 본편 출연·1등집과 구독자 댓글 추천 맛집을 랭킹과 지도로 보여주는 또간집 지도">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="댓간집">
-<meta property="og:title" content="댓간집 · 또간집 댓글 맛집 지도">
-<meta property="og:description" content="또간집 전 회차 댓글 40,522개를 분석해 구독자들이 직접 추천한 맛집 2,095곳을 추천자 수 랭킹과 지도로 모았어요.">
+<meta property="og:site_name" content="또간집">
+<meta property="og:title" content="또간집 · 본편·댓글 맛집 지도">
+<meta property="og:description" content="또간집 전 회차 본편 출연·1등집과 구독자 댓글 추천 맛집을 추천자 수 랭킹과 지도로 모았어요.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://matjiplab.vercel.app/">
 <meta property="og:image" content="https://matjiplab.vercel.app/api/og">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="댓간집 · 또간집 댓글 맛집 지도">
+<meta property="og:image:alt" content="또간집 · 본편·댓글 맛집 지도">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://matjiplab.vercel.app/api/og">
-<meta name="twitter:title" content="댓간집 · 또간집 댓글 맛집 지도">
+<meta name="twitter:title" content="또간집 · 본편·댓글 맛집 지도">
 <meta name="twitter:description" content="댓글에서 직접 추천한 맛집 2,095곳, 추천자 수 랭킹과 지도로 한눈에.">
 <link rel="icon" type="image/png" href="data:image/png;base64,__FAVICON_B64__">
 <style>__LEAFLET_CSS__</style>
@@ -164,8 +164,6 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
 #q{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;font-size:15px;color:var(--ink);letter-spacing:-.02em}
 #q::placeholder{color:var(--faint)}
 #q::-webkit-search-cancel-button{display:none}
-.kbd{flex:none;font-size:11px;font-weight:700;color:var(--faint);border:1px solid var(--line);border-bottom-width:2px;
-  border-radius:6px;padding:2px 6px;background:var(--surface)}
 .clear-q{flex:none;width:30px;height:30px;border-radius:50%;background:var(--line);color:var(--body);
   display:none;align-items:center;justify-content:center;font-size:12px}
 .clear-q.show{display:flex}
@@ -433,14 +431,35 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
 .close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
   background:var(--surface);cursor:pointer;font-size:14px;color:var(--muted);display:flex;align-items:center;justify-content:center}
 .close:hover{color:var(--ink);background:var(--bg)}
-.info-body{font-size:14px;color:var(--body);line-height:1.72}
-.info-body p{margin:0 0 12px}
+.info-body{font-size:13.5px;color:var(--body);line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
+.info-body p{margin:0 0 10px}
 .info-body a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
-.info-body h2{font-size:20px;font-weight:800;color:var(--ink);margin:0 40px 14px 0;letter-spacing:-.03em}
-.info-rules{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.info-rules h3{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--ink)}
-.info-rules ol{margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:var(--body)}
-.info-rules li{margin-bottom:3px}
+.info-body h2{font-size:19px;font-weight:800;color:var(--ink);margin:0 40px 6px 0;letter-spacing:-.03em}
+.info-sub{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.55}
+.info-sec-label{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.03em;margin:0 0 8px}
+.info-tiers{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.info-tier{display:flex;align-items:center;gap:12px;padding:11px 13px}
+.info-tier + .info-tier{border-top:1px solid var(--line-soft)}
+.info-tier .lg-pill{flex:none;width:28px;height:28px;min-width:28px;font-size:13px;padding:0;box-shadow:none}
+.info-tier .lg-pill.comment{font-size:12px}
+.info-tier-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.info-tier-txt b{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.info-tier-txt span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.info-foot-note{font-size:12px;color:var(--muted);margin:8px 0 14px;padding:0 2px}
+details.info-rules{margin:0 0 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+details.info-rules summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:11px 14px;font-size:13px;font-weight:800;color:var(--ink);user-select:none}
+details.info-rules summary::-webkit-details-marker{display:none}
+details.info-rules summary::after{content:"▾";font-size:12px;color:var(--muted);transition:transform .16s}
+details.info-rules[open] summary::after{transform:rotate(180deg)}
+details.info-rules[open] summary{border-bottom:1px solid var(--line-soft)}
+.info-rules-body{padding:11px 14px 12px}
+.info-rule-list{margin:0;padding-left:18px;font-size:12.5px;line-height:1.65;color:var(--body)}
+.info-rule-list li + li{margin-top:3px}
+.info-rules-src{margin:9px 0 0;font-size:12px;color:var(--muted)}
+.info-notes{border-radius:12px;background:var(--bg);border:1px solid var(--line-soft);padding:11px 13px;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.info-note-item{display:flex;align-items:flex-start;gap:7px}
+.info-note-item .ico{flex:none;line-height:1.4}
 
 /* ---------- 데스크톱: 사이드 패널 + 지도 ---------- */
 @media(min-width:1024px){
@@ -457,7 +476,6 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   .grabber{display:block;width:100%;padding:10px 0 2px;cursor:grab;touch-action:none;flex:none}
   .grabber i{display:block;width:40px;height:5px;border-radius:999px;background:var(--line);margin:0 auto}
   .panel-head{padding-top:4px}
-  .kbd{display:none}
   .leaflet-control-zoom{display:none}
   #locateBtn{bottom:calc(282px + env(safe-area-inset-bottom))}
   .countbar{display:none}
@@ -512,10 +530,10 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   <button class="grabber" id="grabber" aria-label="목록 펼치기/접기"><i></i></button>
   <div class="panel-head">
     <div class="brand">
-      <a class="brand-home" href="/" aria-label="댓간집 홈으로 이동">
-        <img class="brand-logo" src="data:image/png;base64,__LOGO_B64__" alt="댓간집">
+      <a class="brand-home" href="/" aria-label="또간집 홈으로 이동">
+        <img class="brand-logo" src="data:image/png;base64,__LOGO_B64__" alt="또간집">
         <div>
-          <h1 class="sr-only">댓간집</h1>
+          <h1 class="sr-only">또간집</h1>
           <div class="sub" id="brandSub">또간집 본편·댓글 맛집 지도 · 총 __TOTAL__곳</div>
         </div>
       </a>
@@ -530,7 +548,7 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
     </div>
     <div class="basis-banner" id="basisBanner">
       <div class="basis-head">
-        <span>📌 댓간집 맛집 표시 안내</span>
+        <span>📌 또간집 맛집 표시 안내</span>
         <button type="button" class="basis-more" id="basisMoreBtn">자세히 ›</button>
       </div>
       <ul class="basis-list">
@@ -545,18 +563,17 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         <input id="q" type="search" placeholder="가게, 메뉴, 지역으로 검색" autocomplete="off" enterkeyhint="search" aria-label="맛집 검색">
         <button class="clear-q" id="clearQ" aria-label="검색 지우기">✕</button>
-        <span class="kbd">/</span>
       </div>
       <div class="results" id="results" role="listbox"></div>
     </div>
   </div>
 
   <div id="listView" style="display:flex;flex-direction:column;flex:1;min-height:0">
-    <div class="source-bar" id="sourceBar" role="tablist" aria-label="출처 필터">
-      <button class="src-btn on" data-src="all">전체<span class="n" id="cntAll">__TOTAL__</span></button>
-      <button class="src-btn" data-src="winner">🏆 1등집<span class="n" id="cntWin">0</span></button>
-      <button class="src-btn" data-src="show">🎬 본편 출연<span class="n" id="cntShow">0</span></button>
-      <button class="src-btn" data-src="comment">💬 댓글 추천<span class="n" id="cntComment">0</span></button>
+    <div class="source-bar" id="sourceBar" role="group" aria-label="출처 필터">
+      <button class="src-btn on" data-src="all" aria-pressed="true">전체<span class="n" id="cntAll">__TOTAL__</span></button>
+      <button class="src-btn" data-src="winner" aria-pressed="false">🏆 1등집<span class="n" id="cntWin">0</span></button>
+      <button class="src-btn" data-src="show" aria-pressed="false">🎬 본편 출연<span class="n" id="cntShow">0</span></button>
+      <button class="src-btn" data-src="comment" aria-pressed="false">💬 댓글 추천<span class="n" id="cntComment">0</span></button>
     </div>
     <div class="mode-bar">
       <button class="mode-btn" id="nearbyBtn">📍 내 주변 맛집</button>
@@ -1198,9 +1215,28 @@ function createNaverMapEngine(el,initialView){
 }
 
 /* ---------- 상태 & 데이터 병합 ---------- */
-const state={source:'all',sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
+const state={sources:new Set(),sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
   selected:null,userLoc:null,listLimit:PAGE};
 let dataLoaded=false;
+
+function placeSource(p){
+  if(p.showRole==='winner')return'winner';
+  if(p.showRole==='featured')return'show';
+  return'comment';
+}
+function sourceSig(){
+  return state.sources.size?[...state.sources].sort().join(','):'all';
+}
+function syncSourceBarUI(){
+  const bar=$('sourceBar');if(!bar)return;
+  const allOn=state.sources.size===0;
+  bar.querySelectorAll('.src-btn').forEach(b=>{
+    const s=b.dataset.src;
+    const on=s==='all'?allOn:state.sources.has(s);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+}
 
 function distKm(a,b){
   const R=6371,dLa=(b[0]-a[0])*Math.PI/180,dLo=(b[1]-a[1])*Math.PI/180;
@@ -1235,9 +1271,9 @@ function jitterDuplicates(){
 }
 
 function rebuildUIStats(){
-  const winCnt=PLACES.filter(p=>p.showRole==='winner').length;
-  const showCnt=PLACES.filter(p=>p.showRole==='winner'||p.showRole==='featured').length;
-  const comCnt=PLACES.filter(p=>p.hasComment).length;
+  const winCnt=PLACES.filter(p=>placeSource(p)==='winner').length;
+  const showCnt=PLACES.filter(p=>placeSource(p)==='show').length;
+  const comCnt=PLACES.filter(p=>placeSource(p)==='comment').length;
   if($('brandSub'))$('brandSub').textContent=`또간집 본편·댓글 맛집 지도 · 총 ${PLACES.length.toLocaleString()}곳`;
   if($('cntAll'))$('cntAll').textContent=PLACES.length.toLocaleString();
   if($('cntWin'))$('cntWin').textContent=winCnt.toLocaleString();
@@ -1429,10 +1465,7 @@ function epRoleRank(p,ep){
 function filtered(){
   const nm=norm(state.menu);
   return PLACES.filter(p=>
-    (state.source==='all'||
-     (state.source==='winner'&&p.showRole==='winner')||
-     (state.source==='show'&&(p.showRole==='winner'||p.showRole==='featured'))||
-     (state.source==='comment'&&p.hasComment))&&
+    (state.sources.size===0||state.sources.has(placeSource(p)))&&
     (!state.sido||p.sido===state.sido)&&
     (!state.cat||p.category===state.cat)&&
     (!nm||p._menus.some(m=>m.includes(nm)))&&
@@ -1495,7 +1528,7 @@ function sorted(list){
 }
 let filterCacheSig='',cachedBase=[],cachedPinSorted=[];
 function getFilteredData(){
-  const sig=[state.source,state.sido,state.cat,state.min,state.menu,state.region,state.ep,
+  const sig=[sourceSig(),state.sido,state.cat,state.min,state.menu,state.region,state.ep,
     state.nearbyKm,state.userLoc?state.userLoc.join(','):'',PLACES.length].join('|');
   if(sig===filterCacheSig)return{base:cachedBase,pinSorted:cachedPinSorted};
   filterCacheSig=sig;
@@ -1518,7 +1551,8 @@ function refresh(){
   updateBanner();
   const list=sorted(listBase);
   renderList(list,base.length,inView.length);
-  const srcLabel=state.source==='winner'?'1등집':state.source==='show'?'본편 출연':state.source==='comment'?'댓글 추천':'';
+  const srcLabel=[['winner','1등집'],['show','본편 출연'],['comment','댓글 추천']]
+    .filter(([k])=>state.sources.has(k)).map(([,l])=>l).join('+');
   const zoomHint=(culled&&zoom<14)?' · <span class="cap">확대 시 모두 표시</span>':'';
   $('countbar').innerHTML=(srcLabel
     ?`${srcLabel} · 지도 내 <b>${inView.length.toLocaleString()}</b> / <b>${base.length.toLocaleString()}</b>곳${zoomHint}`
@@ -1527,7 +1561,7 @@ function refresh(){
 let listSig='';
 function renderList(list,baseCount,inViewCount){
   const el=$('list');
-  const sig=[state.source,baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.region,state.ep,state.nearbyKm,
+  const sig=[sourceSig(),baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.region,state.ep,state.nearbyKm,
     state.selected?state.selected.uid:0,
     list.slice(0,state.listLimit).map(p=>p.uid).join(',')].join('|');
   if(sig===listSig)return;listSig=sig;
@@ -1789,13 +1823,20 @@ function closeDetail(){
 /* ---------- 필터 ---------- */
 $('sourceBar').addEventListener('click',e=>{
   const btn=e.target.closest('.src-btn');if(!btn)return;
-  state.source=btn.dataset.src;
+  const src=btn.dataset.src;
+  if(src==='all'){
+    state.sources.clear();
+  }else{
+    if(state.sources.has(src))state.sources.delete(src);
+    else state.sources.add(src);
+    if(state.sources.size===3)state.sources.clear();
+  }
+  syncSourceBarUI();
   state.listLimit=PAGE;listSig='';
-  $('sourceBar').querySelectorAll('.src-btn').forEach(b=>b.classList.toggle('on',b===btn));
-  if((state.source==='winner'||state.source==='show')&&state.sort==='authors'){
+  if(state.sources.size>0&&!state.sources.has('comment')&&state.sort==='authors'){
     state.sort='ep';
     $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='ep'));
-  }else if((state.source==='all'||state.source==='comment')&&state.sort==='ep'){
+  }else if((state.sources.size===0||state.sources.has('comment'))&&state.sort==='ep'){
     state.sort='authors';
     $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
   }
@@ -1950,11 +1991,11 @@ document.querySelectorAll('#nearSeg button').forEach(b=>
     refresh();
   }));
 function resetFilters(){
-  state.source='all';state.sido='';state.cat='';state.min=0;state.sort='authors';
+  state.sources.clear();state.sido='';state.cat='';state.min=0;state.sort='authors';
   state.viewportOnly=true;state.listLimit=PAGE;
   state.menu='';state.region='';state.ep=null;state.nearbyKm=0;listSig='';
   closeChipRows();
-  $('sourceBar').querySelectorAll('.src-btn').forEach(b=>b.classList.toggle('on',b.dataset.src==='all'));
+  syncSourceBarUI();
   $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
   document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===''));
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
@@ -2203,31 +2244,59 @@ function setSheet(name,animate=true){
 const overlay=$('overlay'),sheet=$('sheet');
 function closeInfo(){overlay.classList.remove('open');}
 const DEFAULT_RULES=[
-  '촬영 당일 시민 즉석 인터뷰로 추천받고 방문한다.',
-  '방문한 지역 주민에게 추천받는다.',
-  '내가 2번 이상 방문한 지역 內 나만의 맛집으로 추천 가능하다.',
-  '프랜차이즈 음식점 불가, 단, 지역 내에서 5개 미만으로 운영하는 체인점은 가능하다.',
-  '가족 관계 및 지인이 운영하는 음식점 불가하다.',
-  '당일 예약 없이 방문 후 사장님이 촬영을 허가한 음식점만 촬영.',
-  '서비스는 받지 않는다.',
-  '최종 맛집에 선정된 음식점엔 풍자 포스터를 증정한다.'
+  '촬영 당일 시민 즉석 인터뷰로 추천받고 방문해요.',
+  '방문한 지역 주민에게 추천받아요.',
+  '내가 2번 이상 방문한 지역 안 나만의 맛집으로 추천 가능해요.',
+  '프랜차이즈 음식점은 불가하나, 지역 내 5개 미만 체인점은 가능해요.',
+  '가족·지인이 운영하는 음식점은 제외해요.',
+  '당일 예약 없이 방문해 사장님이 촬영을 허가한 곳만 촬영해요.',
+  '어떠한 서비스나 협찬도 받지 않아요.',
+  '최종 1등 맛집엔 풍자 포스터(삐라)를 증정해요.'
 ];
 $('infoBtn').addEventListener('click',()=>{
-  const rulesList=SHOW_RULES.length?SHOW_RULES:DEFAULT_RULES;
+  const rulesList=(SHOW_RULES.length?SHOW_RULES:DEFAULT_RULES).map(r=>r.replace(/지역\s*內/g,'지역 안'));
   sheet.innerHTML=`
     <button class="close" id="infoClose" aria-label="닫기">✕</button>
     <div class="info-body">
       <h2>데이터 수집 및 표시 안내</h2>
-      ${META.note?`<p><b>${esc(META.note)}</b></p>`:''}
-      <p><b>🏆 1등집(또갈집) · 🎬 본편 출연</b>은 <a href="https://youtube.com/@studio_suze?si=uDYPPiSdDU6FCy_o" target="_blank" rel="noopener">스튜디오 수제 〈또간집〉</a> 본편 영상 자막에서 추출해 위치를 확인한 가게이고, <b>💬 댓글 추천</b>은 전 회차 댓글에서 추천 ${META.minAuthors}명 이상을 받고 공공데이터 상가정보로 실존이 확인된 ${META.total.toLocaleString()}곳이에요.</p>
-      <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 지도 위에서 <b>🏆 방송 1등</b>(레드·골드), <b>🎬 방송 출연</b>(청록), <b>💬 댓글 언급</b>(파랑·언급 횟수)으로 구분해 확인할 수 있어요.</p>
-      <div class="info-rules">
-        <h3>📋 또간집 공식 선정 룰</h3>
-        <ol>${rulesList.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
-        <p style="margin:6px 0 0;font-size:12px">보류·비공개·취소 등 회차별 상세 내역 포함 출처: <a href="https://namu.wiki/w/%EB%98%90%EA%B0%84%EC%A7%91" target="_blank" rel="noopener">나무위키 〈또간집〉 ›</a></p>
+      <p class="info-sub"><a href="https://youtube.com/@studio_suze?si=uDYPPiSdDU6FCy_o" target="_blank" rel="noopener">스튜디오 수제 〈또간집〉</a> 본편 출연집과 유튜브 댓글 추천을 모은 지도예요.</p>
+      ${META.note?`<p style="font-size:12.5px"><b>${esc(META.note)}</b></p>`:''}
+      <div class="info-sec-label">지도 마커 기준</div>
+      <div class="info-tiers">
+        <div class="info-tier">
+          <span class="lg-pill win" aria-hidden="true">🏆</span>
+          <div class="info-tier-txt">
+            <b>1등집 (또갈집)</b>
+            <span>또간집 회차별 최종 1등 선정 매장</span>
+          </div>
+        </div>
+        <div class="info-tier">
+          <span class="lg-pill show" aria-hidden="true">🎬</span>
+          <div class="info-tier-txt">
+            <b>본편 출연</b>
+            <span>방송 본편·시민 인터뷰에 소개된 매장</span>
+          </div>
+        </div>
+        <div class="info-tier">
+          <span class="lg-pill comment" aria-hidden="true">💬</span>
+          <div class="info-tier-txt">
+            <b>댓글 추천</b>
+            <span>댓글 ${META.minAuthors}명+ 추천 · 상가정보 실존 확인 ${META.total.toLocaleString()}곳</span>
+          </div>
+        </div>
       </div>
-      <p>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있어요. 방문 전 영업 여부를 확인하세요.</p>
-      <p>신규 또간집 에피소드는 방영 직후 바로 데이터 수집과 지도 반영을 시작해요.</p>
+      <div class="info-foot-note">본편과 댓글에 모두 등장한 가게는 방송 마커로 통합해 표시해요.</div>
+      <details class="info-rules">
+        <summary><span>📋 또간집 공식 선정 룰 (${rulesList.length}가지)</span></summary>
+        <div class="info-rules-body">
+          <ol class="info-rule-list">${rulesList.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+          <p class="info-rules-src">보류·비공개·취소 등 회차별 상세 출처: <a href="https://namu.wiki/w/%EB%98%90%EA%B0%84%EC%A7%91" target="_blank" rel="noopener">나무위키 〈또간집〉 ›</a></p>
+        </div>
+      </details>
+      <div class="info-notes">
+        <div class="info-note-item"><span class="ico" aria-hidden="true">⚡</span><span>신규 또간집 에피소드는 방영 직후 바로 데이터 수집과 지도 반영을 시작해요.</span></div>
+        <div class="info-note-item"><span class="ico" aria-hidden="true">ℹ️</span><span>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있으니 방문 전 영업 여부를 확인해 주세요.</span></div>
+      </div>
     </div>`;
   overlay.classList.add('open');
   $('infoClose').onclick=closeInfo;
@@ -2237,10 +2306,19 @@ if($('basisMoreBtn'))$('basisMoreBtn').addEventListener('click',()=>$('infoBtn')
 
 /* ---------- 시작 및 엔진 부트스트랩 ---------- */
 function applyInitialHash(){
-  const hashSrc=/src=(all|winner|show|comment)/.exec(location.hash);
+  const hashSrc=/src=([a-z,]+)/.exec(location.hash);
   if(hashSrc){
-    const btn=$(`sourceBar`).querySelector(`.src-btn[data-src="${hashSrc[1]}"]`);
-    if(btn)setTimeout(()=>btn.click(),150);
+    const parts=hashSrc[1].split(',').filter(s=>s==='winner'||s==='show'||s==='comment');
+    state.sources.clear();
+    if(parts.length&&parts.length<3&&!hashSrc[1].split(',').includes('all')){
+      parts.forEach(s=>state.sources.add(s));
+    }
+    syncSourceBarUI();
+    if(state.sources.size>0&&!state.sources.has('comment')&&state.sort==='authors'){
+      state.sort='ep';
+      $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='ep'));
+    }
+    refresh();
   }
   const hashRegion=/region=([^&]+)/.exec(location.hash);
   const hashEp=/(?:^|[&#])ep=(\d+)/.exec(location.hash);
