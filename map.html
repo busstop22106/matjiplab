@@ -939,7 +939,7 @@ html[data-theme="dark"] .src-btn[data-src="all"].on{background:#F1F5F9;border-co
 .mode-btn{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
   font-size:13px;font-weight:700;color:var(--body);white-space:nowrap;transition:transform .15s,background .15s}
 .mode-btn:active{transform:scale(.96)}
-.mode-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mode-btn.on,.mode-btn[aria-expanded="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .near-seg{display:none;gap:4px}
 .near-seg.show{display:flex}
 .near-seg button{padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg);
@@ -2018,6 +2018,8 @@ function updateBanner(){
   $('nearSeg').classList.toggle('show',!!state.nearbyKm);
   $('menuBtn').classList.toggle('on',!!state.menu);
   $('regionBtn').classList.toggle('on',!!state.region);
+  document.querySelectorAll('#menuChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.menu===state.menu));
+  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.region===state.region));
 }
 function sorted(list){
   const roleRank=p=>p.showRole==='winner'?2:p.showRole==='featured'?1:0;
@@ -2298,8 +2300,14 @@ function applyMenu(menu){
   if(isMobile())setSheet('half');
   refresh();
 }
+function closeChipRows(){
+  [['menuChips','menuBtn'],['regionChips','regionBtn']].forEach(([r,b])=>{
+    $(r).style.display='none';$(b).setAttribute('aria-expanded','false');
+  });
+}
 function clearModes(){
   state.menu='';state.region='';state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  closeChipRows();
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   refresh();
 }
@@ -2381,6 +2389,7 @@ $('nearbyBtn').addEventListener('click',()=>{
   if(state.nearbyKm){clearModes();return;}
   locate(true,()=>{
     state.nearbyKm=3;state.menu='';state.region='';state.listLimit=PAGE;listSig='';
+    closeChipRows();
     document.querySelectorAll('#nearSeg button').forEach(b=>
       b.classList.toggle('on',b.dataset.km==='3'));
     if(isMobile())setSheet('half');
@@ -2399,6 +2408,7 @@ function resetFilters(){
   state.source='all';state.sido='';state.cat='';state.min=0;state.sort='authors';
   state.viewportOnly=true;state.listLimit=PAGE;
   state.menu='';state.region='';state.nearbyKm=0;listSig='';
+  closeChipRows();
   $('sourceBar').querySelectorAll('.src-btn').forEach(b=>b.classList.toggle('on',b.dataset.src==='all'));
   $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
   document.querySelectorAll('#sidoChips .chip,#catChips .chip').forEach((c,i)=>{
