@@ -150,6 +150,8 @@ html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
 .basis-more{font-size:11.5px;font-weight:700;color:var(--accent);white-space:nowrap}
 .basis-more:hover{text-decoration:underline}
 .basis-banner p{margin:0}
+.basis-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.basis-list li{display:flex;align-items:baseline;gap:5px}
 .basis-banner b{color:var(--ink);font-weight:700}
 
 /* 검색 */
@@ -366,6 +368,7 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
 .close:hover{color:var(--ink);background:var(--bg)}
 .info-body{font-size:14px;color:var(--body);line-height:1.72}
 .info-body p{margin:0 0 12px}
+.info-body a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .info-body h2{font-size:20px;font-weight:800;color:var(--ink);margin:0 40px 14px 0;letter-spacing:-.03em}
 
 /* ---------- 데스크톱: 사이드 패널 + 지도 ---------- */
@@ -439,17 +442,21 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
         <button class="icon-btn" id="themeBtn" title="다크 모드" aria-label="다크 모드 전환">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
         </button>
-        <button class="icon-btn" id="infoBtn" title="데이터 안내" aria-label="데이터 안내">
+        <button class="icon-btn" id="infoBtn" title="데이터 수집 및 표시 안내" aria-label="데이터 수집 및 표시 안내">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
         </button>
       </div>
     </div>
     <div class="basis-banner" id="basisBanner">
       <div class="basis-head">
-        <span>📌 댓간집 맛집 표시 기준</span>
+        <span>📌 댓간집 맛집 표시 안내</span>
         <button type="button" class="basis-more" id="basisMoreBtn">자세히 ›</button>
       </div>
-      <p><b>🏆 1등집 · 🎬 본편 출연</b>은 또간집 유튜브 영상의 1등·인터뷰 맛집이며, <b>💬 댓글</b>은 전 회차 유튜브 댓글을 수집해 <b>언급 횟수</b>로 표시합니다.</p>
+      <ul class="basis-list">
+        <li><span aria-hidden="true">🏆</span><span><b>또간집 1등집</b> · 또간집 유튜브 최종 1등 맛집</span></li>
+        <li><span aria-hidden="true">🎬</span><span><b>또간집 본편 출연</b> · 영상 본편·인터뷰 소개 맛집</span></li>
+        <li><span aria-hidden="true">💬</span><span><b>유튜브 댓글 언급</b> · 전 회차 댓글 수집 · 언급 횟수 표시</span></li>
+      </ul>
     </div>
     __NOTE_HTML__
     <div class="search-wrap">
@@ -1844,15 +1851,12 @@ $('infoBtn').addEventListener('click',()=>{
   sheet.innerHTML=`
     <button class="close" id="infoClose" aria-label="닫기">✕</button>
     <div class="info-body">
-      <h2>데이터 안내</h2>
+      <h2>데이터 수집 및 표시 안내</h2>
       ${META.note?`<p><b>${esc(META.note)}</b></p>`:''}
-      <p><b>🏆 1등집(또갈집) · 🎬 본편 출연</b>은 스튜디오 수제 〈또간집〉 본편 영상 자막에서 추출해 위치를 확인한 가게이고, <b>💬 댓글 추천</b>은 전 회차 댓글에서 추천 ${META.minAuthors}명 이상을 받고 공공데이터 상가정보로 실존이 확인된 ${META.total.toLocaleString()}곳이에요.</p>
-      <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 지도 위에서 <b>🏆 방송 1등</b>(레드·골드), <b>🎬 방송 출연</b>(청록), <b>💬 댓글 언급</b>(파랑·언급 횟수)을 클러스터 묶음 없이 개별 마커로 확인할 수 있어요.</p>
+      <p><b>🏆 1등집(또갈집) · 🎬 본편 출연</b>은 <a href="https://youtube.com/@studio_suze?si=uDYPPiSdDU6FCy_o" target="_blank" rel="noopener">스튜디오 수제 〈또간집〉</a> 본편 영상 자막에서 추출해 위치를 확인한 가게이고, <b>💬 댓글 추천</b>은 전 회차 댓글에서 추천 ${META.minAuthors}명 이상을 받고 공공데이터 상가정보로 실존이 확인된 ${META.total.toLocaleString()}곳이에요.</p>
+      <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 지도 위에서 <b>🏆 방송 1등</b>(레드·골드), <b>🎬 방송 출연</b>(청록), <b>💬 댓글 언급</b>(파랑·언급 횟수)으로 구분해 확인할 수 있어요.</p>
       <p>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있어요. 방문 전 영업 여부를 확인하세요.</p>
-      <p>${mapApi&&mapApi.engineName==='naver'
-        ?'지도 배경은 네이버 지도(Web Dynamic Map)를 사용하며, 지도 연결이 원활하지 않으면 기본 지도(행정구역 경계)로 자동 전환돼요.'
-        :'지도 타일을 불러오지 못하는 환경에서는 통계청 행정구역 경계(2018)를 배경으로 표시해요.'}</p>
-      <p style="color:var(--faint);font-size:13px">댓간집 · matjiplab</p>
+      <p>신규 또간집 에피소드는 방영 직후 바로 데이터 수집과 지도 반영을 시작해요.</p>
     </div>`;
   overlay.classList.add('open');
   $('infoClose').onclick=closeInfo;
