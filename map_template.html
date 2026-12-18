@@ -76,52 +76,50 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(11,18,32,.7
 .tiles-light .leaflet-tile{filter:saturate(.38) brightness(1.05) contrast(.94)}
 .tiles-dark .leaflet-tile{filter:invert(90%) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.55)}
 
-/* 마커: Airbnb 가격 핀처럼 숫자 알약 */
-.pin{width:max-content;display:flex;align-items:center;gap:3px;justify-content:center;height:30px;padding:0 10px;border-radius:999px;
-  font-size:13px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
-  box-shadow:0 2px 10px rgba(15,23,42,.28);border:2px solid #fff;
+/* 마커: 3종 출처 색상 분리 (방송 1등=레드·골드 🏆 / 방송 출연=청록 🎬 / 댓글 언급=파랑 숫자) */
+.pin{width:max-content;display:flex;align-items:center;gap:3px;justify-content:center;
+  height:26px;min-width:26px;padding:0 7px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
+  box-shadow:0 2px 8px rgba(15,23,42,.26);border:2px solid #fff;
   transition:transform .18s var(--spring),background .15s,color .15s;transform-origin:50% 100%}
 .pin .pname{display:none;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis}
-.show-names .pin .pname{display:inline}
-.pin.t1{background:var(--ink);color:#FACC15;height:34px;padding:0 12px;font-size:14px}
-html[data-theme="dark"] .pin.t1{background:#FACC15;color:#0F172A;border-color:#0F172A}
-.pin.t2{background:var(--accent);color:#fff}
-.pin.t3{background:#fff;color:var(--accent-deep);border-color:var(--accent)}
-.pin.show{background:#14594A;color:#fff;border-color:#fff;height:32px;padding:0 11px;font-size:13px;box-shadow:0 2px 10px rgba(20,89,74,.38)}
-html[data-theme="dark"] .pin.show{background:#14594A;color:#F8FAFC;border-color:#A7F3D0}
-.pin.win{background:#C62F1D;color:#fff;border-color:#FACC15;height:34px;padding:0 12px;font-size:14px;box-shadow:0 3px 12px rgba(198,47,29,.42)}
+.show-names .pin .pname,.pin.sel .pname{display:inline}
+.pin .cbadge{display:inline-flex;align-items:center;gap:2px}
+.pin .cbadge .ico{font-size:11px;line-height:1}
+.zoom-far .pin .cbadge{gap:1.5px}
+.zoom-far .pin .cbadge .ico{font-size:9px}
+.pin.c-hi{background:#1D4ED8;color:#fff;border-color:#fff}
+.pin.c-md{background:#2563EB;color:#fff;border-color:#fff}
+.pin.c-lo{background:#EFF6FF;color:#1D4ED8;border-color:#3B82F6}
+html[data-theme="dark"] .pin.c-lo{background:#172554;color:#93C5FD;border-color:#3B82F6}
+.pin.show{background:#0F766E;color:#fff;border-color:#fff;height:30px;min-width:30px;padding:0 7px;font-size:14px;box-shadow:0 2px 10px rgba(15,118,110,.38)}
+html[data-theme="dark"] .pin.show{background:#0F766E;color:#F8FAFC;border-color:#5EEAD4}
+.pin.win{background:#C62F1D;color:#fff;border-color:#FACC15;height:32px;min-width:32px;padding:0 7px;font-size:15px;box-shadow:0 3px 12px rgba(198,47,29,.42)}
 html[data-theme="dark"] .pin.win{background:#C62F1D;color:#fff;border-color:#FACC15}
+.show-names .pin.win,.show-names .pin.show,.pin.win.sel,.pin.show.sel{padding:0 10px;font-size:13px}
+.zoom-far .pin{height:20px;min-width:20px;padding:0 5px;font-size:10px;border-width:1.5px;box-shadow:0 1px 4px rgba(15,23,42,.24)}
+.zoom-far .pin.show{height:24px;min-width:24px;padding:0 4px;font-size:12px}
+.zoom-far .pin.win{height:26px;min-width:26px;padding:0 4px;font-size:14px}
 .pin:hover,.pin.hl{transform:scale(1.16);z-index:5}
-.pin.sel{background:var(--ink);color:#fff;border-color:#fff;transform:scale(1.22)}
-html[data-theme="dark"] .pin.sel{background:#fff;color:#0F172A}
+.pin.sel,.zoom-far .pin.sel{background:var(--ink);color:#fff;border-color:#fff;height:32px;min-width:32px;padding:0 11px;font-size:13px;border-width:2px;transform:scale(1.12)}
+html[data-theme="dark"] .pin.sel,html[data-theme="dark"] .zoom-far .pin.sel{background:#fff;color:#0F172A;border-color:#0F172A}
 .pin-wrap{position:relative;width:max-content}
 .pin-wrap.sel::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;
   border:2px solid var(--accent);transform:translate(-50%,-50%);animation:pulse 1.6s var(--ease) infinite;pointer-events:none}
 @keyframes pulse{0%{opacity:.75;scale:.55}100%{opacity:0;scale:1.5}}
-.marker-cluster{background:rgba(37,99,235,.2)!important}
-.marker-cluster div{border-radius:50%!important;margin:4px;background:var(--accent)!important;color:#fff!important;font-family:inherit!important;font-weight:800;
-  box-shadow:0 2px 10px rgba(37,99,235,.4)}
-.marker-cluster.has-win{background:rgba(250,204,21,.34)!important}
-.marker-cluster.has-win div{background:#C62F1D!important;box-shadow:0 0 0 2px #FACC15,0 2px 10px rgba(198,47,29,.45)!important}
-.marker-cluster span{line-height:30px}
-.nm-cluster{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;
-  background:rgba(37,99,235,.22);cursor:pointer;transform:translate(-50%,-50%);transition:transform .16s var(--spring)}
-.nm-cluster:hover{transform:translate(-50%,-50%) scale(1.08)}
-.nm-cluster>div{border-radius:50%;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:13px;
-  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(37,99,235,.4)}
-.nm-cluster.has-win{background:rgba(250,204,21,.34)}
-.nm-cluster.has-win>div{background:#C62F1D;box-shadow:0 0 0 2px #FACC15,0 2px 10px rgba(198,47,29,.45)}
 .me-dot-wrap{transform:translate(-50%,-50%);pointer-events:none}
 .me-dot{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.35)}
 .map-legend{position:fixed;top:14px;right:14px;z-index:850;display:flex;align-items:center;gap:10px;
   background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);
-  border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--body);box-shadow:var(--shadow-sm)}
+  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--body);box-shadow:var(--shadow-sm)}
 html[data-theme="dark"] .map-legend{background:rgba(17,27,44,.9)}
 .lg-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.lg-dot{width:10px;height:10px;border-radius:50%;flex:none}
-.lg-dot.win{background:#C62F1D;box-shadow:0 0 0 2px #FACC15}
-.lg-dot.show{background:#14594A}
-.lg-dot.comment{background:var(--accent)}
+.lg-pill{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;font-size:11px;font-weight:800;line-height:1;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.2)}
+.lg-pill.win{background:#C62F1D;color:#fff;border-color:#FACC15;padding:0 4px}
+.lg-pill.show{background:#0F766E;color:#fff;border-color:#fff;padding:0 4px}
+html[data-theme="dark"] .lg-pill.show{border-color:#5EEAD4}
+.lg-pill.comment{background:#2563EB;color:#fff;border-color:#fff}
 
 /* ---------- 패널 (데스크톱 사이드 / 모바일 바텀시트) ---------- */
 #panel{position:fixed;z-index:1000;background:var(--surface);display:flex;flex-direction:column;
@@ -189,7 +187,7 @@ html[data-theme="dark"] .map-legend{background:rgba(17,27,44,.9)}
 .src-btn .n{opacity:.65;font-size:11.5px;font-weight:600}
 .src-btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .src-btn[data-src="winner"].on{background:#C62F1D;border-color:#C62F1D;color:#fff}
-.src-btn[data-src="show"].on{background:#14594A;border-color:#14594A;color:#fff}
+.src-btn[data-src="show"].on{background:#0F766E;border-color:#0F766E;color:#fff}
 .src-btn[data-src="comment"].on{background:var(--accent);border-color:var(--accent);color:#fff}
 html[data-theme="dark"] .src-btn[data-src="all"].on{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
 .mode-bar{display:flex;gap:6px;align-items:center;padding:10px 20px 0;flex-wrap:wrap}
@@ -395,7 +393,8 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   .panel-head{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
   .source-bar,.chips,.mode-bar{padding-left:calc(16px + env(safe-area-inset-left));padding-right:calc(16px + env(safe-area-inset-right))}
   .active-banner{margin-left:calc(16px + env(safe-area-inset-left));margin-right:calc(16px + env(safe-area-inset-right))}
-  .map-legend{top:10px;right:10px;padding:5px 10px;gap:8px;font-size:11px}
+  .map-legend{top:10px;right:10px;max-width:calc(100vw - 20px);padding:5px 9px;gap:6px;font-size:11px}
+  .lg-pill{height:18px;font-size:10px;padding:0 4px}
 }
 @media(max-width:380px){
   .brand-logo{height:30px}
@@ -410,9 +409,9 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
 </style></head><body>
 <div id="map" aria-label="맛집 지도"><div id="mapCanvas"></div></div>
 <div class="map-legend" aria-label="마커 범례">
-  <span class="lg-item"><i class="lg-dot win"></i>1등집</span>
-  <span class="lg-item"><i class="lg-dot show"></i>본편 출연</span>
-  <span class="lg-item"><i class="lg-dot comment"></i>댓글 추천</span>
+  <span class="lg-item"><span class="lg-pill win">🏆</span>방송 1등</span>
+  <span class="lg-item"><span class="lg-pill show">🎬</span>방송 출연</span>
+  <span class="lg-item"><span class="lg-pill comment">💬 12</span>댓글 언급 수</span>
 </div>
 
 <aside id="panel" aria-label="맛집 목록">
@@ -571,17 +570,25 @@ window.__onTheme=t=>{if(mapApi)mapApi.setTheme(t);};
 function pinZIndex(p,isSel){
   if(isSel)return 10000;
   const boost=p.showRole==='winner'?5000:p.showRole==='featured'?3000:0;
-  return boost+(p.authors||0);
+  return boost+(p.mentions||p.authors||0);
 }
 function pinHtml(p,sel){
   const isWin=p.showRole==='winner';
   const isShow=p.showRole==='featured';
-  const cls=isWin?'win':isShow?'show':(p.authors>=50?'t1':p.authors>=20?'t2':'t3');
-  const icon=isWin?'<span aria-hidden="true">🏆</span>':isShow?'<span aria-hidden="true">🎬</span>':'';
-  const tail=p.hasComment?p.authors:(p.showEps[0]?p.showEps[0].epLabel:'');
-  return `<div class="pin-wrap${sel?' sel':''}" style="transform:translate(-50%,-50%)">
+  if(isWin||isShow){
+    const cls=isWin?'win':'show';
+    const ico=isWin?'🏆':'🎬';
+    const roleTxt=isWin?'또간집 1등집':'또간집 본편 출연';
+    return `<div class="pin-wrap${sel?' sel':''}" style="transform:translate(-50%,-50%)" title="${esc(p.name)} · ${roleTxt}">
+      <div class="pin ${cls}${sel?' sel':''}" data-uid="${p.uid}">
+        <span class="ico" aria-hidden="true">${ico}</span><span class="pname">${esc(p.name)}</span>
+      </div></div>`;
+  }
+  const mcnt=p.mentions||p.authors||0;
+  const cls=mcnt>=50?'c-hi':mcnt>=20?'c-md':'c-lo';
+  return `<div class="pin-wrap${sel?' sel':''}" style="transform:translate(-50%,-50%)" title="${esc(p.name)} · 댓글 ${mcnt}회 언급">
     <div class="pin ${cls}${sel?' sel':''}" data-uid="${p.uid}">
-      ${icon}<span class="pname">${esc(p.name)}</span>${tail}
+      <span class="pname">${esc(p.name)}</span><span class="cbadge"><span class="ico" aria-hidden="true">💬</span><span class="num">${mcnt}</span></span>
     </div></div>`;
 }
 
@@ -701,24 +708,10 @@ function createLeafletMapEngine(el,initialView){
   map.on('zoomend',()=>setTiles(currentTheme));
   const tileFailTimer=setTimeout(tileFailNotice,9000);
 
-  const cluster=(typeof L.markerClusterGroup==='function')
-    ?L.markerClusterGroup({maxClusterRadius:54,disableClusteringAtZoom:15,
-        spiderfyOnMaxZoom:true,showCoverageOnHover:false,chunkedLoading:true,
-        iconCreateFunction:c=>{
-          const n=c.getChildCount();
-          const s=n>=100?52:n>=30?46:40;
-          const hasWin=typeof c.getAllChildMarkers==='function'&&c.getAllChildMarkers().some(m=>m._isWin);
-          return L.divIcon({className:'marker-cluster'+(hasWin?' has-win':''),iconSize:[s,s],
-            html:`<div style="width:${s-8}px;height:${s-8}px;line-height:${s-8}px"><span>${n}</span></div>`});
-        }})
-    :L.layerGroup();
-  const plainLayer=L.layerGroup();
-  map.addLayer(cluster);
-  map.addLayer(plainLayer);
+  const plainLayer=L.layerGroup().addTo(map);
   const markerByUid=new Map();
   const markerCache=new Map();
   let shownUids=new Set();
-  let usingCluster=true;
   let currentOnSelect=null,meMarker=null;
 
   function pinIcon(p,sel){
@@ -726,13 +719,11 @@ function createLeafletMapEngine(el,initialView){
   }
   function removeBatch(layer,arr){
     if(!arr.length)return;
-    if(typeof layer.removeLayers==='function')layer.removeLayers(arr);
-    else arr.forEach(m=>layer.removeLayer(m));
+    arr.forEach(m=>layer.removeLayer(m));
   }
   function addBatch(layer,arr){
     if(!arr.length)return;
-    if(typeof layer.addLayers==='function')layer.addLayers(arr);
-    else arr.forEach(m=>layer.addLayer(m));
+    arr.forEach(m=>layer.addLayer(m));
   }
 
   return {
@@ -770,18 +761,8 @@ function createLeafletMapEngine(el,initialView){
       m._sel=isSelected;
       m.setZIndexOffset(pinZIndex(place,isSelected));
     },
-    syncMarkers(shown,selected,onSelect,opts){
+    syncMarkers(shown,selected,onSelect){
       currentOnSelect=onSelect;
-      const noCluster=!!(opts&&opts.noCluster);
-      if(noCluster!==usingCluster){
-        const prevLayer=usingCluster?cluster:plainLayer;
-        const oldMarkers=[];
-        shownUids.forEach(u=>{const m=markerCache.get(u);if(m)oldMarkers.push(m);});
-        removeBatch(prevLayer,oldMarkers);
-        shownUids.clear();
-        usingCluster=noCluster;
-      }
-      const targetLayer=usingCluster?cluster:plainLayer;
       const selUid=selected?selected.uid:null;
       const nextUids=new Set(shown.map(p=>p.uid));
       const toRemove=[],toAdd=[];
@@ -793,7 +774,6 @@ function createLeafletMapEngine(el,initialView){
           m=L.marker([p.dlat,p.dlon],{icon:pinIcon(p,isSel),title:p.name,
             zIndexOffset:pinZIndex(p,isSel)});
           m._sel=isSel;
-          m._isWin=p.showRole==='winner';
           m.on('click',()=>{if(currentOnSelect)currentOnSelect(p);});
           markerCache.set(p.uid,m);
         }else if(m._sel!==isSel){
@@ -803,12 +783,14 @@ function createLeafletMapEngine(el,initialView){
         }
         if(!shownUids.has(p.uid))toAdd.push(m);
       });
-      removeBatch(targetLayer,toRemove);
-      addBatch(targetLayer,toAdd);
+      removeBatch(plainLayer,toRemove);
+      addBatch(plainLayer,toAdd);
       shownUids=nextUids;
       markerByUid.clear();
       shown.forEach(p=>markerByUid.set(p.uid,markerCache.get(p.uid)));
-      $('map').classList.toggle('show-names',map.getZoom()>=14);
+      const z=map.getZoom();
+      $('map').classList.toggle('show-names',z>=14);
+      $('map').classList.toggle('zoom-far',z<11);
     },
     highlightPlace(uid,on){
       const m=markerByUid.get(uid);
@@ -818,7 +800,12 @@ function createLeafletMapEngine(el,initialView){
       if(pin)pin.classList.toggle('hl',on);
     },
     onViewportChange(cb){
-      map.on('moveend zoomend',()=>{refreshLabels();cb();});
+      map.on('moveend zoomend',()=>{
+        const z=map.getZoom();
+        $('map').classList.toggle('show-names',z>=14);
+        $('map').classList.toggle('zoom-far',z<11);
+        refreshLabels();cb();
+      });
     },
     destroy(){
       clearTimeout(tileFailTimer);
@@ -826,7 +813,7 @@ function createLeafletMapEngine(el,initialView){
       el.className='';
       el.removeAttribute('style');
       el.innerHTML='';
-      $('map').classList.remove('show-names');
+      $('map').classList.remove('show-names','zoom-far');
     }
   };
 }
@@ -848,19 +835,10 @@ function createNaverMapEngine(el,initialView){
   });
   const pinCache=new Map();
   let activePinUids=new Set();
-  const clusterPool=[];
-  let activeClusters=0;
   let currentOnSelect=null;
   let meMarker=null;
   const mapListeners=[];
 
-  function clusterHtml(n,s,hasWin){
-    return `<div class="nm-cluster${hasWin?' has-win':''}" style="width:${s}px;height:${s}px"><div style="width:${s-8}px;height:${s-8}px"><span>${n}</span></div></div>`;
-  }
-  function hideAllClusters(){
-    for(let i=0;i<activeClusters;i++)clusterPool[i].marker.setMap(null);
-    activeClusters=0;
-  }
   function renderPins(pins,selUid){
     const nextUids=new Set(pins.map(p=>p.uid));
     activePinUids.forEach(u=>{
@@ -971,107 +949,13 @@ function createNaverMapEngine(el,initialView){
       m.setZIndex(pinZIndex(place,isSelected));
       m._sel=isSelected;
     },
-    syncMarkers(shown,selected,onSelect,opts){
+    syncMarkers(shown,selected,onSelect){
       currentOnSelect=onSelect;
       const zoom=map.getZoom();
       const selUid=selected?selected.uid:null;
-      const noCluster=!!(opts&&opts.noCluster);
       $('map').classList.toggle('show-names',zoom>=14);
-      const proj=zoom<15&&!noCluster&&typeof map.getProjection==='function'?map.getProjection():null;
-      if(zoom>=15||noCluster||!proj||typeof proj.fromCoordToOffset!=='function'){
-        hideAllClusters();
-        renderPins(shown,selUid);
-        return;
-      }
-      const CELL=54,CELL_SQ=CELL*CELL;
-      const grid=new Map(),groups=[],singlePins=[];
-      let selIncluded=false;
-      for(const p of shown){
-        if(selUid===p.uid){
-          singlePins.push(p);
-          selIncluded=true;
-          continue;
-        }
-        const pt=proj.fromCoordToOffset(new naver.maps.LatLng(p.dlat,p.dlon));
-        const gx=Math.floor(pt.x/CELL),gy=Math.floor(pt.y/CELL);
-        let bestG=null,bestD2=CELL_SQ;
-        for(let dx=-1;dx<=1;dx++){
-          for(let dy=-1;dy<=1;dy++){
-            const bucket=grid.get((gx+dx)+','+(gy+dy));
-            if(!bucket)continue;
-            for(const gi of bucket){
-              const g=groups[gi];
-              const vx=pt.x-g.pt.x,vy=pt.y-g.pt.y;
-              const d2=vx*vx+vy*vy;
-              if(d2<bestD2){bestD2=d2;bestG=g;}
-            }
-          }
-        }
-        if(bestG){
-          bestG.items.push(p);
-          bestG.sumLat+=p.dlat;
-          bestG.sumLon+=p.dlon;
-        }else{
-          const gi=groups.length;
-          groups.push({pt,items:[p],sumLat:p.dlat,sumLon:p.dlon});
-          const key=gx+','+gy;
-          if(!grid.has(key))grid.set(key,[]);
-          grid.get(key).push(gi);
-        }
-      }
-      const clusterGroups=[];
-      for(const g of groups){
-        if(g.items.length===1)singlePins.push(g.items[0]);
-        else clusterGroups.push(g);
-      }
-      renderPins(singlePins,selIncluded?selUid:null);
-      const prevActive=activeClusters;
-      for(let i=0;i<clusterGroups.length;i++){
-        const g=clusterGroups[i];
-        const n=g.items.length;
-        const s=n>=100?52:n>=30?46:40;
-        const hasWin=g.items.some(p=>p.showRole==='winner');
-        const pos=new naver.maps.LatLng(g.sumLat/n,g.sumLon/n);
-        let entry=clusterPool[i];
-        if(!entry){
-          const marker=new naver.maps.Marker({
-            position:pos,
-            map,
-            zIndex:(hasWin?800:500)+n,
-            icon:{content:clusterHtml(n,s,hasWin),anchor:new naver.maps.Point(0,0)}
-          });
-          entry={marker,items:g.items,n,s,hasWin};
-          naver.maps.Event.addListener(marker,'click',()=>{
-            const items=entry.items;
-            if(!items||!items.length)return;
-            let minLat=Infinity,maxLat=-Infinity,minLng=Infinity,maxLng=-Infinity,sLat=0,sLon=0;
-            for(const p of items){
-              if(p.dlat<minLat)minLat=p.dlat;if(p.dlat>maxLat)maxLat=p.dlat;
-              if(p.dlon<minLng)minLng=p.dlon;if(p.dlon>maxLng)maxLng=p.dlon;
-              sLat+=p.dlat;sLon+=p.dlon;
-            }
-            if(Math.max(maxLat-minLat,maxLng-minLng)<0.0008){
-              api.flyTo(sLat/items.length,sLon/items.length,Math.min(15,map.getZoom()+2),0.6);
-            }else{
-              api.flyToBounds(items.map(p=>[p.dlat,p.dlon]),16);
-            }
-          });
-          clusterPool.push(entry);
-        }else{
-          entry.items=g.items;
-          entry.marker.setPosition(pos);
-          entry.marker.setZIndex((hasWin?800:500)+n);
-          if(entry.n!==n||entry.s!==s||entry.hasWin!==hasWin){
-            entry.n=n;entry.s=s;entry.hasWin=hasWin;
-            entry.marker.setIcon({content:clusterHtml(n,s,hasWin),anchor:new naver.maps.Point(0,0)});
-          }
-          if(i>=prevActive)entry.marker.setMap(map);
-        }
-      }
-      for(let i=clusterGroups.length;i<prevActive;i++){
-        clusterPool[i].marker.setMap(null);
-      }
-      activeClusters=clusterGroups.length;
+      $('map').classList.toggle('zoom-far',zoom<11);
+      renderPins(shown,selUid);
     },
     highlightPlace(uid,on){
       if(!activePinUids.has(uid))return;
@@ -1087,7 +971,9 @@ function createNaverMapEngine(el,initialView){
     onViewportChange(cb){
       mapListeners.push(naver.maps.Event.addListener(map,'idle',cb));
       mapListeners.push(naver.maps.Event.addListener(map,'zoom_changed',()=>{
-        $('map').classList.toggle('show-names',map.getZoom()>=14);
+        const z=map.getZoom();
+        $('map').classList.toggle('show-names',z>=14);
+        $('map').classList.toggle('zoom-far',z<11);
       }));
     },
     destroy(){
@@ -1099,12 +985,9 @@ function createNaverMapEngine(el,initialView){
       pinCache.forEach(m=>{if(clearInst)naver.maps.Event.clearInstanceListeners(m);m.setMap(null);});
       pinCache.clear();
       activePinUids.clear();
-      clusterPool.forEach(e=>{if(clearInst)naver.maps.Event.clearInstanceListeners(e.marker);e.marker.setMap(null);});
-      clusterPool.length=0;
-      activeClusters=0;
       if(meMarker){meMarker.setMap(null);meMarker=null;}
       try{map.destroy();}catch(e){}
-      $('map').classList.remove('naver-dark','show-names');
+      $('map').classList.remove('naver-dark','show-names','zoom-far');
       el.className='';
       el.removeAttribute('style');
       el.innerHTML='';
@@ -1350,25 +1233,15 @@ function refresh(){
   const base=filtered();
   const b=mapApi.getBoundsPad(0.04);
   const inView=base.filter(p=>b.contains(p.dlat,p.dlon));
-  const capNow=mapApi.getZoom()>=14?300:Infinity;
-  const roleRank=p=>p.showRole==='winner'?2:p.showRole==='featured'?1:0;
-  let shown=[...inView].sort((a,b2)=>roleRank(b2)-roleRank(a)||b2.authors-a.authors).slice(0,capNow);
-  if(state.selected&&b.contains(state.selected.dlat,state.selected.dlon)
-     &&!shown.includes(state.selected)){
-    shown=shown.slice(0,CAP-1).concat(state.selected);
-  }
-  const noCluster=state.source==='winner'&&mapApi.getZoom()>=11;
-  mapApi.syncMarkers(shown,state.selected,p=>selectPlace(p,{fly:false}),{noCluster});
+  mapApi.syncMarkers(inView,state.selected,p=>selectPlace(p,{fly:false}));
   const listBase=(state.viewportOnly&&!modeActive())?inView:base;
   updateBanner();
   const list=sorted(listBase);
   renderList(list,base.length,inView.length);
-  const capped=inView.length>shown.length;
   const srcLabel=state.source==='winner'?'1등집':state.source==='show'?'본편 출연':state.source==='comment'?'댓글 추천':'';
   $('countbar').innerHTML=(srcLabel
     ?`${srcLabel} · 지도 내 <b>${inView.length.toLocaleString()}</b> / <b>${base.length.toLocaleString()}</b>곳`
-    :`지도 내 <b>${inView.length.toLocaleString()}</b>곳 · 전체 <b>${PLACES.length.toLocaleString()}</b>곳`)+
-    (capped?` <span class="cap">상위 300곳만 표시 중 — 확대해 보세요</span>`:'');
+    :`지도 내 <b>${inView.length.toLocaleString()}</b>곳 · 전체 <b>${PLACES.length.toLocaleString()}</b>곳`);
 }
 let listSig='';
 function renderList(list,baseCount,inViewCount){
@@ -1957,7 +1830,7 @@ $('infoBtn').addEventListener('click',()=>{
       <h2>데이터 안내</h2>
       ${META.note?`<p><b>${esc(META.note)}</b></p>`:''}
       <p><b>🏆 1등집(또갈집) · 🎬 본편 출연</b>은 스튜디오 수제 〈또간집〉 본편 영상 자막에서 추출해 위치를 확인한 가게이고, <b>💬 댓글 추천</b>은 전 회차 댓글에서 추천 ${META.minAuthors}명 이상을 받고 공공데이터 상가정보로 실존이 확인된 ${META.total.toLocaleString()}곳이에요.</p>
-      <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 확대했을 때는 화면 안 가게 중 본편 우선·추천순 상위 300곳까지 표시해요.</p>
+      <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 지도 위에서 <b>🏆 방송 1등</b>(레드·골드), <b>🎬 방송 출연</b>(청록), <b>💬 댓글 언급</b>(파랑·언급 횟수)을 클러스터 묶음 없이 개별 마커로 확인할 수 있어요.</p>
       <p>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있어요. 방문 전 영업 여부를 확인하세요.</p>
       <p>${mapApi&&mapApi.engineName==='naver'
         ?'지도 배경은 네이버 지도(Web Dynamic Map)를 사용하며, 지도 연결이 원활하지 않으면 기본 지도(행정구역 경계)로 자동 전환돼요.'
