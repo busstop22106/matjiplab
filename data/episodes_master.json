@@ -1,0 +1,7663 @@
+{
+  "meta": {
+    "episodesTotal": 116,
+    "domesticRegular": 110,
+    "overseas": 5,
+    "withCommentsCollected": 116,
+    "totalCollectedComments": 121650,
+    "results": {
+      "prologue": 1,
+      "winner": 93,
+      "hold": 20,
+      "withdrawn": 2
+    },
+    "commentPlacesAttributed": 2045,
+    "commentPlacesTotal": 2095,
+    "namuSourceUrl": "https://namu.wiki/w/%EB%98%90%EA%B0%84%EC%A7%91"
+  },
+  "rules": [
+    "촬영 당일 시민 즉석 인터뷰로 추천받고 방문한다.",
+    "방문한 지역 주민에게 추천받는다.",
+    "내가 2번 이상 방문한 지역 內 나만의 맛집으로 추천 가능하다.",
+    "프랜차이즈 음식점 불가, 단, 지역 내에서 5개 미만으로 운영하는 체인점은 가능하다.",
+    "가족 관계 및 지인이 운영하는 음식점 불가하다.",
+    "당일 예약 없이 방문 후 사장님이 촬영을 허가한 음식점만 촬영.",
+    "서비스는 받지 않는다.",
+    "최종 맛집에 선정된 음식점엔 풍자 포스터를 증정한다."
+  ],
+  "specialVideos": [
+    {
+      "videoId": "wWgCctKv9E8",
+      "title": "긴급편성) 풍자 실물 논란 해명합니다. | 또간집",
+      "publishedAt": "2023-07-07",
+      "kind": "긴급편성"
+    },
+    {
+      "videoId": "nCmMgxsYRQY",
+      "title": "(속보) 풍자, 또간집 사칭범 공개수배합니다. | 또간집",
+      "publishedAt": "2023-09-28",
+      "kind": "긴급편성"
+    },
+    {
+      "videoId": "lbHfh7AyrVY",
+      "title": "긴급편성) 또간집 안양 뒷광고 논란 해명합니다. | 또간집",
+      "publishedAt": "2025-05-08",
+      "kind": "긴급편성"
+    }
+  ],
+  "episodes": [
+    {
+      "ep": 0,
+      "epLabel": "EP.0",
+      "videoId": "KpQz81Yg7ao",
+      "title": "풍자가 각잡고 맛집 프로하면 생기는 일 | 또간집 EP.0",
+      "publishedAt": "2022-04-08",
+      "ttRegion": "프롤로그",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "prologue",
+      "resultLabel": "프롤로그",
+      "resultNote": "또간집 파일럿·프롤로그 회차",
+      "specialTags": [
+        "프롤로그"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [],
+      "commentCountTotal": 605,
+      "collectedComments": 573,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 1,
+      "epLabel": "EP.1",
+      "videoId": "13fi46HgCKw",
+      "title": "풍자 연남동 맛집 종결 | 또간집 EP.1",
+      "publishedAt": "2022-04-22",
+      "ttRegion": "연남동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 뉴오더클럽",
+      "resultNote": "포테이토·루꼴라 반반 피자, EP.1 연남동 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "양식",
+      "namuMenus": [
+        "포테이토/루꼴라 반반 피자"
+      ],
+      "winners": [
+        {
+          "name": "뉴오더클럽",
+          "matchedName": "뉴오더클럽NewOrderClub",
+          "commentRank": 107,
+          "menus": [
+            "포테이토 피자",
+            "루꼴라 피자"
+          ],
+          "category": "피자",
+          "address": "서울특별시 마포구 동교로34길 3",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "경양카츠",
+          "matchedName": "경양카츠 연남점",
+          "commentRank": null,
+          "menus": [
+            "등심카츠",
+            "안심카츠"
+          ],
+          "category": "돈가스",
+          "address": "서울특별시 마포구 동교로 238-1 1층 경양카츠",
+          "status": "mapped"
+        },
+        {
+          "name": "카쿠시타",
+          "matchedName": "카쿠시타",
+          "commentRank": 152,
+          "menus": [
+            "모츠나베",
+            "매콤대창덮밥",
+            "명란크림우동"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 마포구 동교로38길 33-15",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1765,
+      "collectedComments": 1079,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 96
+    },
+    {
+      "ep": 2,
+      "epLabel": "EP.2",
+      "videoId": "2FOrZvdv-P8",
+      "title": "한남동 주민만 안다는 찐맛집 | 또간집 EP.2",
+      "publishedAt": "2022-05-06",
+      "ttRegion": "한남동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 라도집",
+      "resultNote": "한남오거리 백반집, EP.2 한남동 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "닭도리탕 백반",
+        "구운 김",
+        "제육볶음",
+        "골뱅이무침"
+      ],
+      "winners": [
+        {
+          "name": "라도집",
+          "matchedName": "라도집",
+          "commentRank": 387,
+          "menus": [
+            "닭볶음탕",
+            "제육볶음",
+            "골뱅이무침"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 독서당로20길 9",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "순수식판",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "한식 뷔페 백반",
+            "짜장밥"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 이태원로54가길 8 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "올드페리도넛",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "크림브륄레 도넛",
+            "버터넛 도넛",
+            "피넛버터 도넛"
+          ],
+          "category": "빵/도넛",
+          "address": "서울특별시 용산구 한남대로27길 66 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "한남부대찌개",
+          "matchedName": "한남부대찌개",
+          "commentRank": 1303,
+          "menus": [
+            "부대찌개",
+            "닭곰탕"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 대사관로5길 36",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1290,
+      "collectedComments": 1062,
+      "commentPlacesCount": 2,
+      "commentMentionsTotal": 85
+    },
+    {
+      "ep": 3,
+      "epLabel": "EP.3",
+      "videoId": "eU0b0BgrfsE",
+      "title": "풍자 광장시장 모든 맛집 먹방 | 또간집 EP.3",
+      "publishedAt": "2022-05-20",
+      "ttRegion": "광장시장",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 3시 50분 순대",
+      "resultNote": "오후 3시 50분부터 영업하는 노점 순대집, EP.3 광장시장 편 최종 또갈집 선정 (노점 영업 종료 · 광장시장 위치)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "길거리 순대. 가게가 아닌 일반 노점 순대다"
+      ],
+      "winners": [
+        {
+          "name": "3시 50분 순대",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "모둠 순대"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 종로구 창경궁로 88 1층 46호",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "광장시장 찹쌀꽈배기",
+          "matchedName": "광장시장 찹쌀꽈배기",
+          "commentRank": null,
+          "menus": [
+            "찹쌀꽈배기"
+          ],
+          "category": "베이커리",
+          "address": "서울특별시 종로구 종로32길 2 105호",
+          "status": "mapped"
+        },
+        {
+          "name": "모녀김밥",
+          "matchedName": "모녀김밥",
+          "commentRank": null,
+          "menus": [
+            "마약김밥"
+          ],
+          "category": "김밥",
+          "address": "서울특별시 종로구 동호로 403-23",
+          "status": "mapped"
+        },
+        {
+          "name": "원조누드치즈김밥",
+          "matchedName": "원조누드치즈김밥",
+          "commentRank": null,
+          "menus": [
+            "누드김밥",
+            "잡채",
+            "어묵"
+          ],
+          "category": "김밥",
+          "address": "서울특별시 종로구 창경궁로12길 3-2 광장시장 서2문(모사 41호)",
+          "status": "mapped"
+        },
+        {
+          "name": "원조순희네빈대떡",
+          "matchedName": "순희네빈대떡",
+          "commentRank": 1971,
+          "menus": [
+            "모듬빈대떡"
+          ],
+          "category": "전/부침개",
+          "address": "서울특별시 종로구 종로32길 5",
+          "status": "mapped"
+        },
+        {
+          "name": "형제육회",
+          "matchedName": "형제육회",
+          "commentRank": 858,
+          "menus": [
+            "육회",
+            "육빔면"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 종로구 종로 200-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1775,
+      "collectedComments": 1089,
+      "commentPlacesCount": 7,
+      "commentMentionsTotal": 68
+    },
+    {
+      "ep": 4,
+      "epLabel": "EP.4",
+      "videoId": "2oR5DxKCjuM",
+      "title": "방송 출연 절대 안 하는 성수동 맛집 최초 공개 | 또간집 EP.4",
+      "publishedAt": "2022-06-03",
+      "ttRegion": "성수동·서울숲",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 성수부두",
+      "resultNote": "첫 방송 출연 매장, EP.4 성수동 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "조개찜",
+        "칼국수"
+      ],
+      "winners": [
+        {
+          "name": "성수부두",
+          "matchedName": "성수부두",
+          "commentRank": 725,
+          "menus": [
+            "조개찜",
+            "칼국수"
+          ],
+          "category": "횟집",
+          "address": "서울특별시 성동구 연무장길 41-26",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "돈앤돈",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "삼겹살",
+            "오겹살",
+            "볶음밥"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 성동구 성수일로4길 50 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "소바식당",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "냉소바",
+            "타마고 멘치카츠"
+          ],
+          "category": "일식 면 요리",
+          "address": "서울특별시 성동구 연무장7가길 6-1 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1094,
+      "collectedComments": 941,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 40
+    },
+    {
+      "ep": 5,
+      "epLabel": "EP.5",
+      "videoId": "VGJHgah3JUI",
+      "title": "신촌 맛집 이걸로 끝 | 또간집 EP.5",
+      "publishedAt": "2022-06-17",
+      "ttRegion": "신촌",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 유야케도쿄",
+      "resultNote": "이대생 추천, 식전 홍초·후식 수제 초콜릿 제공, EP.5 신촌 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "일식",
+      "namuMenus": [
+        "치즈돈까스"
+      ],
+      "winners": [
+        {
+          "name": "유야케도쿄",
+          "matchedName": "유야케도쿄",
+          "commentRank": null,
+          "menus": [
+            "백김치 치즈돈까스"
+          ],
+          "category": "돈가스",
+          "address": "서울특별시 서대문구 이화여대3길 28 101호",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "고삼이",
+          "matchedName": "고삼이",
+          "commentRank": 198,
+          "menus": [
+            "고등어구이",
+            "오징어볶음"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "서울특별시 서대문구 연세로7안길 38",
+          "status": "mapped"
+        },
+        {
+          "name": "맘맘테이블",
+          "matchedName": "맘맘테이블 Mam Mam",
+          "commentRank": null,
+          "menus": [
+            "똠얌쌀국수",
+            "분짜"
+          ],
+          "category": "베트남음식",
+          "address": "서울특별시 서대문구 연세로4길 53 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "카라멘야",
+          "matchedName": "카라멘야",
+          "commentRank": null,
+          "menus": [
+            "카라멘"
+          ],
+          "category": "일본식라면",
+          "address": "서울특별시 서대문구 연세로7안길 34-1 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1276,
+      "collectedComments": 1040,
+      "commentPlacesCount": 2,
+      "commentMentionsTotal": 92
+    },
+    {
+      "ep": 6,
+      "epLabel": "EP.6",
+      "videoId": "PPpRJPTPAGM",
+      "title": "문래동 2시간만에 완판되는 국밥집  | 또간집 EP.6",
+      "publishedAt": "2022-07-01",
+      "ttRegion": "문래동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 오복순대국",
+      "resultNote": "오후 1시 10분 재료 소진, 조기 마감으로 전화 연결 후 주방에 포스터 전달, EP.6 문래동 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "순댓국 정식"
+      ],
+      "winners": [
+        {
+          "name": "오복순대국",
+          "matchedName": "오복순대국",
+          "commentRank": 259,
+          "menus": [
+            "정식순대국",
+            "수육"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "서울특별시 영등포구 도림로 465",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "골목집",
+          "matchedName": "골목집",
+          "commentRank": 317,
+          "menus": [
+            "오리불고기",
+            "오감탕",
+            "볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 영등포구 선유로49길 15-4",
+          "status": "mapped"
+        },
+        {
+          "name": "무슨클럽",
+          "matchedName": "무슨클럽",
+          "commentRank": null,
+          "menus": [
+            "버터푸딩"
+          ],
+          "category": "카페,디저트",
+          "address": "서울특별시 영등포구 도림로139길 4 4층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1216,
+      "collectedComments": 1002,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 47
+    },
+    {
+      "ep": 7,
+      "epLabel": "EP.7",
+      "videoId": "VnzT22sKiaM",
+      "title": "풍자 망원동 맛집 종결 | 또간집 EP.7",
+      "publishedAt": "2022-07-15",
+      "ttRegion": "망원동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "전체적으로 퀄리티가 높아 한 곳만 고르기 어려워 재방문 후 결정 보류 (최초 보류)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "망원동칼짬뽕",
+          "matchedName": "망원동칼짬뽕",
+          "commentRank": 690,
+          "menus": [
+            "홍합칼짬뽕"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 마포구 포은로 117",
+          "status": "mapped"
+        },
+        {
+          "name": "산청엔흑돼지",
+          "matchedName": "산청엔흙돼지",
+          "commentRank": 844,
+          "menus": [
+            "돼지두루치기",
+            "청국장"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 마포구 포은로 110",
+          "status": "mapped"
+        },
+        {
+          "name": "소금집델리 망원",
+          "matchedName": "소금집델리 망원",
+          "commentRank": null,
+          "menus": [
+            "잠봉뵈르",
+            "루벤"
+          ],
+          "category": "양식",
+          "address": "서울특별시 마포구 월드컵로19길 14 2층",
+          "status": "mapped"
+        },
+        {
+          "name": "순대일번지",
+          "matchedName": "순대일번지",
+          "commentRank": 634,
+          "menus": [
+            "순대국"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "서울특별시 마포구 월드컵로 117",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1974,
+      "collectedComments": 1121,
+      "commentPlacesCount": 49,
+      "commentMentionsTotal": 237
+    },
+    {
+      "ep": 8,
+      "epLabel": "EP.8",
+      "videoId": "imAj43bW5xk",
+      "title": "대구 맛집 싹 쓸었습니다 | 또간집 EP.8",
+      "publishedAt": "2022-07-29",
+      "ttRegion": "대구",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 왕거미식당",
+      "resultNote": "생고기 뭉티기 및 연탄구이 오드레기, EP.8 대구 편 최종 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "뭉티기",
+        "오드레기"
+      ],
+      "winners": [
+        {
+          "name": "왕거미식당",
+          "matchedName": "왕거미식당",
+          "commentRank": null,
+          "menus": [
+            "뭉티기",
+            "오드레기"
+          ],
+          "category": "한식",
+          "address": "대구광역시 중구 국채보상로 696-8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "고인돌",
+          "matchedName": "고인돌",
+          "commentRank": 38,
+          "menus": [
+            "닭똥집 튀김",
+            "찜닭"
+          ],
+          "category": "요리 주점",
+          "address": "대구광역시 동구 아양로9길 5",
+          "status": "mapped"
+        },
+        {
+          "name": "여원찜갈비",
+          "matchedName": "여원찜갈비",
+          "commentRank": 113,
+          "menus": [
+            "동인동 돼지 찜갈비",
+            "볶음밥"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "대구광역시 북구 복현로 182-27",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3870,
+      "collectedComments": 1166,
+      "commentPlacesCount": 14,
+      "commentMentionsTotal": 114
+    },
+    {
+      "ep": 9,
+      "epLabel": "EP.9",
+      "videoId": "l2X2e0Z-Rec",
+      "title": "부산 맛집 직이네 | 또간집 EP.9",
+      "publishedAt": "2022-08-12",
+      "ttRegion": "부산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "최종 또갈집 기준에 맞는 곳을 고르지 못해 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "상국이네",
+          "matchedName": "상국이네",
+          "commentRank": 430,
+          "menus": [
+            "떡볶이",
+            "물떡",
+            "고추튀김"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "부산광역시 해운대구 센텀남대로 35",
+          "status": "mapped"
+        },
+        {
+          "name": "아저씨대구탕",
+          "matchedName": "아저씨대구탕",
+          "commentRank": 922,
+          "menus": [
+            "대구탕"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "부산광역시 해운대구 달맞이길62번가길 31",
+          "status": "mapped"
+        },
+        {
+          "name": "원조전복죽",
+          "matchedName": "원조전복죽",
+          "commentRank": null,
+          "menus": [
+            "원조 전복죽"
+          ],
+          "category": "죽",
+          "address": "부산광역시 해운대구 해운대해변로298번길 24 팔레드시즈",
+          "status": "mapped"
+        },
+        {
+          "name": "해운대밀면",
+          "matchedName": "해운대",
+          "commentRank": 160,
+          "menus": [
+            "밀면"
+          ],
+          "category": "일반 유흥 주점",
+          "address": "부산광역시 해운대구 구남로18번길 24",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 4514,
+      "collectedComments": 1228,
+      "commentPlacesCount": 111,
+      "commentMentionsTotal": 991
+    },
+    {
+      "ep": 10,
+      "epLabel": "EP.10",
+      "videoId": "he0KEFFhvvA",
+      "title": "강남 프랜차이즈 속에서 30년 살아남은 맛집 | 또간집 EP.10",
+      "publishedAt": "2022-08-26",
+      "ttRegion": "강남역",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 떡도리탕",
+      "resultNote": "러쉬 직원 추천. 떡볶이와 닭도리탕의 생소한 조화와 아쉬움 없는 맛으로 강남역 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "떡도리탕"
+      ],
+      "winners": [
+        {
+          "name": "떡도리탕",
+          "matchedName": "떡도리탕 강남점",
+          "commentRank": 26,
+          "menus": [
+            "떡도리탕"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "서울특별시 강남구 테헤란로1길 28-9",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "고메스시",
+          "matchedName": "고메스시",
+          "commentRank": 353,
+          "menus": [
+            "스시 B 세트"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 강남구 테헤란로1길 26",
+          "status": "mapped"
+        },
+        {
+          "name": "브릭오븐",
+          "matchedName": "브릭오븐주",
+          "commentRank": 459,
+          "menus": [
+            "갓파더 피자",
+            "로제 알단테"
+          ],
+          "category": "피자",
+          "address": "서울특별시 강남구 강남대로102길 31",
+          "status": "mapped"
+        },
+        {
+          "name": "천진영감",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "천진마라전골",
+            "콘튀김"
+          ],
+          "category": "중식당",
+          "address": "서울특별시 강남구 봉은사로6길 26 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1838,
+      "collectedComments": 1117,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 174
+    },
+    {
+      "ep": 11,
+      "epLabel": "EP.11",
+      "videoId": "3flBnJ7gfGU",
+      "title": "을지로 새삥 맛집 3대장 | 또간집 EP.11",
+      "publishedAt": "2022-09-09",
+      "ttRegion": "을지로",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 토리카미",
+      "resultNote": "직접 만든 소금·미소 노른자 소스와 숯불 닭 특수부위 구이, 파 추가 조합 호평으로 을지로 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "일식",
+      "namuMenus": [
+        "닭 모듬구이"
+      ],
+      "winners": [
+        {
+          "name": "토리카미",
+          "matchedName": "토리카미",
+          "commentRank": 1108,
+          "menus": [
+            "닭모듬구이",
+            "닭목살"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 중구 충무로5길 21",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "청와옥",
+          "matchedName": "청와옥 을지로3가직영점",
+          "commentRank": null,
+          "menus": [
+            "편백찜",
+            "순대국밥",
+            "어리굴젓"
+          ],
+          "category": "순대,순댓국",
+          "address": "서울특별시 중구 을지로 110 1층 1호",
+          "status": "mapped"
+        },
+        {
+          "name": "화육계",
+          "matchedName": "화육계",
+          "commentRank": null,
+          "menus": [
+            "족발구이",
+            "무뼈닭발",
+            "날치알 주먹밥"
+          ],
+          "category": "닭발",
+          "address": "서울특별시 중구 을지로14길 21 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1160,
+      "collectedComments": 960,
+      "commentPlacesCount": 5,
+      "commentMentionsTotal": 117
+    },
+    {
+      "ep": 12,
+      "epLabel": "EP.12",
+      "videoId": "at9VhOO_YcM",
+      "title": "이태원 맛집 종결 | 또간집 EP.12",
+      "publishedAt": "2022-09-23",
+      "ttRegion": "이태원",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 자코비버거",
+      "resultNote": "방문 전 의심과 달리 신선한 채소·촉촉한 패티·소스 조화에 반전 극찬을 보내며 이태원 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "양식",
+      "namuMenus": [
+        "내장 파괴 버거"
+      ],
+      "winners": [
+        {
+          "name": "자코비버거",
+          "matchedName": "자코비버거 본점",
+          "commentRank": null,
+          "menus": [
+            "내장파괴버거"
+          ],
+          "category": "햄버거",
+          "address": "서울특별시 용산구 신흥로 38 1층 자코비버거",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "더테이블키친",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "살치살 스테이크",
+            "관자 오일 파스타",
+            "인생 뇨끼"
+          ],
+          "category": "양식",
+          "address": "서울특별시 용산구 이태원로 208 4층",
+          "status": "mapped"
+        },
+        {
+          "name": "쟈니덤플링",
+          "matchedName": "쟈니덤플링",
+          "commentRank": 319,
+          "menus": [
+            "만둣국",
+            "새우 물만두",
+            "군만두"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 용산구 보광로59길 33",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1124,
+      "collectedComments": 996,
+      "commentPlacesCount": 2,
+      "commentMentionsTotal": 30
+    },
+    {
+      "ep": 13,
+      "epLabel": "EP.13",
+      "videoId": "Ame-nCgZh64",
+      "title": "홍대에서 술또라이 되기 딱 좋은 곳  | 또간집 EP.13",
+      "publishedAt": "2022-10-07",
+      "ttRegion": "홍대",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 카미야",
+      "resultNote": "최근 3년 내 먹은 덮밥 중 최고라고 극찬하며 홍대 편 1등 또갈집 선정(추천인 식사 선결제)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "일식",
+      "namuMenus": [
+        "오코노미소스동"
+      ],
+      "winners": [
+        {
+          "name": "카미야",
+          "matchedName": "카미야",
+          "commentRank": 58,
+          "menus": [
+            "오꼬노미동"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 마포구 와우산로21길 28-6",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "산울림1992",
+          "matchedName": "산울림1992",
+          "commentRank": null,
+          "menus": [
+            "두부김치",
+            "치즈감자전"
+          ],
+          "category": "요리주점",
+          "address": "서울특별시 마포구 서강로9길 60",
+          "status": "mapped"
+        },
+        {
+          "name": "후계동",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "오야꼬동",
+            "미니우동"
+          ],
+          "category": "일식당",
+          "address": "",
+          "status": "unverified"
+        }
+      ],
+      "commentCountTotal": 1231,
+      "collectedComments": 1008,
+      "commentPlacesCount": 6,
+      "commentMentionsTotal": 133
+    },
+    {
+      "ep": 14,
+      "epLabel": "EP.14",
+      "videoId": "j4JL8Ru8ip4",
+      "title": "풍자 마음도 훔친 밥 네 공기 가능한 집  | 또간집 EP.14",
+      "publishedAt": "2022-10-21",
+      "ttRegion": "용산·삼각지",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 섬집",
+      "resultNote": "9,000원대 백반에 명란·어리굴젓 등 정갈한 밑반찬과 두툼한 패티형 육전 극찬으로 용산 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "밑반찬",
+        "육전",
+        "김치찜"
+      ],
+      "winners": [
+        {
+          "name": "섬집",
+          "matchedName": "섬집",
+          "commentRank": 234,
+          "menus": [
+            "육전",
+            "김치찜"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 한강대로14가길 2",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "어항로",
+          "matchedName": "어항로",
+          "commentRank": 1567,
+          "menus": [
+            "숙성회",
+            "우니"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 한강대로52길 17-4",
+          "status": "mapped"
+        },
+        {
+          "name": "정성손칼국수",
+          "matchedName": "정성손칼국수",
+          "commentRank": 562,
+          "menus": [
+            "손칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "서울특별시 용산구 한강대로48길 18",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1226,
+      "collectedComments": 967,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 77
+    },
+    {
+      "ep": 15,
+      "epLabel": "EP.15",
+      "videoId": "kRcxpbN4hCg",
+      "title": "진짜 수원인만 아는 로컬 맛집 다 털었다 | 또간집 EP.15",
+      "publishedAt": "2022-11-11",
+      "ttRegion": "수원",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 정철황소곱창",
+      "resultNote": "양끝을 마늘로 막아 곱이 꽉 찬 부드러운 곱창을 인생 1위 곱창으로 꼽으며 수원 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "곱창구이",
+        "얼큰라면",
+        "알곱창구이"
+      ],
+      "winners": [
+        {
+          "name": "정철황소곱창",
+          "matchedName": "정철황소곱창",
+          "commentRank": 240,
+          "menus": [
+            "곱창구이",
+            "얼큰라면"
+          ],
+          "category": "곱창 전골/구이",
+          "address": "경기도 수원시 영통구 영통로130번길 42",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "대가주점",
+          "matchedName": "가주 코리아",
+          "commentRank": 654,
+          "menus": [
+            "닭볶음탕",
+            "주먹밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 수원시 팔달구 향교로 10",
+          "status": "mapped"
+        },
+        {
+          "name": "유동골뱅이",
+          "matchedName": "남문유동골뱅이",
+          "commentRank": 186,
+          "menus": [
+            "골뱅이 오이무침",
+            "골뱅이찜"
+          ],
+          "category": "요리 주점",
+          "address": "경기도 수원시 팔달구 행궁로 47",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2626,
+      "collectedComments": 1132,
+      "commentPlacesCount": 17,
+      "commentMentionsTotal": 255
+    },
+    {
+      "ep": 16,
+      "epLabel": "EP.16",
+      "videoId": "pgpqzM7Gow8",
+      "title": "잠실 주민들만 가는 찐로컬 맛집ㅣ또간집 EP.16",
+      "publishedAt": "2022-11-25",
+      "ttRegion": "잠실",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 더빛남",
+      "resultNote": "차돌·양지·도가니 등 푸짐한 고기와 진한 육수, 무한리필 가성비를 인생 쌀국수로 극찬하며 잠실 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "기타",
+      "namuMenus": [
+        "차돌+양지+도가니 쌀국수"
+      ],
+      "winners": [
+        {
+          "name": "더빛남",
+          "matchedName": "더빛남",
+          "commentRank": 81,
+          "menus": [
+            "모둠 쌀국수"
+          ],
+          "category": "베트남식 전문",
+          "address": "서울특별시 송파구 오금로18길 5",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "그리지하우스",
+          "matchedName": "그리지하우스",
+          "commentRank": null,
+          "menus": [
+            "갈릭 함박 스테이크"
+          ],
+          "category": "양식",
+          "address": "서울특별시 송파구 백제고분로41길 43-17 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "조박사토종순대국",
+          "matchedName": "조박사토종순대국",
+          "commentRank": null,
+          "menus": [
+            "순대국밥",
+            "어리굴젓"
+          ],
+          "category": "순대,순댓국",
+          "address": "서울특별시 송파구 올림픽로35길 112 장미종합상가 B2동 지하1층 8-1호,9호,37호,44호",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1595,
+      "collectedComments": 1094,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 73
+    },
+    {
+      "ep": 17,
+      "epLabel": "EP.17",
+      "videoId": "UdHTfzp0MtE",
+      "title": "최고의 압구정 찐맛집을 찾기위한 양보없는 한판 | 또간집 EP.17",
+      "publishedAt": "2022-12-09",
+      "ttRegion": "압구정",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "압구정 전반적인 가성비 측면을 고려해 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": "김호영",
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "까폼",
+          "matchedName": "까폼",
+          "commentRank": 667,
+          "menus": [
+            "팟타이",
+            "카오카무"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 강남구 선릉로153길 18",
+          "status": "mapped"
+        },
+        {
+          "name": "청담우정",
+          "matchedName": "우정",
+          "commentRank": null,
+          "menus": [
+            "등골",
+            "더덕육회",
+            "스지된장전골"
+          ],
+          "category": "한식",
+          "address": "서울특별시 강남구 도산대로55길 23 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "칼리프하우스",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "중화 생면 새우 파스타",
+            "칼리프 커피",
+            "바나나 푸딩"
+          ],
+          "category": "양식",
+          "address": "서울특별시 강남구 도산대로49길 29-8",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2999,
+      "collectedComments": 1227,
+      "commentPlacesCount": 8,
+      "commentMentionsTotal": 37
+    },
+    {
+      "ep": 18,
+      "epLabel": "EP.18",
+      "videoId": "HAMf-G6GXIQ",
+      "title": "목포 찐맛집 통째로 씹어먹고 옴 | 또간집 EP.18",
+      "publishedAt": "2022-12-23",
+      "ttRegion": "목포",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 선경준치회집",
+      "resultNote": "색다른 준치회무침과 고소한 참기름 비빔, 비린내 없는 자연산 붕장어 양념구이 극찬으로 목포 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "준치 회무침",
+        "붕장어 양념구이"
+      ],
+      "winners": [
+        {
+          "name": "선경준치회집",
+          "matchedName": "선경준치회집",
+          "commentRank": null,
+          "menus": [
+            "준치회무침",
+            "붕장어 양념구이"
+          ],
+          "category": "생선회",
+          "address": "전남광주통합특별시 목포시 해안로57번길 2",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "마지아레스토",
+          "matchedName": "마지아레스토",
+          "commentRank": 150,
+          "menus": [
+            "구운 배추 샐러드",
+            "안심 크림 파스타",
+            "수제 무화과잼"
+          ],
+          "category": "경양식",
+          "address": "전남광주통합특별시 목포시 유달로97번길 2",
+          "status": "mapped"
+        },
+        {
+          "name": "태동반점",
+          "matchedName": "태동반점",
+          "commentRank": 76,
+          "menus": [
+            "중깐"
+          ],
+          "category": "중국집",
+          "address": "전남광주통합특별시 목포시 마인계터로40번길 10-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3235,
+      "collectedComments": 1213,
+      "commentPlacesCount": 24,
+      "commentMentionsTotal": 233
+    },
+    {
+      "ep": 19,
+      "epLabel": "EP.19",
+      "videoId": "zrLdC7aYy64",
+      "title": "맛의 고장 전라도에서 환장하고 먹고 왔습니다 | 또간집 EP.19",
+      "publishedAt": "2023-01-06",
+      "ttRegion": "광주",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 25시참숯구이",
+      "resultNote": "갈비살이 붙은 큼직한 오돌뼈와 부드러운 된장숙성 삼겹살, 잔치국수 호평으로 광주 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "오돌뼈 구이",
+        "된장 삼겹살",
+        "잔치국수"
+      ],
+      "winners": [
+        {
+          "name": "25시참숯구이",
+          "matchedName": "25시 참숯구이",
+          "commentRank": 180,
+          "menus": [
+            "오돌뼈",
+            "된장삼겹살",
+            "잔치국수"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 북구 연양로105번길 7",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "꾸꾸붕어빵",
+          "matchedName": "꾸꾸붕어빵",
+          "commentRank": null,
+          "menus": [
+            "피자 붕어빵"
+          ],
+          "category": "카페,디저트",
+          "address": "전남광주통합특별시 동구 충장로 77-1",
+          "status": "mapped"
+        },
+        {
+          "name": "맛삼",
+          "matchedName": "맛삼",
+          "commentRank": 103,
+          "menus": [
+            "돼지갈비찜"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "전남광주통합특별시 동구 서석로7번길 6-46",
+          "status": "mapped"
+        },
+        {
+          "name": "엄마네돼지찌개",
+          "matchedName": "엄마네 돼지찌개",
+          "commentRank": 173,
+          "menus": [
+            "돼지찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 동구 문화전당로23번길 33",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 7461,
+      "collectedComments": 1207,
+      "commentPlacesCount": 68,
+      "commentMentionsTotal": 243
+    },
+    {
+      "ep": 20,
+      "epLabel": "EP.20",
+      "videoId": "yfIdshA0m2Y",
+      "title": "또간집 최초 재방문, 망원동 맛집 쥐 잡듯 뒤졌습니다 | 또간집 EP.20",
+      "publishedAt": "2023-01-20",
+      "ttRegion": "망원동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "지난 망원동(EP.7)에 이어 재방문했으나 확신 있는 한 곳을 고르지 못해 재보류",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "가원",
+          "matchedName": "가원 망원본점",
+          "commentRank": null,
+          "menus": [
+            "짬뽕",
+            "탕수육",
+            "가지튀김"
+          ],
+          "category": "중식당",
+          "address": "서울특별시 마포구 월드컵로 65 양경회관 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "나나",
+          "matchedName": "나나",
+          "commentRank": 1502,
+          "menus": [
+            "멘치까스",
+            "메로구이"
+          ],
+          "category": "요리 주점",
+          "address": "서울특별시 마포구 양화로23길 10-10",
+          "status": "mapped"
+        },
+        {
+          "name": "육장",
+          "matchedName": "육장",
+          "commentRank": 98,
+          "menus": [
+            "육라면",
+            "공깃밥"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 마포구 월드컵로19길 74",
+          "status": "mapped"
+        },
+        {
+          "name": "코랏",
+          "matchedName": "코랏",
+          "commentRank": 89,
+          "menus": [
+            "푸팟퐁커리",
+            "볶음밥",
+            "텃만꿍"
+          ],
+          "category": "베트남식 전문",
+          "address": "서울특별시 마포구 월드컵로19길 14",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2625,
+      "collectedComments": 1158,
+      "commentPlacesCount": 42,
+      "commentMentionsTotal": 207
+    },
+    {
+      "ep": 21,
+      "epLabel": "EP.21",
+      "videoId": "9F9a_fFx45o",
+      "title": "먹자마자 입이 떡 벌어지는 엄청난 대전 찐맛집ㅣEP.21",
+      "publishedAt": "2023-02-03",
+      "ttRegion": "대전",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 와타요업",
+      "resultNote": "또간집 대전 편 최종 1등 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "일식",
+      "namuMenus": [
+        "텐동"
+      ],
+      "winners": [
+        {
+          "name": "와타요업",
+          "matchedName": "와타요업 갈마본점",
+          "commentRank": null,
+          "menus": [
+            "와타텐동",
+            "스페셜텐동",
+            "아나고텐동"
+          ],
+          "category": "일식당",
+          "address": "대전광역시 서구 갈마역로25번길 9-8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "광천식당",
+          "matchedName": "광천식당",
+          "commentRank": 1709,
+          "menus": [
+            "오징어두루치기",
+            "두부두루치기",
+            "칼국수"
+          ],
+          "category": "백반/한정식",
+          "address": "대전광역시 중구 대종로505번길 29",
+          "status": "mapped"
+        },
+        {
+          "name": "현암뚝방구이",
+          "matchedName": "현암뚝방구이",
+          "commentRank": null,
+          "menus": [
+            "고추장구이",
+            "청국장"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "대전광역시 동구 대전천북로 114",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 4700,
+      "collectedComments": 1180,
+      "commentPlacesCount": 7,
+      "commentMentionsTotal": 180
+    },
+    {
+      "ep": 22,
+      "epLabel": "EP.22",
+      "videoId": "5ruq2d2RYew",
+      "title": "인천 주민 풍자도 몰랐던 로컬 찐맛집 | 또간집 EP.22",
+      "publishedAt": "2023-02-17",
+      "ttRegion": "인천",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 남동어시장",
+      "resultNote": "EP.22 인천 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "미역국밥+석박지",
+        "모듬숙성회"
+      ],
+      "winners": [
+        {
+          "name": "남동어시장",
+          "matchedName": "남동어시장",
+          "commentRank": 68,
+          "menus": [
+            "모둠 숙성회",
+            "미역국"
+          ],
+          "category": "횟집",
+          "address": "인천광역시 남동구 하촌로71번길 45",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "에픽",
+          "matchedName": "에픽",
+          "commentRank": 462,
+          "menus": [
+            "샐러드 피자",
+            "누룽지 크림파스타"
+          ],
+          "category": "백반/한정식",
+          "address": "인천광역시 부평구 경원대로1363번길 8",
+          "status": "mapped"
+        },
+        {
+          "name": "일미화평동냉면",
+          "matchedName": "일미화평동냉면",
+          "commentRank": null,
+          "menus": [
+            "물냉면",
+            "부추만두"
+          ],
+          "category": "냉면",
+          "address": "인천광역시 제물포구 화평로 18",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2961,
+      "collectedComments": 1181,
+      "commentPlacesCount": 18,
+      "commentMentionsTotal": 185
+    },
+    {
+      "ep": 23,
+      "epLabel": "EP.23",
+      "videoId": "RUlVG0A5nqY",
+      "title": "강원도 혹한기 칼바람 뚫고 속초 찐맛집 찾아냈습니다 | 또간집 EP.23",
+      "publishedAt": "2023-03-03",
+      "ttRegion": "속초",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 송정희어머니순두부",
+      "resultNote": "EP.23 속초 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "해물순두부",
+        "순두부",
+        "비지장"
+      ],
+      "winners": [
+        {
+          "name": "송정희어머니순두부",
+          "matchedName": "송정희어머니순두부",
+          "commentRank": 1637,
+          "menus": [
+            "해물순두부",
+            "순두부",
+            "황태조림"
+          ],
+          "category": "백반/한정식",
+          "address": "강원특별자치도 속초시 원암학사평길 192",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "도문집",
+          "matchedName": "도문",
+          "commentRank": 645,
+          "menus": [
+            "칼국수",
+            "김치만두"
+          ],
+          "category": "카페",
+          "address": "강원특별자치도 속초시 상도문1길 31",
+          "status": "mapped"
+        },
+        {
+          "name": "돈우마을",
+          "matchedName": "돈우마을",
+          "commentRank": 203,
+          "menus": [
+            "양념 소갈비",
+            "수제 식혜"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "강원특별자치도 속초시 청초호반로 56",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1973,
+      "collectedComments": 1100,
+      "commentPlacesCount": 17,
+      "commentMentionsTotal": 321
+    },
+    {
+      "ep": 24,
+      "epLabel": "EP.24",
+      "videoId": "fIT9Cmwgsf4",
+      "title": "맛집 없다는 코엑스에서 찐맛집 찾았습니다 (BTS 정국, 정우성, 전지현, 수지 맛집..?) | 또간집 EP.24",
+      "publishedAt": "2023-03-17",
+      "ttRegion": "삼성동(코엑스)",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 광평 평양냉면갈비",
+      "resultNote": "EP.24 코엑스 편 1등 또갈집 선정; 게스트 박성웅 출연 및 정우성 추천 코스로 방문",
+      "specialTags": [],
+      "guest": "박성웅",
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "정우성 코스"
+      ],
+      "winners": [
+        {
+          "name": "광평 평양냉면갈비",
+          "matchedName": "김인복의광평 삼성본점",
+          "commentRank": null,
+          "menus": [
+            "골동면",
+            "전복·김치 삼합",
+            "육회"
+          ],
+          "category": "육류,고기요리",
+          "address": "서울특별시 강남구 영동대로106길 45",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "길목",
+          "matchedName": "길목",
+          "commentRank": 262,
+          "menus": [
+            "목살",
+            "양파절임",
+            "된장술밥"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 강남구 영동대로129길 10",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1319,
+      "collectedComments": 1048,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 50
+    },
+    {
+      "ep": 25,
+      "epLabel": "EP.25",
+      "videoId": "u9Y3hZ9UP9I",
+      "title": "이게 맞아..? 강원도 원주 로컬만 아는 이색 찐맛집 | 또간집 EP.25",
+      "publishedAt": "2023-03-31",
+      "ttRegion": "원주",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "자주 가던 단골 식당이 있었으나 시청자 추천 기준상 아쉬워 최종 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "고향칼국수",
+          "matchedName": "고향칼국수",
+          "commentRank": 398,
+          "menus": [
+            "칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "강원특별자치도 원주시 중앙시장길 11",
+          "status": "mapped"
+        },
+        {
+          "name": "대복추어탕",
+          "matchedName": "대복추어탕",
+          "commentRank": 315,
+          "menus": [
+            "추어탕",
+            "돌솥밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "강원특별자치도 원주시 치악로 1534",
+          "status": "mapped"
+        },
+        {
+          "name": "신혼부부",
+          "matchedName": "신혼부부",
+          "commentRank": 30,
+          "menus": [
+            "쫄볶이",
+            "김치볶음밥",
+            "돈까스"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "강원특별자치도 원주시 중앙시장길 11",
+          "status": "mapped"
+        },
+        {
+          "name": "장군본가",
+          "matchedName": "장군본가 원주본점",
+          "commentRank": null,
+          "menus": [
+            "복숭아 불고기",
+            "된장 장국수"
+          ],
+          "category": "육류,고기요리",
+          "address": "강원특별자치도 원주시 행구로 53 1층 장군본가",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2123,
+      "collectedComments": 1106,
+      "commentPlacesCount": 28,
+      "commentMentionsTotal": 368
+    },
+    {
+      "ep": 26,
+      "epLabel": "EP.26",
+      "videoId": "jOe01T2w5KM",
+      "title": "사대문 1등 매운맛 북촌에서 찾았습니다 | 또간집 EP.26",
+      "publishedAt": "2023-04-14",
+      "ttRegion": "북촌",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "1주년 특집 · ‘또갈집’이라는 확신이 부족해 2주 연속 최종 보류",
+      "specialTags": [
+        "1주년"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "경춘자의 라면땡기는날",
+          "matchedName": "경춘자의라면땡기는날",
+          "commentRank": null,
+          "menus": [
+            "짬뽕라면"
+          ],
+          "category": "라면",
+          "address": "서울특별시 종로구 율곡로3길 82",
+          "status": "mapped"
+        },
+        {
+          "name": "밀양손만두",
+          "matchedName": "밀양손만두",
+          "commentRank": null,
+          "menus": [
+            "고기 손만두",
+            "얼큰 칼국수"
+          ],
+          "category": "만두",
+          "address": "서울특별시 종로구 계동길 41 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "이태리재",
+          "matchedName": "이태리재",
+          "commentRank": 350,
+          "menus": [
+            "트러플 크림 뇨끼",
+            "성게 어란 파스타"
+          ],
+          "category": "경양식",
+          "address": "서울특별시 종로구 율곡로1길 74-9",
+          "status": "mapped"
+        },
+        {
+          "name": "토속촌삼계탕",
+          "matchedName": "토속촌삼계탕",
+          "commentRank": null,
+          "menus": [
+            "삼계탕",
+            "인삼주"
+          ],
+          "category": "백숙,삼계탕",
+          "address": "서울특별시 종로구 자하문로5길 5 토속촌",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1766,
+      "collectedComments": 1086,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 34
+    },
+    {
+      "ep": 27,
+      "epLabel": "EP.27",
+      "videoId": "F7PN-1EmJbI",
+      "title": "제주도민들은 여기만 갑니다. 육지것들은 모르는 찐로컬 제주 맛집 | 또간집 EP.27",
+      "publishedAt": "2023-04-28",
+      "ttRegion": "제주시",
+      "ttGroup": "제주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 신해바라기분식",
+      "resultNote": "EP.27 제주시 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "순두부찌개"
+      ],
+      "winners": [
+        {
+          "name": "신해바라기분식",
+          "matchedName": "해바라기분식",
+          "commentRank": 34,
+          "menus": [
+            "순두부찌개",
+            "깻잎장아찌",
+            "오징어젓갈"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "제주특별자치도 제주시 중앙로 214",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "다담",
+          "matchedName": "다담",
+          "commentRank": 465,
+          "menus": [
+            "연잎정식(연잎밥·떡갈비·전복)",
+            "잡채"
+          ],
+          "category": "백반/한정식",
+          "address": "제주특별자치도 제주시 서광로2길 11-18",
+          "status": "mapped"
+        },
+        {
+          "name": "명물식당",
+          "matchedName": "명물",
+          "commentRank": null,
+          "menus": [
+            "쥐치조림"
+          ],
+          "category": "해물,생선요리",
+          "address": "제주특별자치도 제주시 탑동로11길 2-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2288,
+      "collectedComments": 1133,
+      "commentPlacesCount": 12,
+      "commentMentionsTotal": 372
+    },
+    {
+      "ep": 28,
+      "epLabel": "EP.28",
+      "videoId": "6M0kT4EuKUA",
+      "title": "제주도민도 오픈런하는 서귀포 찐맛집 제주 2탄 | 또간집 EP.28",
+      "publishedAt": "2023-05-12",
+      "ttRegion": "서귀포",
+      "ttGroup": "제주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 희신이네",
+      "resultNote": "EP.28 서귀포 편 1등 또갈집 선정",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "닭고기냉밀면",
+        "닭깐풍기"
+      ],
+      "winners": [
+        {
+          "name": "희신이네",
+          "matchedName": "희신이네",
+          "commentRank": 69,
+          "menus": [
+            "닭고기 냉밀면",
+            "깐풍기"
+          ],
+          "category": "백반/한정식",
+          "address": "제주특별자치도 서귀포시 서홍로 175",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "표선우동가게",
+          "matchedName": "표선우동가게",
+          "commentRank": null,
+          "menus": [
+            "우삼겹덮밥",
+            "우동",
+            "돈까스"
+          ],
+          "category": "우동,소바",
+          "address": "제주특별자치도 서귀포시 표선관정로 105-1",
+          "status": "mapped"
+        },
+        {
+          "name": "표선칼국수",
+          "matchedName": "표선칼국수",
+          "commentRank": 575,
+          "menus": [
+            "전복 보말칼국수",
+            "우도 땅콩막걸리"
+          ],
+          "category": "국수/칼국수",
+          "address": "제주특별자치도 서귀포시 표선면 민속해안로 578-3",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1804,
+      "collectedComments": 1072,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 131
+    },
+    {
+      "ep": 29,
+      "epLabel": "EP.29",
+      "videoId": "mjA_s_afqjs",
+      "title": "또간집 최초 해외 출격✈️ 홍콩 맛집 다 쓸었습니다 | 또간집 EP.29",
+      "publishedAt": "2023-05-26",
+      "ttRegion": "홍콩",
+      "ttGroup": "해외",
+      "overseas": true,
+      "result": "winner",
+      "resultLabel": "🏆 마카오 레스토랑",
+      "resultNote": "EP.29 홍콩 편 1등 또갈집 선정; 촬영 종료 시점 영업 마감으로 코디네이터에게 포스터 전달",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null,
+      "namuCuisine": "양식",
+      "namuMenus": [
+        "소고기볶음면",
+        "똥랭차",
+        "돼지고기 스테이크 빵"
+      ],
+      "winners": [
+        {
+          "name": "마카오 레스토랑",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "소고기 볶음면",
+            "돼지고기 스테이크 빵",
+            "동랭차"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "featured": [
+        {
+          "name": "사워도우",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "페스츄리 에그타르트"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "아렁 파키스탄 할랄 푸드",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "소고기 카레",
+            "난"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "죽가장",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "칠리크랩(게요리)",
+            "부추볶음"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "퐁생앵",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "완탕면",
+            "홍콩식 밀크티"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "해피 베이커리",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "파인애플 빵(보로빵)",
+            "크림콘"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "commentCountTotal": 1558,
+      "collectedComments": 1065,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 30,
+      "epLabel": "EP.30",
+      "videoId": "rTtlAiAEPVI",
+      "title": "한강, 더현대 비켜✋여의도 찐맛집 던전 찾았다 | 또간집 EP.30",
+      "publishedAt": "2023-06-09",
+      "ttRegion": "여의도",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 가양칼국수버섯매운탕",
+      "resultNote": "EP.30 여의도 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "가양칼국수버섯매운탕"
+      ],
+      "winners": [
+        {
+          "name": "가양칼국수버섯매운탕",
+          "matchedName": "가양칼국수버섯매운탕",
+          "commentRank": 47,
+          "menus": [
+            "버섯매운탕 샤브샤브",
+            "칼국수",
+            "계란죽"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 영등포구 국제금융로 78",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "진주집",
+          "matchedName": "진주집",
+          "commentRank": 45,
+          "menus": [
+            "콩국수",
+            "접시만두",
+            "보쌈김치"
+          ],
+          "category": "국수/칼국수",
+          "address": "서울특별시 영등포구 국제금융로6길 33",
+          "status": "mapped"
+        },
+        {
+          "name": "천안식당",
+          "matchedName": "천안식당",
+          "commentRank": null,
+          "menus": [
+            "고추장불고기 백반",
+            "순두부찌개"
+          ],
+          "category": "한식",
+          "address": "서울특별시 영등포구 여의대방로 383 경도빌딩",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1570,
+      "collectedComments": 1073,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 207
+    },
+    {
+      "ep": 31,
+      "epLabel": "EP.31",
+      "videoId": "I3VTLs4mvIc",
+      "title": "대학로 연극보다 폼 미친 찐맛집 | 또간집 EP.31",
+      "publishedAt": "2023-06-23",
+      "ttRegion": "대학로",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 이유식당",
+      "resultNote": "오늘의 메뉴로 목살 김치찜을 먹음. 정성스러운 집밥 같은 맛으로 대학로 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "오늘의 메뉴"
+      ],
+      "winners": [
+        {
+          "name": "이유식당",
+          "matchedName": "유식당",
+          "commentRank": 130,
+          "menus": [
+            "목살 김치찜"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 종로구 사직로8길 20",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "성균관감자탕",
+          "matchedName": "성균관감자탕",
+          "commentRank": 1025,
+          "menus": [
+            "감자탕 전골",
+            "볶음밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "서울특별시 종로구 창경궁로29길 37",
+          "status": "mapped"
+        },
+        {
+          "name": "혜화도담",
+          "matchedName": "혜화도담",
+          "commentRank": 190,
+          "menus": [
+            "김치찜"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 종로구 대명1길 16-6",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1545,
+      "collectedComments": 1035,
+      "commentPlacesCount": 17,
+      "commentMentionsTotal": 174
+    },
+    {
+      "ep": 32,
+      "epLabel": "EP.32",
+      "videoId": "z8_61ZpSAzI",
+      "title": "맛부심 쩌는 전주에서 입터진 풍자 | 또간집 EP.32",
+      "publishedAt": "2023-07-21",
+      "ttRegion": "전주",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 길거리야",
+      "resultNote": "테이크아웃 전용 매장에서 바게트버거를 먹음. 전주 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "양식",
+      "namuMenus": [
+        "바게트 버거"
+      ],
+      "winners": [
+        {
+          "name": "길거리야",
+          "matchedName": "길거리야",
+          "commentRank": 1,
+          "menus": [
+            "바게트버거"
+          ],
+          "category": "빵/도넛",
+          "address": "전북특별자치도 전주시 완산구 백마산길 28",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "다가양조장",
+          "matchedName": "다가양조장",
+          "commentRank": 42,
+          "menus": [
+            "보쌈",
+            "골뱅이무침",
+            "야채전"
+          ],
+          "category": "요리 주점",
+          "address": "전북특별자치도 전주시 완산구 전주객사1길 5",
+          "status": "mapped"
+        },
+        {
+          "name": "본소바",
+          "matchedName": "본소바",
+          "commentRank": 399,
+          "menus": [
+            "소바",
+            "콩국수"
+          ],
+          "category": "일식 면 요리",
+          "address": "전북특별자치도 전주시 완산구 안행7길 3",
+          "status": "mapped"
+        },
+        {
+          "name": "우정식당",
+          "matchedName": "우정식당",
+          "commentRank": 220,
+          "menus": [
+            "콩나물국밥",
+            "모주"
+          ],
+          "category": "백반/한정식",
+          "address": "전북특별자치도 전주시 완산구 쑥고개로 368",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 5911,
+      "collectedComments": 1224,
+      "commentPlacesCount": 97,
+      "commentMentionsTotal": 772
+    },
+    {
+      "ep": 33,
+      "epLabel": "EP.33",
+      "videoId": "LwaM731M_Yw",
+      "title": "경주에서는 땅 파면 유물도 나오고 맛집도 나오나요?⛏ 역대급 맛집 발굴기 | 또간집 EP.33",
+      "publishedAt": "2023-08-04",
+      "ttRegion": "경주",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 빼돌린뒷고기",
+      "resultNote": "모듬 뒷고기와 냉면을 먹음. 경주 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "뒷고기 모듬",
+        "참소주",
+        "물냉면"
+      ],
+      "winners": [
+        {
+          "name": "빼돌린뒷고기",
+          "matchedName": "빼돌린뒷고기",
+          "commentRank": 544,
+          "menus": [
+            "모듬 뒷고기",
+            "냉면"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경상북도 경주시 충효중앙길 78",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "남정부일기사식당",
+          "matchedName": "남정부일기사식당",
+          "commentRank": null,
+          "menus": [
+            "짬뽕"
+          ],
+          "category": "기사식당",
+          "address": "경상북도 경주시 배리1길 3",
+          "status": "mapped"
+        },
+        {
+          "name": "승진식당",
+          "matchedName": "승진식당",
+          "commentRank": 576,
+          "menus": [
+            "국물 두루치기",
+            "볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경상북도 경주시 안강읍 비화동길 24",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2616,
+      "collectedComments": 1132,
+      "commentPlacesCount": 28,
+      "commentMentionsTotal": 391
+    },
+    {
+      "ep": 34,
+      "epLabel": "EP.34",
+      "videoId": "27li701pBiI",
+      "title": "마! 내 또 왔데이👋 부산 토박이들의 찐맛집 복수혈전🍴 | 또간집 EP.34",
+      "publishedAt": "2023-08-18",
+      "ttRegion": "부산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 세정",
+      "resultNote": "한치모밀쟁반과 남은 양념에 비빈 비빔밥을 먹음. 부산 편 1등 선정.",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "한치모밀쟁반"
+      ],
+      "winners": [
+        {
+          "name": "세정",
+          "matchedName": "세정",
+          "commentRank": 7,
+          "menus": [
+            "한치모밀",
+            "비빔밥"
+          ],
+          "category": "요리 주점",
+          "address": "부산광역시 중구 중구로33번길 45",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "부산갈매기",
+          "matchedName": "부산갈매기",
+          "commentRank": 74,
+          "menus": [
+            "양념 갈매기살",
+            "열무국수"
+          ],
+          "category": "요리 주점",
+          "address": "부산광역시 영도구 감지해변길 81",
+          "status": "mapped"
+        },
+        {
+          "name": "삼오불고기",
+          "matchedName": "삼오불고기",
+          "commentRank": 82,
+          "menus": [
+            "대패삼겹살",
+            "된장찌개"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "부산광역시 수영구 수영로610번길 24-2",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3360,
+      "collectedComments": 1202,
+      "commentPlacesCount": 57,
+      "commentMentionsTotal": 437
+    },
+    {
+      "ep": 35,
+      "epLabel": "EP.35",
+      "videoId": "gTgxlFXmZMw",
+      "title": "건대 헌팅포차 말고 뭐 있음? 건대생들만 아는 찐맛집 공개🔥 | 또간집 EP.35",
+      "publishedAt": "2023-09-01",
+      "ttRegion": "건대",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 대흥양다리바베큐",
+      "resultNote": "건대 편 1등 또갈집 선정. 통 양다리바베큐, 꿔바로우, 옥수수온면.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "양다리",
+        "꿔바로우",
+        "온면"
+      ],
+      "winners": [
+        {
+          "name": "대흥양다리바베큐",
+          "matchedName": "대흥양다리바베큐 건대점",
+          "commentRank": null,
+          "menus": [
+            "양다리바베큐",
+            "꿔바로우",
+            "옥수수온면"
+          ],
+          "category": "양꼬치",
+          "address": "서울특별시 광진구 아차산로30길 39 1층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "심야식당 하리",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "사시미",
+            "이소베마끼"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 광진구 동일로22길 52 1층 하남돼지집",
+          "status": "mapped"
+        },
+        {
+          "name": "봉자마라탕",
+          "matchedName": "봉자마라탕",
+          "commentRank": null,
+          "menus": [
+            "양고기 마라탕",
+            "지삼선"
+          ],
+          "category": "중식당",
+          "address": "서울특별시 광진구 동일로18길 22",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2390,
+      "collectedComments": 1120,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 30
+    },
+    {
+      "ep": 36,
+      "epLabel": "EP.36",
+      "videoId": "yJkEJI1sMB8",
+      "title": "에버랜드, 푸바오만 찾아서 미안합니다.. 풍자 울려버린 용인 근본 맛집 | 또간집 EP.36",
+      "publishedAt": "2023-09-15",
+      "ttRegion": "용인",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 산사랑",
+      "resultNote": "직접 만든 두부전골과 이면수조림 등이 포함된 산채 한정식을 먹음. 용인 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "한정식"
+      ],
+      "winners": [
+        {
+          "name": "산사랑",
+          "matchedName": "산사랑",
+          "commentRank": 63,
+          "menus": [
+            "한정식",
+            "이면수조림",
+            "두부전골"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 용인시 수지구 샘말로89번길 9",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "명태인생",
+          "matchedName": "명태인생",
+          "commentRank": 464,
+          "menus": [
+            "명태조림"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "경기도 용인시 수지구 수지로342번길 7",
+          "status": "mapped"
+        },
+        {
+          "name": "엄마손칼국수",
+          "matchedName": "엄마손칼국수",
+          "commentRank": 108,
+          "menus": [
+            "손칼국수",
+            "공깃밥"
+          ],
+          "category": "국수/칼국수",
+          "address": "경기도 용인시 처인구 금학로 343",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2506,
+      "collectedComments": 1165,
+      "commentPlacesCount": 21,
+      "commentMentionsTotal": 308
+    },
+    {
+      "ep": 37,
+      "epLabel": "EP.37",
+      "videoId": "2b8JtDgSckQ",
+      "title": "풍자+방시혁 더블체크 된 합정 찐맛집 찾았습니다.. (feat. 시혁님.. 맛집리스트 공유해주세요..) | 또간집 EP.37",
+      "publishedAt": "2023-10-06",
+      "ttRegion": "합정",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 담택",
+      "resultNote": "깔끔한 육수의 시오라멘(차슈 추가, 무료 면·밥 추가)을 먹음. 합정 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "일식",
+      "namuMenus": [
+        "라멘집"
+      ],
+      "winners": [
+        {
+          "name": "담택",
+          "matchedName": "담택",
+          "commentRank": 21,
+          "menus": [
+            "시오라멘",
+            "차슈 추가"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 마포구 월드컵로8길 34",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "낭만식탁",
+          "matchedName": "낭만식탁",
+          "commentRank": 1461,
+          "menus": [
+            "우삼겹 덮밥"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 마포구 토정로 31",
+          "status": "mapped"
+        },
+        {
+          "name": "신김치생삼겹살",
+          "matchedName": "신김치생삼겹살",
+          "commentRank": null,
+          "menus": [
+            "생삼겹살",
+            "볶음밥"
+          ],
+          "category": "돼지고기구이",
+          "address": "서울특별시 마포구 양화로 50",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1897,
+      "collectedComments": 1072,
+      "commentPlacesCount": 14,
+      "commentMentionsTotal": 197
+    },
+    {
+      "ep": 38,
+      "epLabel": "EP.38",
+      "videoId": "fF3Gtly2jjA",
+      "title": "여수 게장 1티어 맛집 찾았다.. 여수밤바다 낭만포차 게 섰거라🦀 | 또간집 EP.38",
+      "publishedAt": "2023-10-20",
+      "ttRegion": "여수",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 백금식당",
+      "resultNote": "참돔구이·간장게장·해산물 된장찌개가 포함된 백반(12,000원)과 서대회무침을 먹음. 여수 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "백반",
+        "서대회무침"
+      ],
+      "winners": [
+        {
+          "name": "백금식당",
+          "matchedName": "백금식당",
+          "commentRank": 75,
+          "menus": [
+            "백반",
+            "서대회무침"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 여수시 교동남1길 5-15",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "명동게장",
+          "matchedName": "여수명동게장",
+          "commentRank": 60,
+          "menus": [
+            "게장정식",
+            "갈치조림"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "전남광주통합특별시 여수시 봉산남4길 23-26",
+          "status": "mapped"
+        },
+        {
+          "name": "밀터",
+          "matchedName": "밀터해물칼국수",
+          "commentRank": 83,
+          "menus": [
+            "녹두해물파전",
+            "해물칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "전남광주통합특별시 여수시 소호로 253",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 6980,
+      "collectedComments": 1072,
+      "commentPlacesCount": 18,
+      "commentMentionsTotal": 314
+    },
+    {
+      "ep": 39,
+      "epLabel": "EP.39",
+      "videoId": "nTjdNkc8aIQ",
+      "title": "순천만습지 못 가도 여긴 꼭 가세요👉 순천 로컬들만 아는 히든 맛집 | 또간집 EP.39",
+      "publishedAt": "2023-11-03",
+      "ttRegion": "순천",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 소라편의점",
+      "resultNote": "편의점 안쪽 식당에서 통삼겹 두루치기와 셀프 볶음밥을 먹음. 순천 편 1등 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "두루치기"
+      ],
+      "winners": [
+        {
+          "name": "소라편의점",
+          "matchedName": "소라편의점식당",
+          "commentRank": 127,
+          "menus": [
+            "두루치기",
+            "볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 순천시 덕월길 68",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "강변장어",
+          "matchedName": "강변장어",
+          "commentRank": null,
+          "menus": [
+            "짱뚱어탕"
+          ],
+          "category": "해물,생선요리",
+          "address": "전남광주통합특별시 순천시 순천만길 436",
+          "status": "mapped"
+        },
+        {
+          "name": "대숲골농원",
+          "matchedName": "대숲골농원앤인더밤부",
+          "commentRank": 193,
+          "menus": [
+            "숯불 닭구이"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "전남광주통합특별시 순천시 학동길 54",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3185,
+      "collectedComments": 1152,
+      "commentPlacesCount": 25,
+      "commentMentionsTotal": 217
+    },
+    {
+      "ep": 40,
+      "epLabel": "EP.40",
+      "videoId": "nkmV8WuKKY8",
+      "title": "🚨풍자 긴급출동🚨구디단 살릴 직장인 맛집 찾았습니다 | 또간집 EP.40",
+      "publishedAt": "2023-11-17",
+      "ttRegion": "구로디지털단지",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 무한자금성",
+      "resultNote": "짜장면, 짜장밥, 짬뽕, 탕수육, 깐풍기, 군만두 등을 즐기는 11,500원 중식 뷔페. 구로디지털단지 편 1등 선정. (기존 위치 (구로 디지털로 273))",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "중식",
+      "namuMenus": [
+        "중식뷔페"
+      ],
+      "winners": [
+        {
+          "name": "무한자금성",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "중식 뷔페",
+            "짜장면",
+            "탕수육"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 구로구 디지털로 273",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "금성관나주곰탕",
+          "matchedName": "금성관나주곰탕 구로직영점",
+          "commentRank": null,
+          "menus": [
+            "나주곰탕"
+          ],
+          "category": "곰탕,설렁탕",
+          "address": "서울특별시 구로구 디지털로32길 92 1층 101호",
+          "status": "mapped"
+        },
+        {
+          "name": "낭만부대찌개",
+          "matchedName": "낭만부대찌개",
+          "commentRank": 66,
+          "menus": [
+            "부대찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 구로구 디지털로 288",
+          "status": "mapped"
+        },
+        {
+          "name": "하이탕마라탕",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "마라탕",
+            "연유꽃빵",
+            "미니전"
+          ],
+          "category": "중식당",
+          "address": "서울특별시 구로구 디지털로 306 1층 106호",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2527,
+      "collectedComments": 1168,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 31
+    },
+    {
+      "ep": 41,
+      "epLabel": "EP.41",
+      "videoId": "1qmhaqBZIZg",
+      "title": "(EN/TH) 한국인 없는 현지인 추천 방콕 맛집 털어왔습니다🇹🇭 (블랙핑크 리사의 태국 또간집까지👀) | 또간집 EP.41",
+      "publishedAt": "2023-12-01",
+      "ttRegion": "방콕",
+      "ttGroup": "해외",
+      "overseas": true,
+      "result": "winner",
+      "resultLabel": "🏆 란쿤나이 타래덩",
+      "resultNote": "EP.41 방콕 편 1등 선정(방송 내 발음 표기 나이달레 / 현지명 Lan Kun Nai Taradeng). 1,199바트 무한리필 코스 이용.",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null,
+      "namuCuisine": "기타",
+      "namuMenus": [
+        "게살",
+        "우니",
+        "푸팟퐁커리",
+        "꽃게알찜",
+        "가리비찜",
+        "생굴",
+        "모닝글로리",
+        "삶은 게 다리",
+        "치즈랍스터"
+      ],
+      "winners": [
+        {
+          "name": "란쿤나이 타래덩",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "해산물 뷔페",
+            "치즈 랍스터",
+            "게살·우니"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "featured": [
+        {
+          "name": "까이똔 쿤렉",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "태국식 죽(카이똔)",
+            "민물생선 샐러드(얌 쁠라 살릿)",
+            "돼지고기 볶음"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "쩌완",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "두유 빙수(차오콰이 토핑)"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "하피드 레스토랑",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "치킨 케밥"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "commentCountTotal": 935,
+      "collectedComments": 734,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 42,
+      "epLabel": "EP.42",
+      "videoId": "vBLKitDlP_I",
+      "title": "[EN/TH] 이걸 다 먹었다고?! 🇹🇭방콕 야시장에서 역대급 폭주한 풍자 | 또간집 Ep.42",
+      "publishedAt": "2023-12-15",
+      "ttRegion": "방콕",
+      "ttGroup": "해외",
+      "overseas": true,
+      "result": "winner",
+      "resultLabel": "🏆 히아폰 끄라파오 탓",
+      "resultNote": "EP.42 방콕 딸랏 롯파이 야시장 편 1등 선정(현지명 Hia Pon Kra Pao Tat). 이 외 야시장 내 상호 미표기 노점 7곳(태국식 오믈렛, 구운 오징어 꼬치, 밀웜·귀뚜라미, 코코아 밀크티, 철판 아이스크림, 롱간 주스, 똠얌 에그누들) 추가 시식.",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "랭쎕"
+      ],
+      "winners": [
+        {
+          "name": "히아폰 끄라파오 탓",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "팟 크라파오 무쌉",
+            "렝쌥"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "featured": [],
+      "commentCountTotal": 1004,
+      "collectedComments": 803,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 43,
+      "epLabel": "EP.43",
+      "videoId": "ReGp1WJE6VY",
+      "title": "맛집 성지 종로에서 역대급 오래된 또간집 찾았습니다.. 2023년 맛집 종결 | 또간집 EP.43",
+      "publishedAt": "2023-12-29",
+      "ttRegion": "종로",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 대련집",
+      "resultNote": "EP.43 종로 편 1등 선정. 60년 이상 전통의 노포.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "시골칼국수",
+        "생배추보쌈"
+      ],
+      "winners": [
+        {
+          "name": "대련집",
+          "matchedName": "대련집",
+          "commentRank": 64,
+          "menus": [
+            "사골칼국수",
+            "생배추보쌈"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 종로구 종로16길 37",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "우육면관",
+          "matchedName": "우육면관 광화문점",
+          "commentRank": 316,
+          "menus": [
+            "우육면(특)",
+            "오이소채"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 종로구 종로7길 29-14",
+          "status": "mapped"
+        },
+        {
+          "name": "함박웃음순대국",
+          "matchedName": "함박웃음순대국",
+          "commentRank": null,
+          "menus": [
+            "돼지국밥"
+          ],
+          "category": "순대,순댓국",
+          "address": "서울특별시 종로구 삼일대로 422",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1373,
+      "collectedComments": 1006,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 165
+    },
+    {
+      "ep": 44,
+      "epLabel": "EP.44",
+      "videoId": "nuv0AypvKxM",
+      "title": "과메기의 도시 포항에서 의외로 제일 맛있다는 ‘이것?’ 전국 압도 포항 맛집 | 또간집 EP.44",
+      "publishedAt": "2024-01-12",
+      "ttRegion": "포항",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 인천식당",
+      "resultNote": "EP.44 포항 편 1등 선정. 포항 육거리 인근 40년 전통 두루치기(제육볶음) 백반집.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "두루치기 2인"
+      ],
+      "winners": [
+        {
+          "name": "인천식당",
+          "matchedName": "인천식당",
+          "commentRank": 146,
+          "menus": [
+            "두루치기",
+            "된장찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "경상북도 포항시 북구 중앙로 328",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "시장식육식당",
+          "matchedName": "시장식육식당",
+          "commentRank": 998,
+          "menus": [
+            "소찌개",
+            "쫄띠기"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경상북도 포항시 북구 청하면 청하로200번길 10-1",
+          "status": "mapped"
+        },
+        {
+          "name": "철규분식",
+          "matchedName": "철규분식",
+          "commentRank": 124,
+          "menus": [
+            "찐빵",
+            "단팥죽"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "경상북도 포항시 남구 구룡포읍 구룡포길 62-2",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2303,
+      "collectedComments": 1147,
+      "commentPlacesCount": 27,
+      "commentMentionsTotal": 224
+    },
+    {
+      "ep": 45,
+      "epLabel": "EP.45",
+      "videoId": "hJ57nBDvQ4M",
+      "title": "드디어 왔습니다.. GDP 1등 도시(한소희 피셜) 울산에서 1등 맛집 찾았습니다. | 또간집 EP.45",
+      "publishedAt": "2024-01-26",
+      "ttRegion": "울산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 함경면옥",
+      "resultNote": "EP.45 울산 편 1등 선정. 진한 온육수와 냉면, 왕만두 호평. (참고: 추천받은 '순례국밥'은 사장님 촬영 거절로 미방문)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "냉면",
+        "만두",
+        "온육수"
+      ],
+      "winners": [
+        {
+          "name": "함경면옥",
+          "matchedName": "함경면옥",
+          "commentRank": 37,
+          "menus": [
+            "함흥물냉면",
+            "왕만두",
+            "온육수"
+          ],
+          "category": "냉면/밀면",
+          "address": "울산광역시 남구 돋질로183번길 24",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "성원분식",
+          "matchedName": "성원분식",
+          "commentRank": 793,
+          "menus": [
+            "칼국수"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "울산광역시 동구 대송8길 3",
+          "status": "mapped"
+        },
+        {
+          "name": "하동식당",
+          "matchedName": "하동식당",
+          "commentRank": null,
+          "menus": [
+            "섞어국밥"
+          ],
+          "category": "국밥",
+          "address": "울산광역시 동구 동해안로 30-7 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 4371,
+      "collectedComments": 1203,
+      "commentPlacesCount": 38,
+      "commentMentionsTotal": 396
+    },
+    {
+      "ep": 46,
+      "epLabel": "EP.46",
+      "videoId": "htg6NcCa3UE",
+      "title": "곱창하면 이젠 무.조.건.왕십리입니다..내장파괴력 풀가동한 풍자 | 또간집 EP.46",
+      "publishedAt": "2024-02-16",
+      "ttRegion": "왕십리",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 한양양곱창",
+      "resultNote": "EP.46 왕십리 편 1등 선정. 대나무 참숯으로 굽는 곱창·염통 맛집.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "한 판 모둠",
+        "염통 추가"
+      ],
+      "winners": [
+        {
+          "name": "한양양곱창",
+          "matchedName": "한양양곱창 본점",
+          "commentRank": null,
+          "menus": [
+            "한우모듬",
+            "소염통"
+          ],
+          "category": "곱창,막창,양",
+          "address": "서울특별시 성동구 마조로 17 51, 52호",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "스마일떡볶이",
+          "matchedName": "스마일즉석떡볶이",
+          "commentRank": null,
+          "menus": [
+            "즉석떡볶이",
+            "볶음밥"
+          ],
+          "category": "떡볶이",
+          "address": "서울특별시 성동구 마조로 39",
+          "status": "mapped"
+        },
+        {
+          "name": "유태",
+          "matchedName": "유태",
+          "commentRank": null,
+          "menus": [
+            "얼큰국밥"
+          ],
+          "category": "국밥",
+          "address": "서울특별시 성동구 마조로9길 3 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "일번지",
+          "matchedName": "일번지",
+          "commentRank": 65,
+          "menus": [
+            "닭떡찜",
+            "닭불고기",
+            "매실소주"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 성동구 마조로 19-10",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1836,
+      "collectedComments": 1047,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 129
+    },
+    {
+      "ep": 47,
+      "epLabel": "EP.47",
+      "videoId": "nOImQVpgYl4",
+      "title": "충주에 뭐 있음? 충주맨, 사과 그리고.. 전국구 충주 찐맛집(청주 아님) | 또간집 EP.47",
+      "publishedAt": "2024-03-01",
+      "ttRegion": "충주",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 이씨식당",
+      "resultNote": "EP.47 충주 편 1등 선정(방송 표기 EC식당). 미용실 어르신 추천 직화 쭈꾸미집.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "쭈꾸미 2인세트"
+      ],
+      "winners": [
+        {
+          "name": "이씨식당",
+          "matchedName": "이씨식당",
+          "commentRank": 182,
+          "menus": [
+            "쭈꾸미 2인세트",
+            "떠먹는 피자",
+            "강황밥"
+          ],
+          "category": "백반/한정식",
+          "address": "충청북도 충주시 능바우길 15",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "고추장송어",
+          "matchedName": "고추장송어",
+          "commentRank": 877,
+          "menus": [
+            "송어비빔회",
+            "송어매운탕"
+          ],
+          "category": "백반/한정식",
+          "address": "충청북도 충주시 금봉대로 521",
+          "status": "mapped"
+        },
+        {
+          "name": "오뚜기분식",
+          "matchedName": "오뚜기분식",
+          "commentRank": 183,
+          "menus": [
+            "쫄면",
+            "김밥"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "충청북도 충주시 예성로 168",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2217,
+      "collectedComments": 1070,
+      "commentPlacesCount": 23,
+      "commentMentionsTotal": 237
+    },
+    {
+      "ep": 48,
+      "epLabel": "EP.48",
+      "videoId": "k5XGep4gJ9U",
+      "title": "의정부 주민만 먹는 부대ㅇㅇ, 부대찌개 성지에서 찾은 로컬 찐맛집 | 또간집 EP.48",
+      "publishedAt": "2024-03-15",
+      "ttRegion": "의정부",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 돈가스갤러리",
+      "resultNote": "EP.48 의정부 편 1등 선정. 하루 70인분 한정 판매 경양식 돈가스집.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "모둠까스"
+      ],
+      "winners": [
+        {
+          "name": "돈가스갤러리",
+          "matchedName": "돈까스갤러리",
+          "commentRank": 338,
+          "menus": [
+            "돈가스 정식",
+            "수제 버거",
+            "레드갈릭소스"
+          ],
+          "category": "경양식",
+          "address": "경기도 의정부시 의정로174번길 8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "정통부대고기",
+          "matchedName": "정통부대고기",
+          "commentRank": 424,
+          "menus": [
+            "부대볶음"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 의정부시 호국로 1102",
+          "status": "mapped"
+        },
+        {
+          "name": "황포연탄구이",
+          "matchedName": "황포연탄구이",
+          "commentRank": 192,
+          "menus": [
+            "소금구이(목살)",
+            "항정살",
+            "된장찌개"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 의정부시 시민로132번길 14",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2043,
+      "collectedComments": 1105,
+      "commentPlacesCount": 18,
+      "commentMentionsTotal": 166
+    },
+    {
+      "ep": 49,
+      "epLabel": "EP.49",
+      "videoId": "040J8uoIM8Y",
+      "title": "대표 관광지 명동에서 역대급 1등 맛집 찾았습니다 | 또간집 EP.49",
+      "publishedAt": "2024-03-29",
+      "ttRegion": "명동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 란주칼면",
+      "resultNote": "EP.49 명동 편 1등 선정. 명동 관광안내사 및 크로아티아 대사관 직원 연속 추천.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "해물볶음 도삭면",
+        "꿔바로우"
+      ],
+      "winners": [
+        {
+          "name": "란주칼면",
+          "matchedName": "란주칼면",
+          "commentRank": 29,
+          "menus": [
+            "꿔바로우",
+            "해물볶음도삭면"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 중구 소공로 64",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "소공바지락칼국수",
+          "matchedName": "소공바지락칼국수",
+          "commentRank": null,
+          "menus": [
+            "바지락칼국수",
+            "김밥"
+          ],
+          "category": "칼국수,만두",
+          "address": "서울특별시 중구 남대문로 64-1",
+          "status": "mapped"
+        },
+        {
+          "name": "신세계떡볶이",
+          "matchedName": "신세계떡볶이",
+          "commentRank": 1165,
+          "menus": [
+            "마늘떡볶이"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 중구 명동길 53",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1440,
+      "collectedComments": 1008,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 164
+    },
+    {
+      "ep": 50,
+      "epLabel": "EP.50",
+      "videoId": "gAg30SNDBbY",
+      "title": "대구 1등 막창, 여기로 종결🔥맛집 성지 대구 또방문했습니다 | 또간집 EP.50",
+      "publishedAt": "2024-04-12",
+      "ttRegion": "대구",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "대구 또방문 특집 · 재방문인 만큼 더욱 신중한 기준으로 1등 선정 보류",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "걸리버막창",
+          "matchedName": "걸리버막창 본점",
+          "commentRank": 16,
+          "menus": [
+            "막창",
+            "버섯된장찌개"
+          ],
+          "category": "요리 주점",
+          "address": "대구광역시 북구 옥산로 53",
+          "status": "mapped"
+        },
+        {
+          "name": "남산에",
+          "matchedName": "남산에",
+          "commentRank": 1306,
+          "menus": [
+            "남산동까스"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "대구광역시 중구 중앙대로66길 20",
+          "status": "mapped"
+        },
+        {
+          "name": "아리조나막창",
+          "matchedName": "아리조나막창",
+          "commentRank": 194,
+          "menus": [
+            "돼지막창"
+          ],
+          "category": "요리 주점",
+          "address": "대구광역시 수성구 용학로25길 45",
+          "status": "mapped"
+        },
+        {
+          "name": "앞산큰골집",
+          "matchedName": "큰골집",
+          "commentRank": 323,
+          "menus": [
+            "등갈비찜",
+            "곤드레밥",
+            "메밀전"
+          ],
+          "category": "백반/한정식",
+          "address": "대구광역시 남구 큰골길 35",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 5078,
+      "collectedComments": 1218,
+      "commentPlacesCount": 27,
+      "commentMentionsTotal": 412
+    },
+    {
+      "ep": 51,
+      "epLabel": "EP.51",
+      "videoId": "qITTdfvaXmY",
+      "title": "부산 1등 국밥 최강전, 오늘은 국밥만 먹습니다 | 간판또간집 EP.51",
+      "publishedAt": "2024-04-26",
+      "ttRegion": "부산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 밀양집",
+      "resultNote": "간판또간집 부산 국밥 편 1등 또갈집 선정 (국제시장/부평동 인근)",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "돼지국밥 기본"
+      ],
+      "winners": [
+        {
+          "name": "밀양집",
+          "matchedName": "밀양집",
+          "commentRank": 287,
+          "menus": [
+            "돼지국밥"
+          ],
+          "category": "백반/한정식",
+          "address": "부산광역시 중구 중구로47번길 35",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "합천식당",
+          "matchedName": "합천식당",
+          "commentRank": 1867,
+          "menus": [
+            "마른국밥"
+          ],
+          "category": "백반/한정식",
+          "address": "부산광역시 동래구 동래시장길 14",
+          "status": "mapped"
+        },
+        {
+          "name": "합천일류돼지국밥",
+          "matchedName": "합천일류돼지국밥",
+          "commentRank": 25,
+          "menus": [
+            "돼지국밥",
+            "돼지우동"
+          ],
+          "category": "백반/한정식",
+          "address": "부산광역시 사상구 광장로 34",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2865,
+      "collectedComments": 1103,
+      "commentPlacesCount": 41,
+      "commentMentionsTotal": 893
+    },
+    {
+      "ep": 52,
+      "epLabel": "EP.52",
+      "videoId": "q9VXp_7Nd-s",
+      "title": "풍자가 말아주는 서울숲 찐맛집 풀코스.. 이번주 데이트 코스는 여기다 | 또간집 EP.52",
+      "publishedAt": "2024-05-10",
+      "ttRegion": "성수동·서울숲",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 버섯집",
+      "resultNote": "서울숲 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "들깨버섯탕"
+      ],
+      "winners": [
+        {
+          "name": "버섯집",
+          "matchedName": "버섯집",
+          "commentRank": 164,
+          "menus": [
+            "들깨버섯탕"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 성동구 왕십리로5길 9-10",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "대성갈비",
+          "matchedName": "대성갈비",
+          "commentRank": null,
+          "menus": [
+            "돼지갈비"
+          ],
+          "category": "육류,고기요리",
+          "address": "서울특별시 성동구 상원1길 26 서울숲 A타워 101호~103호",
+          "status": "mapped"
+        },
+        {
+          "name": "레츠잇치킨",
+          "matchedName": "레츠잇치킨 성수",
+          "commentRank": null,
+          "menus": [
+            "치폴레 양념치킨",
+            "타코라이스"
+          ],
+          "category": "치킨,닭강정",
+          "address": "서울특별시 성동구 왕십리로4길 12 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1541,
+      "collectedComments": 930,
+      "commentPlacesCount": 2,
+      "commentMentionsTotal": 42
+    },
+    {
+      "ep": 53,
+      "epLabel": "EP.53",
+      "videoId": "7d34J9knZ10",
+      "title": "청주 맛집 뭐여? 이 맛있는 걸 청주 사람들만 먹은 겨?.. 늦게 와서 미안혀 | 또간집 EP.53",
+      "publishedAt": "2024-05-24",
+      "ttRegion": "청주",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 봉용불고기",
+      "resultNote": "청주 편 1등 또갈집 선정, 충북대 97학번 졸업생 추천",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "돼지고기 2인분"
+      ],
+      "winners": [
+        {
+          "name": "봉용불고기",
+          "matchedName": "봉용불고기용암",
+          "commentRank": 51,
+          "menus": [
+            "파불고기"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "충청북도 청주시 상당구 용암북로 130-1",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "용용생고기",
+          "matchedName": "용용생고기",
+          "commentRank": 366,
+          "menus": [
+            "짜그리"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "충청북도 청주시 상당구 대성로 88",
+          "status": "mapped"
+        },
+        {
+          "name": "진천집생고기",
+          "matchedName": "진천집생고기",
+          "commentRank": 1957,
+          "menus": [
+            "삼겹살",
+            "볶음밥"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "충청북도 청주시 상당구 수영로 303",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 4102,
+      "collectedComments": 1189,
+      "commentPlacesCount": 53,
+      "commentMentionsTotal": 551
+    },
+    {
+      "ep": 54,
+      "epLabel": "EP.54",
+      "videoId": "AxWId-nUNjg",
+      "title": "춘천 여행 전 필수 시청.. 춘천시민 만장일치 1등 닭갈비집 (빠니보틀도 인정함) | 간판또간집 EP.54",
+      "publishedAt": "2024-06-07",
+      "ttRegion": "춘천",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 학곡리막국수닭갈비",
+      "resultNote": "간판또간집 춘천 닭갈비 편 1등 또갈집 선정",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": "빠니보틀(음성)",
+      "namuCuisine": null,
+      "namuMenus": [
+        "닭갈비",
+        "닭내장"
+      ],
+      "winners": [
+        {
+          "name": "학곡리막국수닭갈비",
+          "matchedName": "학곡리막국수닭갈비",
+          "commentRank": 9,
+          "menus": [
+            "닭갈비",
+            "닭내장",
+            "볶음밥"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "강원특별자치도 춘천시 공지로 29",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "1.5닭갈비",
+          "matchedName": "일점오닭갈비",
+          "commentRank": 11,
+          "menus": [
+            "닭갈비",
+            "우동사리",
+            "볶음밥"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "강원특별자치도 춘천시 후만로 77",
+          "status": "mapped"
+        },
+        {
+          "name": "우성닭갈비",
+          "matchedName": "우성닭갈비 본점",
+          "commentRank": 28,
+          "menus": [
+            "닭갈비",
+            "막국수"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "강원특별자치도 춘천시 동면 만천양지길 87",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2891,
+      "collectedComments": 1210,
+      "commentPlacesCount": 16,
+      "commentMentionsTotal": 520
+    },
+    {
+      "ep": 55,
+      "epLabel": "EP.55",
+      "videoId": "3syq5S90wtA",
+      "title": "2시에 문닫는 영등포 노포.. 타임스퀘어 가기 전 필수코스 | 또간집 EP.55",
+      "publishedAt": "2024-06-21",
+      "ttRegion": "영등포",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "세 곳 모두 맛있었으나 또갈집 포스터 기준에 다소 못 미쳐 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "감나무집",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "오삼불고기",
+            "돼지갈비"
+          ],
+          "category": "백반/한정식",
+          "address": "",
+          "status": "unverified"
+        },
+        {
+          "name": "강촌마을",
+          "matchedName": "강촌",
+          "commentRank": 864,
+          "menus": [
+            "돌솥영양밥"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 영등포구 영등포로35길 22",
+          "status": "mapped"
+        },
+        {
+          "name": "태양생고기",
+          "matchedName": "태양생고기",
+          "commentRank": 456,
+          "menus": [
+            "가브리살"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 영등포구 문래로 92-3",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1417,
+      "collectedComments": 917,
+      "commentPlacesCount": 11,
+      "commentMentionsTotal": 114
+    },
+    {
+      "ep": 56,
+      "epLabel": "EP.56",
+      "videoId": "GMc31xM7I9s",
+      "title": "대한민국 여름 핫플 1위🔥 양양에서 찾은 맛집 풀코스 | 또간집 EP.56",
+      "publishedAt": "2024-07-05",
+      "ttRegion": "양양",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 상운메밀촌",
+      "resultNote": "양양 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "메밀육개장칼국수"
+      ],
+      "winners": [
+        {
+          "name": "상운메밀촌",
+          "matchedName": "상운메밀촌",
+          "commentRank": 300,
+          "menus": [
+            "원조 메밀 육개장 칼국수"
+          ],
+          "category": "백반/한정식",
+          "address": "강원특별자치도 양양군 손양면 상운길 44-33",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "물치손칼국수",
+          "matchedName": "물치손칼국수",
+          "commentRank": null,
+          "menus": [
+            "칼제비"
+          ],
+          "category": "칼국수,만두",
+          "address": "강원특별자치도 양양군 남문로 12-7",
+          "status": "mapped"
+        },
+        {
+          "name": "함경면옥",
+          "matchedName": "함경면옥",
+          "commentRank": null,
+          "menus": [
+            "회냉면"
+          ],
+          "category": "냉면",
+          "address": "강원특별자치도 양양군 남문2길 7",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1752,
+      "collectedComments": 1117,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 94
+    },
+    {
+      "ep": 57,
+      "epLabel": "EP.57",
+      "videoId": "qtURRAFWNyM",
+      "title": "강릉 바다 다 뒤져서 🔱물회의 제왕🔱 찾았습니다 | 또간집 EP.57",
+      "publishedAt": "2024-07-19",
+      "ttRegion": "강릉",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 장안횟집",
+      "resultNote": "강릉 편 1등 또갈집 선정 (물회 주문 시 우럭미역국 기본 제공)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "물가자미물회",
+        "우럭미역국"
+      ],
+      "winners": [
+        {
+          "name": "장안횟집",
+          "matchedName": "장안횟집",
+          "commentRank": 12,
+          "menus": [
+            "가자미물회",
+            "우럭미역국"
+          ],
+          "category": "횟집",
+          "address": "강원특별자치도 강릉시 사천면 진리항구길 51",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "버드나무브루어리",
+          "matchedName": "버드나무브루어리",
+          "commentRank": 135,
+          "menus": [
+            "송고버섯피자",
+            "미노리세션"
+          ],
+          "category": "생맥주 전문",
+          "address": "강원특별자치도 강릉시 경강로 1961",
+          "status": "mapped"
+        },
+        {
+          "name": "옛카나리아",
+          "matchedName": "옛카나리아",
+          "commentRank": 170,
+          "menus": [
+            "대구머리찜"
+          ],
+          "category": "백반/한정식",
+          "address": "강원특별자치도 강릉시 성산면 구산길 72-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1773,
+      "collectedComments": 1087,
+      "commentPlacesCount": 10,
+      "commentMentionsTotal": 292
+    },
+    {
+      "ep": 58,
+      "epLabel": "EP.58",
+      "videoId": "CgHiOXc_3fM",
+      "title": "여기는 분당 최고 맛집이 될 곳입니다.. 풍자 눈 뒤집어지게 만든 🥇맛집 명당🥇 최초공 | 또간집 EP.58",
+      "publishedAt": "2024-08-02",
+      "ttRegion": "분당",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 돌판하나",
+      "resultNote": "분당 편 1등 또갈집 선정 (점심 메뉴 김치찌개, 라면사리 무료)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "흑돼지 김치찌개"
+      ],
+      "winners": [
+        {
+          "name": "돌판하나",
+          "matchedName": "돌판하나",
+          "commentRank": 263,
+          "menus": [
+            "흑돼지 김치찌개"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 성남시 분당구 내정로7번길 8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "델리슈샤",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "소금빵",
+            "잠봉뵈르"
+          ],
+          "category": "빵/도넛",
+          "address": "경기도 성남시 분당구 정자일로 136",
+          "status": "mapped"
+        },
+        {
+          "name": "미가",
+          "matchedName": "미가",
+          "commentRank": 132,
+          "menus": [
+            "들깨수제비",
+            "충무김밥"
+          ],
+          "category": "국수/칼국수",
+          "address": "경기도 성남시 분당구 황새울로335번길 10",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3176,
+      "collectedComments": 1160,
+      "commentPlacesCount": 57,
+      "commentMentionsTotal": 357
+    },
+    {
+      "ep": 59,
+      "epLabel": "EP.59",
+      "videoId": "vr3kD181iP4",
+      "title": "서울 사람들아! 앞으로 약속은 무조건 사당이다.. ✊| 또간집 EP.59",
+      "publishedAt": "2024-08-16",
+      "ttRegion": "사당",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 논고을",
+      "resultNote": "사당 편 1등 또갈집 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "갈빗살 4인분"
+      ],
+      "winners": [
+        {
+          "name": "논고을",
+          "matchedName": "논고을",
+          "commentRank": 95,
+          "menus": [
+            "소갈비살",
+            "된장찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 동작구 남부순환로269길 12",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "복돈이부추삼겹살",
+          "matchedName": "복돈이부추삼겹살 사당본점",
+          "commentRank": null,
+          "menus": [
+            "부추삼겹살"
+          ],
+          "category": "돼지고기구이",
+          "address": "서울특별시 관악구 남현1길 68-14 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "쭈꾸미술관",
+          "matchedName": "쭈꾸미;술관",
+          "commentRank": 222,
+          "menus": [
+            "쭈삼새"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "서울특별시 동작구 사당로16가길 12",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2024,
+      "collectedComments": 1094,
+      "commentPlacesCount": 8,
+      "commentMentionsTotal": 210
+    },
+    {
+      "ep": 60,
+      "epLabel": "EP.60",
+      "videoId": "eAyrgE2KybY",
+      "title": "호두과자 원툴 천안에서 100년 된 찐로컬맛집 발굴했습니다. | 또간집 EP.60",
+      "publishedAt": "2024-08-30",
+      "ttRegion": "천안",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 충남집순대",
+      "resultNote": "천안 편 1등 또갈집 선정 (3대째 운영하는 병천순대 노포)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "순대 접시",
+        "순대 국밥"
+      ],
+      "winners": [
+        {
+          "name": "충남집순대",
+          "matchedName": "충남집순대",
+          "commentRank": 31,
+          "menus": [
+            "병천순대",
+            "순대국밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "충청남도 천안시 동남구 병천면 충절로 1748",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "긍정식당",
+          "matchedName": "긍정식당",
+          "commentRank": 379,
+          "menus": [
+            "생연어덮밥"
+          ],
+          "category": "일식 회/초밥",
+          "address": "충청남도 천안시 서북구 불당21로 40",
+          "status": "mapped"
+        },
+        {
+          "name": "진주회관",
+          "matchedName": "진주회관",
+          "commentRank": 1291,
+          "menus": [
+            "진주왕돈까스"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 천안시 서북구 성환읍 성환11길 15",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3823,
+      "collectedComments": 1134,
+      "commentPlacesCount": 51,
+      "commentMentionsTotal": 372
+    },
+    {
+      "ep": 61,
+      "epLabel": "EP.61",
+      "videoId": "g5P0vpGSbng",
+      "title": "성심당의 도시 대전에서 찾은 현지인 1등 빵집 | 간판또간집 EP.61",
+      "publishedAt": "2024-09-20",
+      "ttRegion": "대전",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 하레하레",
+      "resultNote": "간판또간집 대전 빵 편 최종 1등 선정",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "모둠타르트",
+        "카스테라",
+        "양파빵"
+      ],
+      "winners": [
+        {
+          "name": "하레하레",
+          "matchedName": "하레하레 둔산점",
+          "commentRank": null,
+          "menus": [
+            "모둠과일타르트",
+            "쌀치즈카스테라",
+            "양파빵"
+          ],
+          "category": "빵/도넛",
+          "address": "대전광역시 서구 둔산로 155 크로바아파트 제상가동 1층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "성심당",
+          "matchedName": "성심당 본점",
+          "commentRank": null,
+          "menus": [
+            "부추빵",
+            "튀김소보로",
+            "보문산메아리"
+          ],
+          "category": "베이커리",
+          "address": "대전광역시 중구 대종로480번길 15",
+          "status": "mapped"
+        },
+        {
+          "name": "하루팡",
+          "matchedName": "하루팡",
+          "commentRank": 155,
+          "menus": [
+            "소금빵",
+            "말차메론빵",
+            "새우카츠버거"
+          ],
+          "category": "빵/도넛",
+          "address": "대전광역시 유성구 문화원로 77",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3085,
+      "collectedComments": 1172,
+      "commentPlacesCount": 30,
+      "commentMentionsTotal": 667
+    },
+    {
+      "ep": 62,
+      "epLabel": "EP.62",
+      "videoId": "sIs1mPehMsQ",
+      "title": "은평구의 심장 연신내에서 벌어진 50년 경력 요리 고인물들의 맛집 계급 전쟁 | 또간집 EP.62",
+      "publishedAt": "2024-10-04",
+      "ttRegion": "연신내",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 모두 맛있었으나 또갈집 1등 선정 기준에 조금 아쉬워 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "고향순대국밥",
+          "matchedName": "고향순대국밥",
+          "commentRank": null,
+          "menus": [
+            "순대국밥"
+          ],
+          "category": "순대,순댓국",
+          "address": "서울특별시 은평구 통일로 843",
+          "status": "mapped"
+        },
+        {
+          "name": "떡산",
+          "matchedName": "떡산",
+          "commentRank": 283,
+          "menus": [
+            "가래떡 떡볶이"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 은평구 연서로 247-1",
+          "status": "mapped"
+        },
+        {
+          "name": "옥이네김밥",
+          "matchedName": "옥이네김밥",
+          "commentRank": 22,
+          "menus": [
+            "야채김밥",
+            "참치김밥",
+            "비빔냉면"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "서울특별시 은평구 연서로 247",
+          "status": "mapped"
+        },
+        {
+          "name": "원조두꺼비집 불오징어",
+          "matchedName": "두꺼비집",
+          "commentRank": 143,
+          "menus": [
+            "불오징어",
+            "볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 은평구 연서로28길 5",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2595,
+      "collectedComments": 1102,
+      "commentPlacesCount": 7,
+      "commentMentionsTotal": 255
+    },
+    {
+      "ep": 63,
+      "epLabel": "EP.63",
+      "videoId": "KPDIICT9lUE",
+      "title": "군산 맛 끝판왕 등장🔥 군산 주민이 올해만 100그릇 먹은 찐로컬 맛집 찾았다 | 또간집 EP.63",
+      "publishedAt": "2024-10-18",
+      "ttRegion": "군산",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "은평구(EP.62)에 이어 2연속 보류 (전라도 맛집 기대치 대비 아쉬움)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "군산소바 청사초롱",
+          "matchedName": "청사초롱",
+          "commentRank": 1116,
+          "menus": [
+            "냉소바",
+            "접시만두"
+          ],
+          "category": "요리 주점",
+          "address": "전북특별자치도 군산시 구영4길 8",
+          "status": "mapped"
+        },
+        {
+          "name": "빈해원",
+          "matchedName": "빈해원",
+          "commentRank": 219,
+          "menus": [
+            "삼선간짜장"
+          ],
+          "category": "중국집",
+          "address": "전북특별자치도 군산시 동령길 57",
+          "status": "mapped"
+        },
+        {
+          "name": "조촌이층집",
+          "matchedName": "조촌이층집",
+          "commentRank": 211,
+          "menus": [
+            "쭈꾸미볶음",
+            "콩나물국밥"
+          ],
+          "category": "백반/한정식",
+          "address": "전북특별자치도 군산시 진포로 183",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2460,
+      "collectedComments": 1096,
+      "commentPlacesCount": 78,
+      "commentMentionsTotal": 533
+    },
+    {
+      "ep": 64,
+      "epLabel": "EP.64",
+      "videoId": "0PODVjc2jHg",
+      "title": "역대 최다 요청🚨 드디어 또 왔습니다.. 전주 1등 맛집 최종판 등장 | 또간집 EP.64",
+      "publishedAt": "2024-11-01",
+      "ttRegion": "전주",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 또순이네집",
+      "resultNote": "전주 또방문 특집 최종 1등 선정",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "양념불고기 4인분"
+      ],
+      "winners": [
+        {
+          "name": "또순이네집",
+          "matchedName": "또순이네집",
+          "commentRank": 8,
+          "menus": [
+            "김치찌개",
+            "계란말이"
+          ],
+          "category": "백반/한정식",
+          "address": "전북특별자치도 전주시 완산구 전주객사3길 11-8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "돼지박사",
+          "matchedName": "돼지박사1997",
+          "commentRank": 36,
+          "menus": [
+            "양념불고기",
+            "볶음밥",
+            "시래기국"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "전북특별자치도 전주시 완산구 전주객사3길 49",
+          "status": "mapped"
+        },
+        {
+          "name": "스시미라이",
+          "matchedName": "미라이",
+          "commentRank": 293,
+          "menus": [
+            "미소가지튀김",
+            "미라이 초밥세트 A"
+          ],
+          "category": "일식 회/초밥",
+          "address": "전북특별자치도 전주시 완산구 충경로 29",
+          "status": "mapped"
+        },
+        {
+          "name": "큰집피순대",
+          "matchedName": "큰집피순대 본점",
+          "commentRank": 24,
+          "menus": [
+            "피순대국밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "전북특별자치도 전주시 덕진구 덕용4길 4",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3684,
+      "collectedComments": 1191,
+      "commentPlacesCount": 71,
+      "commentMentionsTotal": 616
+    },
+    {
+      "ep": 65,
+      "epLabel": "EP.65",
+      "videoId": "8PVule0gEwU",
+      "title": "진짜 힙스터 성지 해방촌에서 찾은 숨겨진 찐맛집 | 또간집 EP.65",
+      "publishedAt": "2024-11-15",
+      "ttRegion": "해방촌",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 면마루",
+      "resultNote": "해방촌 편 최종 1등 선정 (직접 담근 파김치·배추김치와 함께 제공)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "삼겹살 3인분"
+      ],
+      "winners": [
+        {
+          "name": "면마루",
+          "matchedName": "면마루",
+          "commentRank": 306,
+          "menus": [
+            "삼겹살"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 용산구 신흥로 86",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "먹깨비하우스",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "만두낙지전골"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "서울특별시 용산구 신흥로5길 69",
+          "status": "mapped"
+        },
+        {
+          "name": "세몰리나클럽",
+          "matchedName": "세몰리나클럽",
+          "commentRank": null,
+          "menus": [
+            "김 광어 타르타르 파스타",
+            "로마식 전통 라구 파스타"
+          ],
+          "category": "맥주,호프",
+          "address": "서울특별시 용산구 신흥로 59 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 955,
+      "collectedComments": 648,
+      "commentPlacesCount": 3,
+      "commentMentionsTotal": 48
+    },
+    {
+      "ep": 66,
+      "epLabel": "EP.66",
+      "videoId": "mp6spPgo3Vc",
+      "title": "일산 오면 무조건 ‘여기’ 들리세요. 역대급 죽음의 조였던 일산 1등 맛집의 정체는? | 또간집 EP.66",
+      "publishedAt": "2024-11-29",
+      "ttRegion": "일산",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "withdrawn",
+      "resultLabel": "🔒 1등 비공개",
+      "resultNote": "원래 1등 선정 후 포스터를 전달했으나 업주 부담감으로 사양·최초 반납 (비공개)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "굴토리",
+          "matchedName": "굴토리",
+          "commentRank": 181,
+          "menus": [
+            "굴부추전",
+            "매생이 굴국밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 고양시 일산서구 호수로856번길 7-13",
+          "status": "mapped"
+        },
+        {
+          "name": "일산칼국수",
+          "matchedName": "일산칼국수",
+          "commentRank": 4,
+          "menus": [
+            "닭칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "경기도 고양시 일산서구 고양대로 674",
+          "status": "mapped"
+        },
+        {
+          "name": "포폴로피자",
+          "matchedName": "포폴로피자",
+          "commentRank": 10,
+          "menus": [
+            "아란치니",
+            "비스마르크 피자",
+            "루꼴라 페스토 스파게티"
+          ],
+          "category": "경양식",
+          "address": "경기도 고양시 일산동구 정발산로 43-20",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3147,
+      "collectedComments": 1135,
+      "commentPlacesCount": 31,
+      "commentMentionsTotal": 688
+    },
+    {
+      "ep": 67,
+      "epLabel": "EP.67",
+      "videoId": "PAL-aJmUQ50",
+      "title": "[EN] 목포의 딸 박나래가 숨겨왔던 비장의 또간집 공개‼️더 쎄진 목포 찐맛집 ‘이 곳’으로 종결합니다.. | 또간집 EP.67",
+      "publishedAt": "2024-12-13",
+      "ttRegion": "목포",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 대명관",
+      "resultNote": "목포 또방문 특집 최종 1등 선정 (꽃게장 밑반찬 제공)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "꼬리곰탕"
+      ],
+      "winners": [
+        {
+          "name": "대명관",
+          "matchedName": "대명관",
+          "commentRank": 61,
+          "menus": [
+            "꼬리곰탕"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 목포시 유동로16번길 17",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "곰집갈비",
+          "matchedName": "곰집갈비",
+          "commentRank": 228,
+          "menus": [
+            "소갈비 수육무침"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "전남광주통합특별시 목포시 호남로58번길 14",
+          "status": "mapped"
+        },
+        {
+          "name": "우정식육식당",
+          "matchedName": "한우식육식당",
+          "commentRank": 392,
+          "menus": [
+            "생고기",
+            "떡국"
+          ],
+          "category": "소고기 구이/찜",
+          "address": "전남광주통합특별시 목포시 상리로9번길 24",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2229,
+      "collectedComments": 1044,
+      "commentPlacesCount": 35,
+      "commentMentionsTotal": 281
+    },
+    {
+      "ep": 68,
+      "epLabel": "EP.68",
+      "videoId": "QkURfyDZuTw",
+      "title": "겨울 여행 대장 통영❄️ 제철 맞은 굴왕국에서 찾은 필승 맛집 1위🥇| 또간집 EP.68",
+      "publishedAt": "2025-01-10",
+      "ttRegion": "통영",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 되뫼골부대찌개",
+      "resultNote": "통영 편 최종 1등 선정",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "부대전골"
+      ],
+      "winners": [
+        {
+          "name": "되뫼골부대찌개",
+          "matchedName": "되뫼골부대찌개",
+          "commentRank": null,
+          "menus": [
+            "부대전골",
+            "계란말이"
+          ],
+          "category": "한식",
+          "address": "경상남도 통영시 무전1길 64-11",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "강변다찌",
+          "matchedName": "강변다찌",
+          "commentRank": 553,
+          "menus": [
+            "다찌 2인상"
+          ],
+          "category": "요리 주점",
+          "address": "경상남도 통영시 항남1길 19",
+          "status": "mapped"
+        },
+        {
+          "name": "밥상마당",
+          "matchedName": "밥상마당",
+          "commentRank": 452,
+          "menus": [
+            "갈치조림"
+          ],
+          "category": "백반/한정식",
+          "address": "경상남도 통영시 동충4길 1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2261,
+      "collectedComments": 1138,
+      "commentPlacesCount": 17,
+      "commentMentionsTotal": 240
+    },
+    {
+      "ep": 69,
+      "epLabel": "EP.69",
+      "videoId": "GAyX5vg0f7U",
+      "title": "창원에 뭐 있음? 했다가 ‘이 맛’보고 맛있어서 울어버린 풍자.. 창원 필살기 맛집 종결. | 또간집 EP.69",
+      "publishedAt": "2025-01-31",
+      "ttRegion": "창원",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "상남수제돈가스",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "떡볶이 치즈돈가스"
+          ],
+          "category": "돈가스",
+          "address": "경상남도 창원시 성산구 마디미로 28 상남시장 C동 3층 350호",
+          "status": "mapped"
+        },
+        {
+          "name": "울트라반점",
+          "matchedName": "울트라반점",
+          "commentRank": 292,
+          "menus": [
+            "짬뽕",
+            "해물불짜장"
+          ],
+          "category": "중국집",
+          "address": "경상남도 창원시 성산구 삼귀로 135",
+          "status": "mapped"
+        },
+        {
+          "name": "청춘키친",
+          "matchedName": "청춘키친",
+          "commentRank": 32,
+          "menus": [
+            "청춘샐러드",
+            "해산물 토마토 스파게티",
+            "청춘치떡"
+          ],
+          "category": "국수/칼국수",
+          "address": "경상남도 창원시 성산구 마디미로10번길 7",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 5288,
+      "collectedComments": 1222,
+      "commentPlacesCount": 47,
+      "commentMentionsTotal": 334
+    },
+    {
+      "ep": 70,
+      "epLabel": "EP.70",
+      "videoId": "bpgM9Ea0jDk",
+      "title": "동대문 토박이 업자들이 숨겨놓은 노포 찐맛집 대방출.. 혼자 10인분 순삭해버렸습니다.. | 또간집 EP.70",
+      "publishedAt": "2025-02-14",
+      "ttRegion": "동대문",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "구렌몽골",
+          "matchedName": "구렌몽골",
+          "commentRank": null,
+          "menus": [
+            "조이완",
+            "고기믹서"
+          ],
+          "category": "바(BAR)",
+          "address": "서울특별시 중구 을지로44길 13",
+          "status": "mapped"
+        },
+        {
+          "name": "초당",
+          "matchedName": "초당",
+          "commentRank": null,
+          "menus": [
+            "제육쌈밥"
+          ],
+          "category": "기업",
+          "address": "서울특별시 동대문구 약령중앙로4길 10-2",
+          "status": "mapped"
+        },
+        {
+          "name": "효제동소머리국밥",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "선지해장국"
+          ],
+          "category": "국밥",
+          "address": "서울특별시 종로구 종로39길 10-1 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1344,
+      "collectedComments": 957,
+      "commentPlacesCount": 2,
+      "commentMentionsTotal": 45
+    },
+    {
+      "ep": 71,
+      "epLabel": "EP.71",
+      "videoId": "XDrWUGaoUmI",
+      "title": "동탄신도시 맛집 없다고 한사람? 구독자 요청 1위 동탄 제대로 찢고 왔습니다. | 또간집 EP.71",
+      "publishedAt": "2025-02-28",
+      "ttRegion": "동탄",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 농가의하루",
+      "resultNote": "EP.71 동탄편 최종 1등 또갈집 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "하와이안 피자",
+        "닭갈비 볶음밥"
+      ],
+      "winners": [
+        {
+          "name": "농가의하루",
+          "matchedName": "농가의 하루",
+          "commentRank": 23,
+          "menus": [
+            "하와이안 피자",
+            "숯불 닭갈비 볶음밥"
+          ],
+          "category": "경양식",
+          "address": "경기도 화성시 동탄구 왕배산1길 3-16",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "권선동황소곱창",
+          "matchedName": "권선동황소곱창 3호점",
+          "commentRank": null,
+          "menus": [
+            "곱창"
+          ],
+          "category": "곱창,막창,양",
+          "address": "경기도 화성시 동탄구 동탄문화센터로 65 118호 권선동 황소곱창 3호점",
+          "status": "mapped"
+        },
+        {
+          "name": "육돈",
+          "matchedName": "육돈",
+          "commentRank": 1483,
+          "menus": [
+            "소갈비살"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 화성시 동탄구 동탄반송길 23",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2939,
+      "collectedComments": 1128,
+      "commentPlacesCount": 36,
+      "commentMentionsTotal": 350
+    },
+    {
+      "ep": 72,
+      "epLabel": "EP.72",
+      "videoId": "6lkyzeHvs8A",
+      "title": "마산 쥑이네! 창원편보고 화난 마산인들이 알려준 대장급 맛집 공개합니다 | 또간집 EP.72",
+      "publishedAt": "2025-03-14",
+      "ttRegion": "마산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 부산이화양곱창",
+      "resultNote": "EP.72 마산편 최종 1등 또갈집 선정.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "소금구이",
+        "곱창전골"
+      ],
+      "winners": [
+        {
+          "name": "부산이화양곱창",
+          "matchedName": "부산이화양곱창",
+          "commentRank": 35,
+          "menus": [
+            "양대창 소금구이",
+            "곱창전골",
+            "볶음밥"
+          ],
+          "category": "곱창 전골/구이",
+          "address": "경상남도 창원시 마산회원구 양덕북18길 35",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "본질닭도리탕",
+          "matchedName": "본질 닭도리탕",
+          "commentRank": null,
+          "menus": [
+            "닭도리탕"
+          ],
+          "category": "닭볶음탕",
+          "address": "경상남도 창원시 마산회원구 양덕남2길 2 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "어전",
+          "matchedName": "어전",
+          "commentRank": 370,
+          "menus": [
+            "생선구이 모듬 정식",
+            "해물순두부찌개"
+          ],
+          "category": "횟집",
+          "address": "경상남도 창원시 마산합포구 오동동10길 5",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2327,
+      "collectedComments": 1166,
+      "commentPlacesCount": 23,
+      "commentMentionsTotal": 192
+    },
+    {
+      "ep": 73,
+      "epLabel": "EP.73",
+      "videoId": "ht3IOMoeRTw",
+      "title": "벚꽃 성지 진해에서 관광객은 절대 모르는 1등 찐로컬 맛집 공개 | 또간집 EP.73",
+      "publishedAt": "2025-03-28",
+      "ttRegion": "진해",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 아구훈감",
+      "resultNote": "EP.73 진해편 최종 1등 또갈집 선정. 순살 아구로 만든 진해 아구불고기 전문점.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "아구불고기"
+      ],
+      "winners": [
+        {
+          "name": "아구훈감",
+          "matchedName": "아구훈감",
+          "commentRank": 284,
+          "menus": [
+            "아구불고기"
+          ],
+          "category": "백반/한정식",
+          "address": "경상남도 창원시 진해구 중원로73번길 6-1",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "고향",
+          "matchedName": "고향소갈비찜",
+          "commentRank": 125,
+          "menus": [
+            "소갈비찜",
+            "셀프 볶음밥"
+          ],
+          "category": "소고기 구이/찜",
+          "address": "경상남도 창원시 진해구 석동로59번길 6-5",
+          "status": "mapped"
+        },
+        {
+          "name": "문현곱창",
+          "matchedName": "부산문현곱창",
+          "commentRank": 294,
+          "menus": [
+            "곱창"
+          ],
+          "category": "요리 주점",
+          "address": "경상남도 창원시 진해구 냉천로 53",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1934,
+      "collectedComments": 1072,
+      "commentPlacesCount": 41,
+      "commentMentionsTotal": 281
+    },
+    {
+      "ep": 74,
+      "epLabel": "EP.74",
+      "videoId": "_6kjRl4X0p8",
+      "title": "자취 메카 신림동에서 찾은 구독자의 비밀 찐맛집 뺏어왔습니다. | 또간집 EP.74",
+      "publishedAt": "2025-04-11",
+      "ttRegion": "신림",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 목포수산",
+      "resultNote": "EP.74 신림편 최종 1등 또갈집 선정. 신원시장 내 횟집.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "우럭회",
+        "오징어부추전"
+      ],
+      "winners": [
+        {
+          "name": "목포수산",
+          "matchedName": "목포수산",
+          "commentRank": 102,
+          "menus": [
+            "오징어 부추전",
+            "우럭회"
+          ],
+          "category": "횟집",
+          "address": "서울특별시 관악구 관천로 39",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "별장",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "원조 백순대 곱창"
+          ],
+          "category": "곱창 전골/구이",
+          "address": "서울특별시 관악구 신림로59길 14 원조민속순대타운 원빌딩3층 302호, 304호",
+          "status": "mapped"
+        },
+        {
+          "name": "오삼숙이",
+          "matchedName": "오삼숙이",
+          "commentRank": null,
+          "menus": [
+            "삼콩이"
+          ],
+          "category": "육류,고기요리",
+          "address": "서울특별시 관악구 대학길 57",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1925,
+      "collectedComments": 1055,
+      "commentPlacesCount": 22,
+      "commentMentionsTotal": 212
+    },
+    {
+      "ep": 75,
+      "epLabel": "EP.75",
+      "videoId": "49u-ObgroMw",
+      "title": "맛부심 미친 안양 시민들 싹 다 출동👥 안양 1등 이걸로 끝 | 또간집 EP.75",
+      "publishedAt": "2025-04-27",
+      "ttRegion": "안양",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "withdrawn",
+      "resultLabel": "⚠️ 1등 취소",
+      "resultNote": "추천인의 가족 식당 홍보 조작 논란으로 1등 선정 취소 및 편집 (EP.79 안양 재촬영)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "마당바베큐",
+          "matchedName": "마당바베큐",
+          "commentRank": null,
+          "menus": [
+            "핫 후라이드 반 양념 반",
+            "누룽지"
+          ],
+          "category": "치킨,닭강정",
+          "address": "경기도 안양시 만안구 장내로149번길 18",
+          "status": "mapped"
+        },
+        {
+          "name": "옥돌양곱창",
+          "matchedName": "옥돌양곱창구이",
+          "commentRank": 1600,
+          "menus": [
+            "알곱창",
+            "선지해장국"
+          ],
+          "category": "곱창 전골/구이",
+          "address": "경기도 안양시 동안구 귀인로190번길 61-17",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2452,
+      "collectedComments": 1095,
+      "commentPlacesCount": 33,
+      "commentMentionsTotal": 146
+    },
+    {
+      "ep": 76,
+      "epLabel": "EP.76",
+      "videoId": "ge_a5GJSya0",
+      "title": "풍자가 촬영 다음날 바로 또 간 김포 역대급 또간집 | 또간집 EP.76",
+      "publishedAt": "2025-05-09",
+      "ttRegion": "김포",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 성원농장",
+      "resultNote": "EP.76 김포편 최종 1등 또갈집 선정. 참나무 장작 야장 생삼겹살(1kg 주문).",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "삼겹살"
+      ],
+      "winners": [
+        {
+          "name": "성원농장",
+          "matchedName": "성원농장",
+          "commentRank": 521,
+          "menus": [
+            "생삼겹살"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 김포시 고촌읍 김포대로451번길 114-25",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "육더쿠",
+          "matchedName": "육더쿠",
+          "commentRank": 236,
+          "menus": [
+            "천겹살"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 김포시 김포한강8로 420",
+          "status": "mapped"
+        },
+        {
+          "name": "통영해물뚝배기",
+          "matchedName": "통영해물뚝배기",
+          "commentRank": 299,
+          "menus": [
+            "매운 해물뚝배기"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "경기도 김포시 김포한강4로212번길 29",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2264,
+      "collectedComments": 1124,
+      "commentPlacesCount": 43,
+      "commentMentionsTotal": 473
+    },
+    {
+      "ep": 77,
+      "epLabel": "EP.77",
+      "videoId": "ER8NwhJ6yH4",
+      "title": "[EN/JP] 한국인은 대부분 모르는 오사카 로컬 찐맛집🇯🇵 찾아왔습니다 | 또간집 EP.77",
+      "publishedAt": "2025-05-23",
+      "ttRegion": "일본 오사카",
+      "ttGroup": "해외",
+      "overseas": true,
+      "result": "winner",
+      "resultLabel": "🏆 아지쿠라야",
+      "resultNote": "EP.77 일본 오사카편 최종 1등 또갈집 선정(味蔵屋). 해산물·육류 오코노미야키 및 날계란 야키소바.",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "오코노미야끼"
+      ],
+      "winners": [
+        {
+          "name": "아지쿠라야",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "야키소바",
+            "오코노미야키"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "featured": [
+        {
+          "name": "EJ보쿠조",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "함바그 스테이크",
+            "치킨카츠"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "카페 포켓",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "타마고 산도"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "퐁퐁야",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "쿠루미모찌"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "commentCountTotal": 1787,
+      "collectedComments": 1061,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 78,
+      "epLabel": "EP.78",
+      "videoId": "bUNWPvwzvpQ",
+      "title": "[EN/JP] 일본 전역 맛부심 1위 교토에서 찾은 궁극의 맛집 | 또간집 EP.78",
+      "publishedAt": "2025-06-13",
+      "ttRegion": "일본 교토",
+      "ttGroup": "해외",
+      "overseas": true,
+      "result": "winner",
+      "resultLabel": "🏆 멘야 유코",
+      "resultNote": "EP.78 일본 교토편 최종 1등 또갈집 선정(麺屋 優光). 깔끔한 육수의 교토식 라멘 전문점.",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "하치쿠 라멘"
+      ],
+      "winners": [
+        {
+          "name": "멘야 유코",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "하치쿠 라멘"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "featured": [
+        {
+          "name": "사오리",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "몽블랑"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "오아가리",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "와규 우니 덮밥"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        },
+        {
+          "name": "하이라이토",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "점보 치킨카츠"
+          ],
+          "category": "",
+          "address": "",
+          "status": "overseas"
+        }
+      ],
+      "commentCountTotal": 1355,
+      "collectedComments": 828,
+      "commentPlacesCount": 0,
+      "commentMentionsTotal": 0
+    },
+    {
+      "ep": 79,
+      "epLabel": "EP.79",
+      "videoId": "hbFzeLwe7yg",
+      "title": "모두가 기다린 안양, 정면돌파하고👊 1등 맛집 찾았습니다 | 또간집 EP.79",
+      "publishedAt": "2025-06-27",
+      "ttRegion": "안양",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 동해오징어보쌈",
+      "resultNote": "EP.79 안양 재촬영편 최종 1등 또갈집 선정. 삶은 오징어·매운 무생채 조합.",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "오징어보쌈"
+      ],
+      "winners": [
+        {
+          "name": "동해오징어보쌈",
+          "matchedName": "동해오징어보쌈",
+          "commentRank": 19,
+          "menus": [
+            "오징어보쌈",
+            "비빔밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 안양시 만안구 장내로139번길 56-12",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "얼룩말식당",
+          "matchedName": "얼룩말식당 평촌점",
+          "commentRank": 27,
+          "menus": [
+            "가지덮밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 안양시 동안구 귀인로172번길 62",
+          "status": "mapped"
+        },
+        {
+          "name": "홍두깨손칼국수",
+          "matchedName": "홍두깨손칼국수",
+          "commentRank": 117,
+          "menus": [
+            "손칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "경기도 안양시 만안구 양화로 132-7",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2891,
+      "collectedComments": 1137,
+      "commentPlacesCount": 34,
+      "commentMentionsTotal": 458
+    },
+    {
+      "ep": 80,
+      "epLabel": "EP.80",
+      "videoId": "psoqUzjaFFo",
+      "title": "안동찜닭만 있는 줄 알았는데 안동 양반들도 오픈런하는 국보급 대감 맛집 찾았다. | 또간집 EP.80",
+      "publishedAt": "2025-07-11",
+      "ttRegion": "안동",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "길풍",
+          "matchedName": "길풍",
+          "commentRank": null,
+          "menus": [
+            "헛제사밥",
+            "돔배기",
+            "안동식혜"
+          ],
+          "category": "한식",
+          "address": "경상북도 안동시 나바우길 8",
+          "status": "mapped"
+        },
+        {
+          "name": "서문찜닭",
+          "matchedName": "안동서문찜닭",
+          "commentRank": null,
+          "menus": [
+            "쪼림닭"
+          ],
+          "category": "찜닭",
+          "address": "경상북도 안동시 경동로 677",
+          "status": "mapped"
+        },
+        {
+          "name": "일직식당",
+          "matchedName": "일직식당",
+          "commentRank": 636,
+          "menus": [
+            "안동 간고등어 조림"
+          ],
+          "category": "백반/한정식",
+          "address": "경상북도 안동시 경동로 676",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2296,
+      "collectedComments": 1003,
+      "commentPlacesCount": 40,
+      "commentMentionsTotal": 199
+    },
+    {
+      "ep": 81,
+      "epLabel": "EP.81",
+      "videoId": "mtscrkJ6ptM",
+      "title": "1년 넘게 댓글 쓴 구독자 요청에 구미까지 달려가서 세계 1등 ㅇㅇㅇ맛집 찾았습니다. | 또간집 EP.81",
+      "publishedAt": "2025-07-25",
+      "ttRegion": "구미",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 푸차이로오",
+      "resultNote": "구미 편 1등 또갈집 선정 (방송 표기 푸차이루)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "팟타이"
+      ],
+      "winners": [
+        {
+          "name": "푸차이로오",
+          "matchedName": "푸차이로오",
+          "commentRank": 97,
+          "menus": [
+            "왕새우 팟타이"
+          ],
+          "category": "베트남식 전문",
+          "address": "경상북도 구미시 금오산로22길 29",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "선산순대",
+          "matchedName": "선산순대",
+          "commentRank": null,
+          "menus": [
+            "돼지국밥"
+          ],
+          "category": "순대,순댓국",
+          "address": "경상북도 구미시 들성로 199",
+          "status": "mapped"
+        },
+        {
+          "name": "한채쭈꾸미",
+          "matchedName": "한채쭈꾸미",
+          "commentRank": 67,
+          "menus": [
+            "쭈꾸미 2인 세트",
+            "냉국",
+            "도토리전"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "경상북도 구미시 공원로 328",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3488,
+      "collectedComments": 1146,
+      "commentPlacesCount": 20,
+      "commentMentionsTotal": 247
+    },
+    {
+      "ep": 82,
+      "epLabel": "EP.82",
+      "videoId": "wV3fFBdJ-OA",
+      "title": "파주 전설의 매운맛🔥 풍자 최초 먹방 포기ㄷㄷ | 또간집 EP.82",
+      "publishedAt": "2025-08-08",
+      "ttRegion": "파주",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 신간짬뽕",
+      "resultNote": "파주 편 1등 또갈집 선정 (국물 없는 볶음 짬뽕, 금촌본점)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "간짬뽕"
+      ],
+      "winners": [
+        {
+          "name": "신간짬뽕",
+          "matchedName": "신간짬뽕",
+          "commentRank": 14,
+          "menus": [
+            "간짬뽕"
+          ],
+          "category": "중국집",
+          "address": "경기도 파주시 문화로 30",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "심학산닭갈비",
+          "matchedName": "심학산닭갈비",
+          "commentRank": 1146,
+          "menus": [
+            "닭갈비",
+            "셀프 김치전"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "경기도 파주시 교하로 623",
+          "status": "mapped"
+        },
+        {
+          "name": "심학산도토리국수",
+          "matchedName": "심학산 도토리국수",
+          "commentRank": 91,
+          "menus": [
+            "도토리국수"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 파주시 교하로681번길 12",
+          "status": "mapped"
+        },
+        {
+          "name": "일호집",
+          "matchedName": "일호집",
+          "commentRank": 105,
+          "menus": [
+            "냉닭발",
+            "푸딩 계란찜"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 파주시 교하로 421",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3940,
+      "collectedComments": 1090,
+      "commentPlacesCount": 51,
+      "commentMentionsTotal": 526
+    },
+    {
+      "ep": 83,
+      "epLabel": "EP.83",
+      "videoId": "V-NzxlwdBPk",
+      "title": "여수 다시 왔습니다. | 또간집 EP.83",
+      "publishedAt": "2025-08-22",
+      "ttRegion": "여수",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 풀뿌리흑두부",
+      "resultNote": "여수 편(재방문) 1등 또갈집 선정, 수제 서리태 두부와 콩비지 제공",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "보쌈"
+      ],
+      "winners": [
+        {
+          "name": "풀뿌리흑두부",
+          "matchedName": "풀뿌리흑두부",
+          "commentRank": 18,
+          "menus": [
+            "흑두부 보쌈",
+            "청국장"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 여수시 율촌면 서부로 1474",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "부일식당",
+          "matchedName": "웅천부일식당",
+          "commentRank": null,
+          "menus": [
+            "제육볶음",
+            "갈치구이"
+          ],
+          "category": "한식",
+          "address": "전남광주통합특별시 여수시 웅남2길 12-2",
+          "status": "mapped"
+        },
+        {
+          "name": "샛별식당",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "어탕국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "전남광주통합특별시 여수시 여문1로 52 4층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2928,
+      "collectedComments": 1125,
+      "commentPlacesCount": 22,
+      "commentMentionsTotal": 404
+    },
+    {
+      "ep": 84,
+      "epLabel": "EP.84",
+      "videoId": "y56KX5LVIPw",
+      "title": "대전 성심당도 이긴 전라도 빵집🥐?! 풍자가 남원 싹 다 뒤져 찾아온 1등 맛집💥| 또간집 EP.84",
+      "publishedAt": "2025-09-05",
+      "ttRegion": "남원",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 명문제과",
+      "resultNote": "남원 편 1등 또갈집 선정 (41년 전통 제과점)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "꿀아몬드빵",
+        "생크림소보로빵",
+        "수제햄빵"
+      ],
+      "winners": [
+        {
+          "name": "명문제과",
+          "matchedName": "명문제과",
+          "commentRank": 2,
+          "menus": [
+            "꿀아몬드빵",
+            "생크림 슈보로",
+            "수제햄빵"
+          ],
+          "category": "빵/도넛",
+          "address": "전북특별자치도 남원시 용성로 56",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "금생춘",
+          "matchedName": "금생춘",
+          "commentRank": 163,
+          "menus": [
+            "짜장면",
+            "짬뽕",
+            "탕수육"
+          ],
+          "category": "중국집",
+          "address": "전북특별자치도 남원시 가방뜰길 117",
+          "status": "mapped"
+        },
+        {
+          "name": "남원밀면",
+          "matchedName": "남원밀면",
+          "commentRank": null,
+          "menus": [
+            "비빔밀면",
+            "옹심이만두"
+          ],
+          "category": "한식",
+          "address": "전북특별자치도 남원시 요천로 1399-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2629,
+      "collectedComments": 1183,
+      "commentPlacesCount": 15,
+      "commentMentionsTotal": 376
+    },
+    {
+      "ep": 85,
+      "epLabel": "EP.85",
+      "videoId": "LI-mgx3HL3I",
+      "title": "평택 토박이가 미.친.놈 세글자 말한 평택 미친 1등 맛집. | 또간집 EP.85",
+      "publishedAt": "2025-09-19",
+      "ttRegion": "평택",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 호성식당",
+      "resultNote": "평택 편 1등 또갈집 선정 (꽃게탕 주문 시 게장 기본 제공, 후보 타쿠미는 촬영 거절)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "꽃게탕"
+      ],
+      "winners": [
+        {
+          "name": "호성식당",
+          "matchedName": "호성식당,호성식당1",
+          "commentRank": 40,
+          "menus": [
+            "꽃게탕",
+            "간장게장",
+            "양념게장"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 평택시 포승읍 포승산단로13번길 37-31",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "된장박이진성집",
+          "matchedName": "된장박이진성집",
+          "commentRank": 373,
+          "menus": [
+            "된장박이 삼겹살",
+            "금가루 소주"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 평택시 조개터로26번길 20",
+          "status": "mapped"
+        },
+        {
+          "name": "포호치민",
+          "matchedName": "포호치민",
+          "commentRank": 365,
+          "menus": [
+            "소고기 안심 양지 쌀국수"
+          ],
+          "category": "베트남식 전문",
+          "address": "경기도 평택시 쇼핑로 7",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2902,
+      "collectedComments": 1141,
+      "commentPlacesCount": 28,
+      "commentMentionsTotal": 376
+    },
+    {
+      "ep": 86,
+      "epLabel": "EP.86",
+      "videoId": "xGzUPV1lqNw",
+      "title": "대한민국 최대 규모 남대문 시장에서 눈에 보이는 거 입에 다 넣었습니다 | 또간집 EP.86",
+      "publishedAt": "2025-10-10",
+      "ttRegion": "남대문시장",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 남대문 막내회집",
+      "resultNote": "남대문시장 편 1등 또갈집 선정 (메뉴판에 없는 1인 14,000원 숨은 회정식)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "회정식"
+      ],
+      "winners": [
+        {
+          "name": "남대문 막내회집",
+          "matchedName": "막내회집 본점",
+          "commentRank": null,
+          "menus": [
+            "회정식",
+            "야채밥 회덮밥",
+            "매운탕"
+          ],
+          "category": "생선회",
+          "address": "서울특별시 중구 남대문시장2가길 2 2층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "곰냉면",
+          "matchedName": "초원의집곰냉면",
+          "commentRank": 1949,
+          "menus": [
+            "육회비빔밥",
+            "회냉면"
+          ],
+          "category": "냉면/밀면",
+          "address": "서울특별시 중구 남대문시장길 29",
+          "status": "mapped"
+        },
+        {
+          "name": "김진호호떡",
+          "matchedName": "김진호 호떡",
+          "commentRank": null,
+          "menus": [
+            "꿀호떡"
+          ],
+          "category": "호떡",
+          "address": "서울특별시 중구 남대문시장2가길 12 김진호호떡",
+          "status": "mapped"
+        },
+        {
+          "name": "왕성식당",
+          "matchedName": "왕성식당",
+          "commentRank": null,
+          "menus": [
+            "갈치조림",
+            "고등어구이"
+          ],
+          "category": "해물,생선요리",
+          "address": "서울특별시 중구 남대문시장길 18-2",
+          "status": "mapped"
+        },
+        {
+          "name": "효자손왕만두",
+          "matchedName": "효자손왕만두",
+          "commentRank": null,
+          "menus": [
+            "찹쌀도너츠",
+            "꽈배기"
+          ],
+          "category": "칼국수,만두",
+          "address": "서울특별시 중구 남대문시장4길 14-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1347,
+      "collectedComments": 965,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 11
+    },
+    {
+      "ep": 87,
+      "epLabel": "EP.87",
+      "videoId": "vbBYnmELwqk",
+      "title": "홍대 성수 감성 다 발라먹는 근본 핫플 ‘서촌’에서 수십년 된 터줏대감 맛집 찾았습니다. | 또간집 EP.87",
+      "publishedAt": "2025-10-24",
+      "ttRegion": "서촌",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 사직로서울",
+      "resultNote": "서촌 편 1등 또갈집 선정 (참나무 훈연 소갈비)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "참나무소갈비"
+      ],
+      "winners": [
+        {
+          "name": "사직로서울",
+          "matchedName": "사직로 서울",
+          "commentRank": null,
+          "menus": [
+            "참숯 소갈비",
+            "안동소주 하이볼"
+          ],
+          "category": "한식",
+          "address": "서울특별시 종로구 사직로 127-14 2층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "영화루",
+          "matchedName": "영화루",
+          "commentRank": null,
+          "menus": [
+            "고추간짜장"
+          ],
+          "category": "중식당",
+          "address": "서울특별시 종로구 자하문로7길 65",
+          "status": "mapped"
+        },
+        {
+          "name": "체부동잔치집",
+          "matchedName": "체부동잔치집",
+          "commentRank": null,
+          "menus": [
+            "잔치국수"
+          ],
+          "category": "국수",
+          "address": "서울특별시 종로구 자하문로1길 16",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1051,
+      "collectedComments": 708,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 3
+    },
+    {
+      "ep": 88,
+      "epLabel": "EP.88",
+      "videoId": "qqNFLhkYh04",
+      "title": "🔥남양주에 뭐있음?🔥했는데… 풍자 인생 1등 음식 먹고 옷까지 터졌습니다. | 또간집 EP.88",
+      "publishedAt": "2025-11-07",
+      "ttRegion": "남양주",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 오리촌",
+      "resultNote": "남양주 편 1등 또갈집 선정 (22년 전통 오리 꼬치구이 및 오리탕)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "오리 숯불꼬치구이"
+      ],
+      "winners": [
+        {
+          "name": "오리촌",
+          "matchedName": "오리촌",
+          "commentRank": 33,
+          "menus": [
+            "오리 숯불 회전구이",
+            "오리탕"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "경기도 남양주시 천마산로16번길 16",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "PUD",
+          "matchedName": "PUD",
+          "commentRank": null,
+          "menus": [
+            "아몬드 소금라떼",
+            "휘낭시에"
+          ],
+          "category": "카페,디저트",
+          "address": "경기도 남양주시 다산중앙로123번길 21-7 신해센트럴타워1 111호",
+          "status": "mapped"
+        },
+        {
+          "name": "피렌체테이블",
+          "matchedName": "피렌체테이블",
+          "commentRank": 340,
+          "menus": [
+            "명란오일파스타",
+            "뇨끼"
+          ],
+          "category": "경양식",
+          "address": "경기도 남양주시 별내중앙로 84",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2684,
+      "collectedComments": 1125,
+      "commentPlacesCount": 10,
+      "commentMentionsTotal": 125
+    },
+    {
+      "ep": 89,
+      "epLabel": "EP.89",
+      "videoId": "rqmIz5TAhwY",
+      "title": "🚨구독자 긴급 SOS🚨맛집 폐업위기라는 서산에서 현지인 찐맛집 싹 털었습니다. | 또간집 EP.89",
+      "publishedAt": "2025-11-21",
+      "ttRegion": "서산",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 뚱이네포차",
+      "resultNote": "서산 편 1등 또갈집 선정 (예약 후 삶아주는 보쌈과 고추장찌개)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "굴보쌈",
+        "고추장찌개"
+      ],
+      "winners": [
+        {
+          "name": "뚱이네포차",
+          "matchedName": "뚱이네식당포차",
+          "commentRank": 78,
+          "menus": [
+            "굴보쌈",
+            "돼지고기 고추장찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 서산시 읍내1로 5",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "옥경이네",
+          "matchedName": "옥경이네",
+          "commentRank": 87,
+          "menus": [
+            "얼큰 해물칼국수"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 서산시 부석면 간월도1길 83",
+          "status": "mapped"
+        },
+        {
+          "name": "촌식당",
+          "matchedName": "촌식당",
+          "commentRank": 827,
+          "menus": [
+            "보리굴비 백반",
+            "청국장"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 서산시 잠동4길 34",
+          "status": "mapped"
+        },
+        {
+          "name": "풍전뚝집",
+          "matchedName": "풍전뚝집",
+          "commentRank": null,
+          "menus": [
+            "어죽"
+          ],
+          "category": "죽",
+          "address": "충청남도 서산시 풍전2길 67-30",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2251,
+      "collectedComments": 1171,
+      "commentPlacesCount": 9,
+      "commentMentionsTotal": 159
+    },
+    {
+      "ep": 90,
+      "epLabel": "EP.90",
+      "videoId": "4cCrjwgi54w",
+      "title": "안산 사람들은 다 안다는 ‘이 메뉴’, 토박이 로컬 찐맛집 대공개 | 또간집 EP.90",
+      "publishedAt": "2025-12-05",
+      "ttRegion": "안산",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 미락식당",
+      "resultNote": "안산 편 1등 또갈집 선정 (2대째 운영 중인 돌판 두루치기, 후보 용천홍은 휴무로 미방문)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "돼지두루치기"
+      ],
+      "winners": [
+        {
+          "name": "미락식당",
+          "matchedName": "미락식당",
+          "commentRank": 104,
+          "menus": [
+            "돼지두루치기",
+            "셀프 치즈 볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 안산시 단원구 고잔2길 71",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "마마교자관",
+          "matchedName": "마마교자관",
+          "commentRank": 470,
+          "menus": [
+            "쯔란 소고기",
+            "물만두"
+          ],
+          "category": "중국집",
+          "address": "경기도 안산시 단원구 원곡로 34",
+          "status": "mapped"
+        },
+        {
+          "name": "미오또닭강정",
+          "matchedName": "미오또닭강정",
+          "commentRank": 436,
+          "menus": [
+            "닭강정 매운맛"
+          ],
+          "category": "치킨",
+          "address": "경기도 안산시 단원구 원초로 30",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3294,
+      "collectedComments": 1138,
+      "commentPlacesCount": 52,
+      "commentMentionsTotal": 438
+    },
+    {
+      "ep": 91,
+      "epLabel": "EP.91",
+      "videoId": "fvD36nHVbhs",
+      "title": "망원 최종전: 맛집 전쟁 끝내러 왔습니다. | 또간집 EP.91",
+      "publishedAt": "2025-12-19",
+      "ttRegion": "망원동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 정각",
+      "resultNote": "망원 최종전 1등 또갈집 (3수 끝에 첫 선정)",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "돈치살",
+        "소갈비된장찌개"
+      ],
+      "winners": [
+        {
+          "name": "정각",
+          "matchedName": "정각",
+          "commentRank": 123,
+          "menus": [
+            "숙성 돈치살",
+            "소갈비살 된장찌개"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "서울특별시 마포구 망원로6길 57",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "망원돈까스",
+          "matchedName": "망원돈까스",
+          "commentRank": 485,
+          "menus": [
+            "성북동 돈까스"
+          ],
+          "category": "경양식",
+          "address": "서울특별시 마포구 망원로8길 74",
+          "status": "mapped"
+        },
+        {
+          "name": "망원동즉석우동",
+          "matchedName": "망원동즉석우동",
+          "commentRank": 216,
+          "menus": [
+            "즉석우동",
+            "왕돈까스"
+          ],
+          "category": "일식 면 요리",
+          "address": "서울특별시 마포구 동교로 83",
+          "status": "mapped"
+        },
+        {
+          "name": "얼크니왕냉면",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "물냉면",
+            "돈까스"
+          ],
+          "category": "냉면/밀면",
+          "address": "서울특별시 마포구 희우정로 76",
+          "status": "mapped"
+        },
+        {
+          "name": "이치젠",
+          "matchedName": "이치젠",
+          "commentRank": 118,
+          "menus": [
+            "스페셜 텐동"
+          ],
+          "category": "일식 회/초밥",
+          "address": "서울특별시 마포구 포은로 109",
+          "status": "mapped"
+        },
+        {
+          "name": "일등식당",
+          "matchedName": "일등식당",
+          "commentRank": 106,
+          "menus": [
+            "뼈다귀해장국"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 마포구 방울내로 82",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1967,
+      "collectedComments": 1113,
+      "commentPlacesCount": 29,
+      "commentMentionsTotal": 313
+    },
+    {
+      "ep": 92,
+      "epLabel": "EP.92",
+      "videoId": "Z-zG-6rynP8",
+      "title": "땅끝에도 또간집은 있다. 최남단 해남에서 찾은 2026 첫 맛집🏆 | 또간집 EP.92",
+      "publishedAt": "2026-01-09",
+      "ttRegion": "해남",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "서성식당",
+          "matchedName": "서성식당",
+          "commentRank": 390,
+          "menus": [
+            "돼지 머리고기",
+            "애호박찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 해남군 해남읍 중앙1로 282",
+          "status": "mapped"
+        },
+        {
+          "name": "영심횟집",
+          "matchedName": "영심횟집",
+          "commentRank": null,
+          "menus": [
+            "삼치회"
+          ],
+          "category": "한식",
+          "address": "전남광주통합특별시 해남군 북부순환로 178",
+          "status": "mapped"
+        },
+        {
+          "name": "우래정",
+          "matchedName": "우래정",
+          "commentRank": 412,
+          "menus": [
+            "해남 가정식 백반"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 해남군 송지면 산정1길 117",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1771,
+      "collectedComments": 1074,
+      "commentPlacesCount": 10,
+      "commentMentionsTotal": 87
+    },
+    {
+      "ep": 93,
+      "epLabel": "EP.93",
+      "videoId": "5tV8wKaUxSA",
+      "title": "전라도 인심 대박인 광주 양동시장 먹방. 시장통닭 치킨 홍어회 홍어애 국밥 길거리 토스트 족발 순대 팥죽 팥칼국수 | 또간집 EP.93",
+      "publishedAt": "2026-01-23",
+      "ttRegion": "광주",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 진수식당",
+      "resultNote": "광주 양동시장 편 1등 또갈집",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "백반"
+      ],
+      "winners": [
+        {
+          "name": "진수식당",
+          "matchedName": "진수식당",
+          "commentRank": 237,
+          "menus": [
+            "백반 (수육·김치찌개)"
+          ],
+          "category": "백반/한정식",
+          "address": "전남광주통합특별시 서구 천변좌로254번길 6-1",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "동광상회",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "홍어회",
+            "홍어애"
+          ],
+          "category": "생선회",
+          "address": "전남광주통합특별시 서구 천변좌로246번길 16 A-209호",
+          "status": "mapped"
+        },
+        {
+          "name": "양동순대",
+          "matchedName": "양동순대",
+          "commentRank": null,
+          "menus": [
+            "왕족발",
+            "순대",
+            "선지해장국 (서비스)"
+          ],
+          "category": "족발,보쌈",
+          "address": "전남광주통합특별시 서구 천변좌로246번길 11",
+          "status": "mapped"
+        },
+        {
+          "name": "양동시장 옛날 토스트",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "길거리 토스트"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "전남광주통합특별시 서구 천변좌로 238",
+          "status": "mapped"
+        },
+        {
+          "name": "양동통닭",
+          "matchedName": "양동통닭",
+          "commentRank": null,
+          "menus": [
+            "양동통닭",
+            "닭발·닭똥집 튀김"
+          ],
+          "category": "치킨,닭강정",
+          "address": "전남광주통합특별시 북구 안산로 34 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "하나분식",
+          "matchedName": "하나분식",
+          "commentRank": 1082,
+          "menus": [
+            "장터국밥",
+            "팥죽 (팥칼국수)"
+          ],
+          "category": "김밥/만두/분식",
+          "address": "전남광주통합특별시 서구 양동시장2길 2",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1653,
+      "collectedComments": 1047,
+      "commentPlacesCount": 13,
+      "commentMentionsTotal": 220
+    },
+    {
+      "ep": 94,
+      "epLabel": "EP.94",
+      "videoId": "vAKeY1t_bLI",
+      "title": "살빠진 풍자 먹방 기강 잡는 신기루의 16년 단골 맛집  | 또간집 EP.94",
+      "publishedAt": "2026-02-06",
+      "ttRegion": "상암동",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "다가이순대국",
+          "matchedName": "다가이순대국 상암점",
+          "commentRank": null,
+          "menus": [
+            "순댓국",
+            "순대 모둠 (서비스)"
+          ],
+          "category": "순대,순댓국",
+          "address": "서울특별시 마포구 월드컵북로44길 67",
+          "status": "mapped"
+        },
+        {
+          "name": "류정닭개장",
+          "matchedName": "류정닭개장",
+          "commentRank": 578,
+          "menus": [
+            "닭개장"
+          ],
+          "category": "백반/한정식",
+          "address": "서울특별시 마포구 월드컵북로54길 17",
+          "status": "mapped"
+        },
+        {
+          "name": "온타이키친",
+          "matchedName": "온타이키친",
+          "commentRank": 333,
+          "menus": [
+            "팟타이 꿍",
+            "텃만꿍",
+            "망고주스"
+          ],
+          "category": "베트남식 전문",
+          "address": "서울특별시 마포구 월드컵북로54길 17",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1385,
+      "collectedComments": 1024,
+      "commentPlacesCount": 9,
+      "commentMentionsTotal": 80
+    },
+    {
+      "ep": 95,
+      "epLabel": "EP.95",
+      "videoId": "2WLWFZ81k6E",
+      "title": "혹한기 먹방 훈련 떴다. 시베리아보다 추운 강원도 철원에서 최전방 맛집 찾음 | 또간집 EP.95",
+      "publishedAt": "2026-02-27",
+      "ttRegion": "철원",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 동송칡냉면",
+      "resultNote": "철원 혹한기 특집 1등 또갈집",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "얼큰수제비 만두전골"
+      ],
+      "winners": [
+        {
+          "name": "동송칡냉면",
+          "matchedName": "동송칡냉면",
+          "commentRank": 311,
+          "menus": [
+            "얼큰 수제비만두"
+          ],
+          "category": "냉면/밀면",
+          "address": "강원특별자치도 철원군 동송읍 오대로 4",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "든든한추어탕힘나는낙지",
+          "matchedName": "든든한추어탕 힘나는낙지볶음",
+          "commentRank": null,
+          "menus": [
+            "낙지철판구이"
+          ],
+          "category": "한식",
+          "address": "강원특별자치도 철원군 문혜1길 4-1",
+          "status": "mapped"
+        },
+        {
+          "name": "화강송어회",
+          "matchedName": "화강송어회",
+          "commentRank": null,
+          "menus": [
+            "송어회",
+            "송어 껍질·뼈 튀김",
+            "매운탕"
+          ],
+          "category": "생선회",
+          "address": "강원특별자치도 철원군 와수1로19번길 4-13",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1174,
+      "collectedComments": 837,
+      "commentPlacesCount": 10,
+      "commentMentionsTotal": 93
+    },
+    {
+      "ep": 96,
+      "epLabel": "EP.96",
+      "videoId": "uXq3hmDhpps",
+      "title": "🔥요청 폭주🔥서울 노원 드디어 상륙. 또간집 하염없이 기다리던 주민들 숨은 맛집 제대로 털었습니다. | 또간집 EP.96",
+      "publishedAt": "2026-03-13",
+      "ttRegion": "노원",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 원조이모네연탄불곱창",
+      "resultNote": "노원 편 1등 또갈집",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "소금구이"
+      ],
+      "winners": [
+        {
+          "name": "원조이모네연탄불곱창",
+          "matchedName": "원조이모네연탄불곱창",
+          "commentRank": null,
+          "menus": [
+            "소금구이 막창"
+          ],
+          "category": "한식",
+          "address": "서울특별시 노원구 동일로192길 46 송암빌딩",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "돈까스먹는용만이",
+          "matchedName": "돈까스먹는용만이",
+          "commentRank": null,
+          "menus": [
+            "왕돈까스",
+            "까르보나라 돈까스"
+          ],
+          "category": "돈가스",
+          "address": "서울특별시 노원구 한글비석로20길 52",
+          "status": "mapped"
+        },
+        {
+          "name": "쭈꾸미달인",
+          "matchedName": "쭈꾸미달인",
+          "commentRank": 1753,
+          "menus": [
+            "쭈삼",
+            "날치알볶음밥"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "서울특별시 노원구 상계로 71-1",
+          "status": "mapped"
+        },
+        {
+          "name": "칠성해물통짬뽕",
+          "matchedName": "칠성해물짬뽕",
+          "commentRank": 304,
+          "menus": [
+            "오징어 통짬뽕",
+            "탕수육"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 노원구 덕릉로83길 5",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3225,
+      "collectedComments": 1169,
+      "commentPlacesCount": 24,
+      "commentMentionsTotal": 176
+    },
+    {
+      "ep": 97,
+      "epLabel": "EP.97",
+      "videoId": "-rdQxOZgQCE",
+      "title": "🚨또방문 특집🚨 오직 분당 로컬들이 추천해준 찐맛집 찾아 정자 야탑 수내 서현 싹- 털었다 | 또간집 EP.97",
+      "publishedAt": "2026-03-27",
+      "ttRegion": "분당",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 예돈",
+      "resultNote": "분당 또방문 특집 1등 또갈집",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "돈까스"
+      ],
+      "winners": [
+        {
+          "name": "예돈",
+          "matchedName": "예돈",
+          "commentRank": 5,
+          "menus": [
+            "예돈 돈까스",
+            "웰컴 스프"
+          ],
+          "category": "경양식",
+          "address": "경기도 성남시 분당구 내정로7번길 13",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "돈멜",
+          "matchedName": "돈멜",
+          "commentRank": 15,
+          "menus": [
+            "제주 근고기",
+            "된장술밥"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "경기도 성남시 분당구 느티로63번길 6",
+          "status": "mapped"
+        },
+        {
+          "name": "봄날에청국장",
+          "matchedName": "봄날에청국장",
+          "commentRank": 593,
+          "menus": [
+            "청국장 보리비빔밥",
+            "도토리 야채무침"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "경기도 성남시 분당구 정자일로 210",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 3110,
+      "collectedComments": 768,
+      "commentPlacesCount": 34,
+      "commentMentionsTotal": 289
+    },
+    {
+      "ep": 98,
+      "epLabel": "EP.98",
+      "videoId": "mNjTXSfQXnE",
+      "title": "마! 진또배기다! 경상남도 김해 로컬들 맛부심 폭발한 찐맛집 풀코스 먹방 | 또간집 EP.98",
+      "publishedAt": "2026-04-10",
+      "ttRegion": "김해",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 부엌",
+      "resultNote": "김해 편 1등 또갈집",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "스파이시 크림파스타",
+        "우대갈비스튜",
+        "감바스"
+      ],
+      "winners": [
+        {
+          "name": "부엌",
+          "matchedName": "부엌",
+          "commentRank": null,
+          "menus": [
+            "감바스",
+            "스파이시 크림 파스타",
+            "우대갈비 스튜"
+          ],
+          "category": "맥주,호프",
+          "address": "경상남도 김해시 해반천로144번길 29-39 1층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "마창수산횟집",
+          "matchedName": "마창수산직영횟집 내동점",
+          "commentRank": null,
+          "menus": [
+            "모듬회"
+          ],
+          "category": "생선회",
+          "address": "경상남도 김해시 내외로11번길 7-3",
+          "status": "mapped"
+        },
+        {
+          "name": "쫀삼곱",
+          "matchedName": "쫀삼곱",
+          "commentRank": null,
+          "menus": [
+            "쫀득살",
+            "시래기국"
+          ],
+          "category": "육류,고기요리",
+          "address": "경상남도 김해시 금관대로1335번길 6-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2190,
+      "collectedComments": 1085,
+      "commentPlacesCount": 28,
+      "commentMentionsTotal": 207
+    },
+    {
+      "ep": 99,
+      "epLabel": "EP.99",
+      "videoId": "Ppt-Dr0QT_o",
+      "title": "🔥울산 현지인 맛집 업데이트🔥 구독자 약속 지키러 왔다가 전국 1티어 맛집 찾았다. | 또간집 EP.99",
+      "publishedAt": "2026-04-24",
+      "ttRegion": "울산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 갓포이찌",
+      "resultNote": "울산 재방문 편 1등 또갈집",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "모둠사시미",
+        "스지오뎅나베"
+      ],
+      "winners": [
+        {
+          "name": "갓포이찌",
+          "matchedName": "갓포이찌",
+          "commentRank": 100,
+          "menus": [
+            "모듬 사시미",
+            "스지 오뎅나베"
+          ],
+          "category": "일반 유흥 주점",
+          "address": "울산광역시 남구 왕생로20번길 19",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "장터순대국밥",
+          "matchedName": "장터순대국",
+          "commentRank": 1870,
+          "menus": [
+            "순대국밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "울산광역시 울주군 청량읍 덕하로 228",
+          "status": "mapped"
+        },
+        {
+          "name": "형제식당",
+          "matchedName": "형제식당",
+          "commentRank": 128,
+          "menus": [
+            "한우 곱창전골"
+          ],
+          "category": "백반/한정식",
+          "address": "울산광역시 울주군 언양읍 읍성로 38",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2137,
+      "collectedComments": 1129,
+      "commentPlacesCount": 13,
+      "commentMentionsTotal": 160
+    },
+    {
+      "ep": 100,
+      "epLabel": "EP.100",
+      "videoId": "1HExH6cy5BQ",
+      "title": "★100회 특집★ 대한민국 소도시 100개 복불복, 지금 바로 출발합니다. | 또간집 EP.100",
+      "publishedAt": "2026-05-08",
+      "ttRegion": "부산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 천성삼거리장어구이",
+      "resultNote": "100회 특집 가덕도 편 1등 또갈집 (방송 중 '천성삼거리식당' 병기)",
+      "specialTags": [
+        "100회 특집"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "장어탕"
+      ],
+      "winners": [
+        {
+          "name": "천성삼거리장어구이",
+          "matchedName": "천성삼거리장어구이",
+          "commentRank": null,
+          "menus": [
+            "장어탕"
+          ],
+          "category": "장어,먹장어요리",
+          "address": "부산광역시 강서구 가덕해안로 715 1층",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "1966정원",
+          "matchedName": "1966정원 대항점",
+          "commentRank": null,
+          "menus": [
+            "칠리 쉬림프 버거"
+          ],
+          "category": "돈가스",
+          "address": "부산광역시 강서구 가덕해안로 1205 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "밀양산내돼지국밥",
+          "matchedName": "밀양산내돼지국밥",
+          "commentRank": null,
+          "menus": [
+            "수육백반"
+          ],
+          "category": "국밥",
+          "address": "부산광역시 강서구 동선1길 12-19 1층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1591,
+      "collectedComments": 1075,
+      "commentPlacesCount": 1,
+      "commentMentionsTotal": 1
+    },
+    {
+      "ep": 101,
+      "epLabel": "EP.101",
+      "videoId": "Uf8V4EvPKWk",
+      "title": "🔥하모예! 맛있지예!🔥삼성, LG 창업주 배출한 경상도 진주의 차원이 다른 맛부심 | 또간집 EP.101",
+      "publishedAt": "2026-05-22",
+      "ttRegion": "진주",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "숙이네국수",
+          "matchedName": "숙이네국수",
+          "commentRank": 621,
+          "menus": [
+            "갈치조림"
+          ],
+          "category": "국수/칼국수",
+          "address": "경상남도 진주시 신안로 161",
+          "status": "mapped"
+        },
+        {
+          "name": "장수촌",
+          "matchedName": "장수촌",
+          "commentRank": 274,
+          "menus": [
+            "두루치기정식",
+            "돌솥비빔밥"
+          ],
+          "category": "백반/한정식",
+          "address": "경상남도 진주시 진주대로1032번길 4",
+          "status": "mapped"
+        },
+        {
+          "name": "진양호짬뽕",
+          "matchedName": "진양호짬뽕 문산점",
+          "commentRank": 162,
+          "menus": [
+            "짬뽕"
+          ],
+          "category": "중국집",
+          "address": "경상남도 진주시 문산읍 동부로 543",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1846,
+      "collectedComments": 1066,
+      "commentPlacesCount": 36,
+      "commentMentionsTotal": 342
+    },
+    {
+      "ep": 102,
+      "epLabel": "EP.102",
+      "videoId": "-vsNkVIRvt0",
+      "title": "김피탕의 고장, 공주에서 찾은 서울 촌놈은 모르는 진짜 김피탕. | 또간집 EP.102",
+      "publishedAt": "2026-06-05",
+      "ttRegion": "공주",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 북경탕수육",
+      "resultNote": "공주편 1등 또갈집. 국내산 닭가슴살 탕수육에 볶음김치, 치즈, 떡이 어우러진 공주 원조 김피탕(김치 치즈 탕수육).",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "김치치즈탕수육"
+      ],
+      "winners": [
+        {
+          "name": "북경탕수육",
+          "matchedName": "북경탕수육",
+          "commentRank": 13,
+          "menus": [
+            "김피탕"
+          ],
+          "category": "중국집",
+          "address": "충청남도 공주시 중동1길 5-18",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "숙골순대",
+          "matchedName": "숙골순대",
+          "commentRank": 409,
+          "menus": [
+            "순대국밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "충청남도 공주시 전막1길 6-23",
+          "status": "mapped"
+        },
+        {
+          "name": "진토랑",
+          "matchedName": "진토랑",
+          "commentRank": 659,
+          "menus": [
+            "돌솥비빔밥"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 공주시 봉황로 86",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2911,
+      "collectedComments": 1212,
+      "commentPlacesCount": 30,
+      "commentMentionsTotal": 349
+    },
+    {
+      "ep": 103,
+      "epLabel": "EP.103",
+      "videoId": "9LdSGv5wHec",
+      "title": "맛없기로 유명한 논산🪖 리뷰 1점 식당들 속에서 찾은 로컬 전설 맛집 | 또간집 EP.103",
+      "publishedAt": "2026-06-19",
+      "ttRegion": "논산",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 다락가든",
+      "resultNote": "논산편 1등 또갈집. 고추장 연탄구이 느낌의 진한 제육볶음과 죽처럼 진하고 녹진한 청국장이 함께 나오는 정식.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "청국장정식"
+      ],
+      "winners": [
+        {
+          "name": "다락가든",
+          "matchedName": "다락가든",
+          "commentRank": 86,
+          "menus": [
+            "청국장 제육정식"
+          ],
+          "category": "백반/한정식",
+          "address": "충청남도 논산시 원앙로 1382",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "팔복순대",
+          "matchedName": "팔복순대",
+          "commentRank": 235,
+          "menus": [
+            "얼큰이 곱창칼국수"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "충청남도 논산시 관촉로94번길 34-30",
+          "status": "mapped"
+        },
+        {
+          "name": "함지박",
+          "matchedName": "함지박",
+          "commentRank": 119,
+          "menus": [
+            "물막국수",
+            "보쌈"
+          ],
+          "category": "국수/칼국수",
+          "address": "충청남도 논산시 계백로665번길 5",
+          "status": "mapped"
+        },
+        {
+          "name": "홍가네순대",
+          "matchedName": "홍가네순대",
+          "commentRank": 1695,
+          "menus": [
+            "막창국밥",
+            "김치막창국밥"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "충청남도 논산시 연무읍 안심로 151",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2705,
+      "collectedComments": 1180,
+      "commentPlacesCount": 17,
+      "commentMentionsTotal": 177
+    },
+    {
+      "ep": 104,
+      "epLabel": "EP.104",
+      "videoId": "7vqYRXkPyTQ",
+      "title": "🔥하이닉스의 도시 이천🔥SK 직원부터 토박이들까지 다 인정한 찐맛집 저점매수 성공 | 또간집 EP.104",
+      "publishedAt": "2026-07-10",
+      "ttRegion": "이천",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 경림수산",
+      "resultNote": "이천편 1등 또갈집. 비법 가루 소스가 올라간 가리비회와 사장님이 직접 구워주는 조개 오마카세(가리비 짜그리, 키조개, 웅피, 칼조개 등), 남은 소스로 만든 알밥.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "조개구이",
+        "가리비회"
+      ],
+      "winners": [
+        {
+          "name": "경림수산",
+          "matchedName": "경림수산조개구이",
+          "commentRank": 122,
+          "menus": [
+            "가리비회",
+            "모둠조개구이",
+            "알밥"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "경기도 이천시 모가면 진상미로 1319",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "호반닭갈비",
+          "matchedName": "호반닭갈비",
+          "commentRank": 434,
+          "menus": [
+            "닭갈비"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "경기도 이천시 중리천로70번길 12",
+          "status": "mapped"
+        },
+        {
+          "name": "호운",
+          "matchedName": "호운",
+          "commentRank": 96,
+          "menus": [
+            "고등어 솥밥 정식"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 이천시 신둔면 황무로 200",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1509,
+      "collectedComments": 891,
+      "commentPlacesCount": 45,
+      "commentMentionsTotal": 498
+    },
+    {
+      "ep": 105,
+      "epLabel": "EP.105",
+      "videoId": "nxukV1yfvCA",
+      "title": "🔥요즘 핫한 영월 여행🔥 관광객은 모르는 현지인 맛집 풀코스 풍자가 직접 완주했습니다. | 또간집 EP.105",
+      "publishedAt": "2026-07-24",
+      "ttRegion": "영월",
+      "ttGroup": "강원",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 박가네",
+      "resultNote": "영월편 1등 또갈집. 영화 <왕과 사는 남자> 음식 협찬 식당으로 향긋한 어수리나물밥, 어수리전, 더덕구이 등 영월 향토 한상.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "단종의 밥상"
+      ],
+      "winners": [
+        {
+          "name": "박가네",
+          "matchedName": "박가네속초횟집",
+          "commentRank": 687,
+          "menus": [
+            "단종밥상"
+          ],
+          "category": "횟집",
+          "address": "강원특별자치도 영월군 주천면 송학주천로 1435-2",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "마차갈비",
+          "matchedName": "마차갈비",
+          "commentRank": null,
+          "menus": [
+            "돼지갈비",
+            "물냉면"
+          ],
+          "category": "돼지고기구이",
+          "address": "강원특별자치도 영월군 마차중앙1길 22",
+          "status": "mapped"
+        },
+        {
+          "name": "영월애숯불닭갈비",
+          "matchedName": "영월애숯불닭갈비",
+          "commentRank": null,
+          "menus": [
+            "반반 숯불닭갈비"
+          ],
+          "category": "닭갈비",
+          "address": "강원특별자치도 영월군 요리골목길 24-3 영월애숯닭갈비",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1103,
+      "collectedComments": 704,
+      "commentPlacesCount": 12,
+      "commentMentionsTotal": 74
+    },
+    {
+      "ep": 106,
+      "epLabel": "EP.106",
+      "videoId": "BE1CT-3362Y",
+      "title": "공무원의 도시 세종에는 맛집이 있다? 없다? 풍자가 직접 가봤습니다. | 또간집 EP.106",
+      "publishedAt": "2026-08-07",
+      "ttRegion": "세종",
+      "ttGroup": "충청·대전·세종",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "산장가든",
+          "matchedName": "산장가든",
+          "commentRank": 169,
+          "menus": [
+            "원조 숯불 돼지갈비"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "세종특별자치시 세종특별자치시 연서면 도신고복로 1131-7",
+          "status": "mapped"
+        },
+        {
+          "name": "용뎅이매운탕",
+          "matchedName": "용뎅이매운탕",
+          "commentRank": 851,
+          "menus": [
+            "메기매운탕"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "세종특별자치시 세종특별자치시 연동면 태산로 163-6",
+          "status": "mapped"
+        },
+        {
+          "name": "충남순대",
+          "matchedName": "충남순대",
+          "commentRank": 109,
+          "menus": [
+            "순대국밥",
+            "모둠순대"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "세종특별자치시 세종특별자치시 금남면 용포로 97-11",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 2437,
+      "collectedComments": 1093,
+      "commentPlacesCount": 45,
+      "commentMentionsTotal": 361
+    },
+    {
+      "ep": 107,
+      "epLabel": "EP.107",
+      "videoId": "m9u4_9Uau8g",
+      "title": "⚾또간집 최초 야구장 특집⚾ 롯데 레전드 최준석이 이대호한테 25년째 얻어먹는 부산 사직구장 맛집 | 또간집 EP.107",
+      "publishedAt": "2026-08-21",
+      "ttRegion": "부산",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 소문난주문진막국수",
+      "resultNote": "사직야구장 특집 1등 또갈집(게스트 최준석 추천, 방송 표기 '주문진막국수'). 고소한 메밀면의 물막국수와 가자미식해를 곁들여 먹는 부드러운 수육.",
+      "specialTags": [
+        "야구장 특집"
+      ],
+      "guest": "최준석",
+      "namuCuisine": null,
+      "namuMenus": [
+        "물막국수",
+        "수육"
+      ],
+      "winners": [
+        {
+          "name": "소문난주문진막국수",
+          "matchedName": "주문진막국수",
+          "commentRank": 80,
+          "menus": [
+            "물막국수",
+            "수육"
+          ],
+          "category": "국수/칼국수",
+          "address": "부산광역시 동래구 사직로58번길 8",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "삼천포횟집",
+          "matchedName": "삼천포횟집",
+          "commentRank": null,
+          "menus": [
+            "가자미 물회"
+          ],
+          "category": "생선회",
+          "address": "부산광역시 동래구 사직로 50",
+          "status": "mapped"
+        },
+        {
+          "name": "쌍둥이돼지국밥",
+          "matchedName": "쌍둥이돼지국밥",
+          "commentRank": null,
+          "menus": [
+            "돼지국밥"
+          ],
+          "category": "국밥",
+          "address": "부산광역시 동래구 아시아드대로 147",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1073,
+      "collectedComments": 748,
+      "commentPlacesCount": 20,
+      "commentMentionsTotal": 104
+    },
+    {
+      "ep": 108,
+      "epLabel": "EP.108",
+      "videoId": "pSjLqki_oJ8",
+      "title": "부산 토박이들은 해운대 광안리 안 간다 아이가. 전국 해산물 1등 동네 찾음. | 또간집 EP.108",
+      "publishedAt": "2026-09-04",
+      "ttRegion": "부산 기장",
+      "ttGroup": "경상·부산·대구·울산",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "남도밥상",
+          "matchedName": "남도밥상",
+          "commentRank": null,
+          "menus": [
+            "생선구이 백반",
+            "암꽃게장"
+          ],
+          "category": "한식",
+          "address": "부산광역시 기장군 두송길 33-8",
+          "status": "mapped"
+        },
+        {
+          "name": "반송집",
+          "matchedName": "",
+          "commentRank": null,
+          "menus": [
+            "장어구이",
+            "뿔소라회"
+          ],
+          "category": "해산물 구이/찜",
+          "address": "부산광역시 기장군 기장읍 죽성리 154-21",
+          "status": "mapped"
+        },
+        {
+          "name": "원조기장손칼국수",
+          "matchedName": "원조기장손칼국수 기장시장본점",
+          "commentRank": null,
+          "menus": [
+            "콩칼국수",
+            "부추전"
+          ],
+          "category": "칼국수,만두",
+          "address": "부산광역시 기장군 읍내로104번길 16 2층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1339,
+      "collectedComments": 807,
+      "commentPlacesCount": 16,
+      "commentMentionsTotal": 62
+    },
+    {
+      "ep": 109,
+      "epLabel": "EP.109",
+      "videoId": "mVOW2N97Usk",
+      "title": "맛집 추천에 월급 걸고 삭발 공약..? 풍자도 기겁한 구리인들 맛부심🔥| 또간집 EP.109",
+      "publishedAt": "2026-09-18",
+      "ttRegion": "구리",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 밀향기",
+      "resultNote": "구리편 1등 또갈집. 푹 고아낸 진한 사골 곰탕 스타일의 육수와 직접 빚은 김치 손만두가 어우러진 김치만두국.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "김치만둣국"
+      ],
+      "winners": [
+        {
+          "name": "밀향기",
+          "matchedName": "밀향기",
+          "commentRank": 72,
+          "menus": [
+            "김치만두국"
+          ],
+          "category": "백반/한정식",
+          "address": "경기도 구리시 아차산로 338",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "박서방춘천닭갈비",
+          "matchedName": "박서방춘천닭갈비",
+          "commentRank": 341,
+          "menus": [
+            "판닭갈비",
+            "치즈사리",
+            "볶음밥"
+          ],
+          "category": "닭/오리고기 구이/찜",
+          "address": "경기도 구리시 안골로97번길 53",
+          "status": "mapped"
+        },
+        {
+          "name": "잉꼬칼국수",
+          "matchedName": "잉꼬칼국수",
+          "commentRank": 17,
+          "menus": [
+            "칼국수"
+          ],
+          "category": "국수/칼국수",
+          "address": "경기도 구리시 체육관로171번길 11-4",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1590,
+      "collectedComments": 1049,
+      "commentPlacesCount": 21,
+      "commentMentionsTotal": 466
+    },
+    {
+      "ep": 110,
+      "epLabel": "EP.110",
+      "videoId": "jSiLx_Ahh_s",
+      "title": "🍁전국 1티어 단풍 명소🍁 내장산 가서 안 먹고 오면 100% 후회하는 정읍 찐맛집 | 또간집 EP.110",
+      "publishedAt": "2026-10-09",
+      "ttRegion": "정읍",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 아들딸사랑한다",
+      "resultNote": "정읍편 1등 또갈집. 통째로 들어간 전라도식 묵은지와 부드러운 돼지고기, 깻잎김치·계란말이 등 전라도 밑반찬이 어우러진 김치찜.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "김치매운갈비찜"
+      ],
+      "winners": [
+        {
+          "name": "아들딸사랑한다",
+          "matchedName": "아들딸사랑한다",
+          "commentRank": 185,
+          "menus": [
+            "김치찜"
+          ],
+          "category": "백반/한정식",
+          "address": "전북특별자치도 정읍시 연지시장1길 55",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "청면옥",
+          "matchedName": "청면옥",
+          "commentRank": 446,
+          "menus": [
+            "오리주물럭"
+          ],
+          "category": "냉면/밀면",
+          "address": "전북특별자치도 정읍시 상동중앙로 24-18",
+          "status": "mapped"
+        },
+        {
+          "name": "한우통큰소곱창",
+          "matchedName": "한우통큰소곱창",
+          "commentRank": null,
+          "menus": [
+            "모둠구이"
+          ],
+          "category": "곱창,막창,양",
+          "address": "전북특별자치도 정읍시 수성택지7길 16-7",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1111,
+      "collectedComments": 827,
+      "commentPlacesCount": 13,
+      "commentMentionsTotal": 96
+    },
+    {
+      "ep": 111,
+      "epLabel": "EP.111",
+      "videoId": "Z6cPZiosZEo",
+      "title": "🔥익산 왜 이래요?🔥구독자 약속 지키러 왔다가 ‘이 음식' 먹고 입 제대로 터진 풍자 ㄷㄷ | 또간집 EP.111",
+      "publishedAt": "2026-10-23",
+      "ttRegion": "익산",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 용수촌",
+      "resultNote": "구독자 약속으로 방문한 익산 편 1등 또갈집 선정. 백숙·닭볶음탕 전문점에서 파는 이색 오징어볶음과 눌러 먹는 볶음밥 조합.",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "오징어볶음"
+      ],
+      "winners": [
+        {
+          "name": "용수촌",
+          "matchedName": "용수촌",
+          "commentRank": 226,
+          "menus": [
+            "오징어볶음",
+            "볶음밥"
+          ],
+          "category": "백반/한정식",
+          "address": "전북특별자치도 익산시 무왕로1길 109",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "땡초화끈이",
+          "matchedName": "땡초화끈이",
+          "commentRank": 178,
+          "menus": [
+            "국물닭발",
+            "순살후라이드"
+          ],
+          "category": "치킨",
+          "address": "전북특별자치도 익산시 하나로11길 36-5",
+          "status": "mapped"
+        },
+        {
+          "name": "부광족발",
+          "matchedName": "부광족발 익산본점",
+          "commentRank": null,
+          "menus": [
+            "양념족발구이",
+            "뼈다귀탕"
+          ],
+          "category": "족발,보쌈",
+          "address": "전북특별자치도 익산시 인북로 251-9 상가",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1479,
+      "collectedComments": 984,
+      "commentPlacesCount": 22,
+      "commentMentionsTotal": 246
+    },
+    {
+      "ep": 112,
+      "epLabel": "EP.112",
+      "videoId": "yCQxgkJXI5E",
+      "title": "또간집 5년만에 처음 나온 ‘이 음식’. 떡볶이 성지라는 신당에서 찾았습니다. | 또간집 EP.112",
+      "publishedAt": "2026-11-06",
+      "ttRegion": "신당",
+      "ttGroup": "서울",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "목포회관곱창",
+          "matchedName": "목포회관 곱창",
+          "commentRank": null,
+          "menus": [
+            "야채곱창"
+          ],
+          "category": "곱창,막창,양",
+          "address": "서울특별시 중구 마장로9길 36",
+          "status": "mapped"
+        },
+        {
+          "name": "원조홍두깨칼국수",
+          "matchedName": "원조홍두깨칼국수",
+          "commentRank": null,
+          "menus": [
+            "칼제비",
+            "겉절이 김치"
+          ],
+          "category": "칼국수,만두",
+          "address": "서울특별시 중구 퇴계로 421 1층",
+          "status": "mapped"
+        },
+        {
+          "name": "하오카오스탠",
+          "matchedName": "하오카오스탠",
+          "commentRank": 643,
+          "menus": [
+            "숯불 훠궈",
+            "홍탕·버섯탕"
+          ],
+          "category": "중국집",
+          "address": "서울특별시 중구 퇴계로80길 26",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1019,
+      "collectedComments": 708,
+      "commentPlacesCount": 11,
+      "commentMentionsTotal": 53
+    },
+    {
+      "ep": 113,
+      "epLabel": "EP.113",
+      "videoId": "ULJd7lD2Oss",
+      "title": "또간집 댓글에 언급된 식당은 정말 맛있을까? 풍자가 직접 먹어보려고 군산 또 왔습니다. | 또간집 EP.113",
+      "publishedAt": "2026-11-20",
+      "ttRegion": "군산",
+      "ttGroup": "전라·광주",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 키친후가",
+      "resultNote": "군산 댓글 검증 편(댓글 추천 5위, 17표) 최종 1등 또갈집(댓글간집) 선정. 수제 새우폭탄버거와 감자튀김 시식.",
+      "specialTags": [
+        "또방문",
+        "댓글검증"
+      ],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [
+        "새우폭탄버거",
+        "감자튀김"
+      ],
+      "winners": [
+        {
+          "name": "키친후가",
+          "matchedName": "키친후가",
+          "commentRank": 39,
+          "menus": [
+            "새우폭탄버거",
+            "감자튀김"
+          ],
+          "category": "경양식",
+          "address": "전북특별자치도 군산시 양안로 32",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "또또생곱창",
+          "matchedName": "또또생곱창",
+          "commentRank": 79,
+          "menus": [
+            "갈비곱창",
+            "볶음밥"
+          ],
+          "category": "곱창 전골/구이",
+          "address": "전북특별자치도 군산시 하나운안2길 15-4",
+          "status": "mapped"
+        },
+        {
+          "name": "얼큰한뼈해장국",
+          "matchedName": "시골집얼큰한뼈해장국",
+          "commentRank": 784,
+          "menus": [
+            "뼈해장국"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "전북특별자치도 군산시 지곡로 10",
+          "status": "mapped"
+        },
+        {
+          "name": "토실배기",
+          "matchedName": "토실배기",
+          "commentRank": 93,
+          "menus": [
+            "돼지불고기 백반"
+          ],
+          "category": "돼지고기 구이/찜",
+          "address": "전북특별자치도 군산시 상지곡안4길 7-1",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1556,
+      "collectedComments": 1060,
+      "commentPlacesCount": 48,
+      "commentMentionsTotal": 297
+    },
+    {
+      "ep": 114,
+      "epLabel": "EP.114",
+      "videoId": "UNAu-mPGVIU",
+      "title": "🔥풍자 홈타운 영종도 상륙🔥 풍자가 숨겨왔던 또간집 털림..? | 또간집 EP.114",
+      "publishedAt": "2026-12-04",
+      "ttRegion": "영종도",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "hold",
+      "resultLabel": "⏸ 1등 보류",
+      "resultNote": "영종도 1탄 한정 보류 (→ EP.115 연장전으로 이어짐)",
+      "specialTags": [],
+      "guest": null,
+      "namuCuisine": null,
+      "namuMenus": [],
+      "winners": [],
+      "featured": [
+        {
+          "name": "영종도조개92",
+          "matchedName": "영종도조개92 구읍뱃터본점",
+          "commentRank": null,
+          "menus": [
+            "멍게비빔밥",
+            "치즈가리비"
+          ],
+          "category": "조개요리",
+          "address": "인천광역시 영종구 은하수로 3 2층 영종도조개92",
+          "status": "mapped"
+        },
+        {
+          "name": "품장",
+          "matchedName": "품장 을왕리점",
+          "commentRank": null,
+          "menus": [
+            "민물장어 소금구이",
+            "장어탕"
+          ],
+          "category": "장어,먹장어요리",
+          "address": "인천광역시 영종구 용유서로 402-11 1동 1층, 2층, 3층",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 1321,
+      "collectedComments": 698,
+      "commentPlacesCount": 12,
+      "commentMentionsTotal": 83
+    },
+    {
+      "ep": 115,
+      "epLabel": "EP.115",
+      "videoId": "dRCJikQSF2g",
+      "title": "또간집 사상 최초 💥연장전💥 풍자 자존심 걸고 영종도 끝까지 갑니다. | 또간집 EP.115",
+      "publishedAt": "2026-12-18",
+      "ttRegion": "영종도",
+      "ttGroup": "경기·인천",
+      "overseas": false,
+      "result": "winner",
+      "resultLabel": "🏆 고가생막창",
+      "resultNote": "또간집 사상 최초 연장전 영종도 편 최종 1등 선정",
+      "specialTags": [
+        "연장전",
+        "또방문"
+      ],
+      "guest": null,
+      "namuCuisine": "한식",
+      "namuMenus": [
+        "돼지생막창",
+        "전어구이"
+      ],
+      "winners": [
+        {
+          "name": "고가생막창",
+          "matchedName": "고가생막창 본점",
+          "commentRank": null,
+          "menus": [
+            "돼지생막창",
+            "전어구이"
+          ],
+          "category": "곱창,막창,양",
+          "address": "인천광역시 영종구 하늘별빛로65번길 13 1층 105,106,107호",
+          "status": "mapped"
+        }
+      ],
+      "featured": [
+        {
+          "name": "노란콩",
+          "matchedName": "노란콩",
+          "commentRank": null,
+          "menus": [
+            "빨간 순두부",
+            "두부김치",
+            "돌솥밥"
+          ],
+          "category": "백반/한정식",
+          "address": "인천광역시 영종구 흰바위로92번길 5-3",
+          "status": "mapped"
+        },
+        {
+          "name": "오사또해장국",
+          "matchedName": "오사또해장국",
+          "commentRank": null,
+          "menus": [
+            "양평해장국"
+          ],
+          "category": "국/탕/찌개류",
+          "address": "인천광역시 영종구 하늘별빛로65번길 7-9 스카이타워 2층",
+          "status": "mapped"
+        },
+        {
+          "name": "내고향 돼지불백",
+          "matchedName": "내고향 돼지불백 전문점",
+          "commentRank": null,
+          "menus": [
+            "간장 돼지불백",
+            "김치찌개"
+          ],
+          "category": "백반/한정식",
+          "address": "인천광역시 영종구 운중로14번길 15 금영빌딩 101호",
+          "status": "mapped"
+        }
+      ],
+      "commentCountTotal": 114,
+      "collectedComments": 88,
+      "commentPlacesCount": 4,
+      "commentMentionsTotal": 6
+    }
+  ]
+}

@@ -10,8 +10,13 @@
 - `map.html` — 오프라인·로컬(`file://`)용 단일 파일 지도 (`python3 build_map.py map.html --inline`)
 - `map_template.html` — 지도 UI 템플릿
 - `build_map.py` — 데이터·경계·라이브러리를 주입해 `index.html` / `map.html` 생성
-- `data/show_places.json` — 또간집 정규 회차(`EP.0`~`EP.114`) 본편 출연/1등집 분리 데이터
-- `data/comment_places.json` — 유튜브 댓글 40,522개에서 추출·검증한 구독자 추천 맛집(2,095곳) 분리 데이터
+- `classify_regions.py` — 또간집 회차 기준 동네·도시 권역(`ttRegion`, `ttGroup`, `regions`) 재분류 및 지역별 댓글 언급 통계 산출
+- `collect_episode_comments.py` — `Agent-Reach` (`yt-dlp`) 기반 전 회차(`EP.0`~`EP.115`, 116편) 영상별 유튜브 댓글 재수집
+- `attribute_comments.py` — 회차 마스터 구축, 나무위키 메타 결합, 댓글 추천 맛집(`byEpisode`) 회차별 귀속
+- `data/episodes_master.json` — `EP.0`~`EP.115` 116개 전 회차 마스터(결과 `winner`/`hold`/`withdrawn`, 나무위키 사유, 특수편 태그, 댓글 귀속 통계)
+- `data/namu_metadata.json` — 나무위키 또간집 공식 선정 룰(8개) 및 회차별 비고·게스트·특수편 메타데이터
+- `data/show_places.json` — 또간집 전 회차(`EP.0`~`EP.115`) 본편 출연/1등집 분리 데이터
+- `data/comment_places.json` — 전 회차 유튜브 댓글에서 추출·검증·회차별 귀속(`byEpisode`)한 구독자 추천 맛집(2,095곳) 분리 데이터
 - `collect_episodes.py`, `collect_comments.py` — YouTube Data API 댓글 수집
 - `filter_comments.py`, `sample_filter.py` — 추천 패턴 필터
 - `extract_gemini.py` — Gemini로 맛집 이름/지역/메뉴 추출

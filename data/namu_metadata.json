@@ -1,0 +1,1368 @@
+{
+  "sourceUrl": "https://namu.wiki/w/%EB%98%90%EA%B0%84%EC%A7%91",
+  "rules": [
+    "촬영 당일 시민 즉석 인터뷰로 추천받고 방문한다.",
+    "방문한 지역 주민에게 추천받는다.",
+    "내가 2번 이상 방문한 지역 內 나만의 맛집으로 추천 가능하다.",
+    "프랜차이즈 음식점 불가, 단, 지역 내에서 5개 미만으로 운영하는 체인점은 가능하다.",
+    "가족 관계 및 지인이 운영하는 음식점 불가하다.",
+    "당일 예약 없이 방문 후 사장님이 촬영을 허가한 음식점만 촬영.",
+    "서비스는 받지 않는다.",
+    "최종 맛집에 선정된 음식점엔 풍자 포스터를 증정한다."
+  ],
+  "specialVideos": [
+    {
+      "videoId": "wWgCctKv9E8",
+      "title": "긴급편성) 풍자 실물 논란 해명합니다. | 또간집",
+      "publishedAt": "2023-07-07",
+      "kind": "긴급편성"
+    },
+    {
+      "videoId": "nCmMgxsYRQY",
+      "title": "(속보) 풍자, 또간집 사칭범 공개수배합니다. | 또간집",
+      "publishedAt": "2023-09-28",
+      "kind": "긴급편성"
+    },
+    {
+      "videoId": "lbHfh7AyrVY",
+      "title": "긴급편성) 또간집 안양 뒷광고 논란 해명합니다. | 또간집",
+      "publishedAt": "2025-05-08",
+      "kind": "긴급편성"
+    }
+  ],
+  "episodes": {
+    "0": {
+      "ep": 0,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "프롤로그"
+      ],
+      "guest": null
+    },
+    "1": {
+      "ep": 1,
+      "namuWinner": "뉴오더클럽",
+      "namuMenus": [
+        "포테이토/루꼴라 반반 피자"
+      ],
+      "namuCuisine": "양식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "2": {
+      "ep": 2,
+      "namuWinner": "라도집",
+      "namuMenus": [
+        "닭도리탕 백반",
+        "구운 김",
+        "제육볶음",
+        "골뱅이무침"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "3": {
+      "ep": 3,
+      "namuWinner": "3시 50분 순대",
+      "namuMenus": [
+        "길거리 순대. 가게가 아닌 일반 노점 순대다"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "4": {
+      "ep": 4,
+      "namuWinner": "성수부두",
+      "namuMenus": [
+        "조개찜",
+        "칼국수"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "5": {
+      "ep": 5,
+      "namuWinner": "유야케도쿄",
+      "namuMenus": [
+        "치즈돈까스"
+      ],
+      "namuCuisine": "일식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "6": {
+      "ep": 6,
+      "namuWinner": "오복순대국",
+      "namuMenus": [
+        "순댓국 정식"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "7": {
+      "ep": 7,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "전체적으로 퀄리티가 높아 한 곳만 고르기 어려워 재방문 후 결정 보류 (최초 보류)",
+      "specialTags": [],
+      "guest": null
+    },
+    "8": {
+      "ep": 8,
+      "namuWinner": "왕거미식당",
+      "namuMenus": [
+        "뭉티기",
+        "오드레기"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "9": {
+      "ep": 9,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "최종 또갈집 기준에 맞는 곳을 고르지 못해 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "10": {
+      "ep": 10,
+      "namuWinner": "떡도리탕",
+      "namuMenus": [
+        "떡도리탕"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "11": {
+      "ep": 11,
+      "namuWinner": "토리카미",
+      "namuMenus": [
+        "닭 모듬구이"
+      ],
+      "namuCuisine": "일식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "12": {
+      "ep": 12,
+      "namuWinner": "자코비버거",
+      "namuMenus": [
+        "내장 파괴 버거"
+      ],
+      "namuCuisine": "양식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "13": {
+      "ep": 13,
+      "namuWinner": "카미야",
+      "namuMenus": [
+        "오코노미소스동"
+      ],
+      "namuCuisine": "일식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "14": {
+      "ep": 14,
+      "namuWinner": "섬집",
+      "namuMenus": [
+        "밑반찬",
+        "육전",
+        "김치찜"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "15": {
+      "ep": 15,
+      "namuWinner": "정철 황소곱창",
+      "namuMenus": [
+        "곱창구이",
+        "얼큰라면",
+        "알곱창구이"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "16": {
+      "ep": 16,
+      "namuWinner": "더빛남",
+      "namuMenus": [
+        "차돌+양지+도가니 쌀국수"
+      ],
+      "namuCuisine": "기타",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "17": {
+      "ep": 17,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "압구정 전반적인 가성비 측면을 고려해 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": "김호영"
+    },
+    "18": {
+      "ep": 18,
+      "namuWinner": "선경 준치횟집",
+      "namuMenus": [
+        "준치 회무침",
+        "붕장어 양념구이"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "19": {
+      "ep": 19,
+      "namuWinner": "25시 참숯구이",
+      "namuMenus": [
+        "오돌뼈 구이",
+        "된장 삼겹살",
+        "잔치국수"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "20": {
+      "ep": 20,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "지난 망원동(EP.7)에 이어 재방문했으나 확신 있는 한 곳을 고르지 못해 재보류",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "21": {
+      "ep": 21,
+      "namuWinner": "와타요업",
+      "namuMenus": [
+        "텐동"
+      ],
+      "namuCuisine": "일식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "22": {
+      "ep": 22,
+      "namuWinner": "남동어시장",
+      "namuMenus": [
+        "미역국밥+석박지",
+        "모듬숙성회"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "23": {
+      "ep": 23,
+      "namuWinner": "송정희어머니 손두부",
+      "namuMenus": [
+        "해물순두부",
+        "순두부",
+        "비지장"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "24": {
+      "ep": 24,
+      "namuWinner": "광평 평양냉면",
+      "namuMenus": [
+        "정우성 코스"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": "박성웅"
+    },
+    "25": {
+      "ep": 25,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "자주 가던 단골 식당이 있었으나 시청자 추천 기준상 아쉬워 최종 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "26": {
+      "ep": 26,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "1주년 특집 · ‘또갈집’이라는 확신이 부족해 2주 연속 최종 보류",
+      "specialTags": [
+        "1주년"
+      ],
+      "guest": null
+    },
+    "27": {
+      "ep": 27,
+      "namuWinner": "신해바라기",
+      "namuMenus": [
+        "순두부찌개"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "28": {
+      "ep": 28,
+      "namuWinner": "희신이네",
+      "namuMenus": [
+        "닭고기냉밀면",
+        "닭깐풍기"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "29": {
+      "ep": 29,
+      "namuWinner": "마카오레스토랑",
+      "namuMenus": [
+        "소고기볶음면",
+        "똥랭차",
+        "돼지고기 스테이크 빵"
+      ],
+      "namuCuisine": "양식",
+      "namuResultNote": "",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null
+    },
+    "30": {
+      "ep": 30,
+      "namuWinner": "가양칼국수",
+      "namuMenus": [
+        "가양칼국수버섯매운탕"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "31": {
+      "ep": 31,
+      "namuWinner": "이유식당",
+      "namuMenus": [
+        "오늘의 메뉴"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "32": {
+      "ep": 32,
+      "namuWinner": "길거리야",
+      "namuMenus": [
+        "바게트 버거"
+      ],
+      "namuCuisine": "양식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "33": {
+      "ep": 33,
+      "namuWinner": "빼돌린뒷고기",
+      "namuMenus": [
+        "뒷고기 모듬",
+        "참소주",
+        "물냉면"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "34": {
+      "ep": 34,
+      "namuWinner": "세정",
+      "namuMenus": [
+        "한치모밀쟁반"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "35": {
+      "ep": 35,
+      "namuWinner": "대흥양다리바베큐",
+      "namuMenus": [
+        "양다리",
+        "꿔바로우",
+        "온면"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "36": {
+      "ep": 36,
+      "namuWinner": "산사랑",
+      "namuMenus": [
+        "한정식"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "37": {
+      "ep": 37,
+      "namuWinner": "담택",
+      "namuMenus": [
+        "라멘집"
+      ],
+      "namuCuisine": "일식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "38": {
+      "ep": 38,
+      "namuWinner": "백금식당",
+      "namuMenus": [
+        "백반",
+        "서대회무침"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "39": {
+      "ep": 39,
+      "namuWinner": "소라편의점식당",
+      "namuMenus": [
+        "두루치기"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "40": {
+      "ep": 40,
+      "namuWinner": "무한자금성",
+      "namuMenus": [
+        "중식뷔페"
+      ],
+      "namuCuisine": "중식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "41": {
+      "ep": 41,
+      "namuWinner": "란쿤나이타래덩",
+      "namuMenus": [
+        "게살",
+        "우니",
+        "푸팟퐁커리",
+        "꽃게알찜",
+        "가리비찜",
+        "생굴",
+        "모닝글로리",
+        "삶은 게 다리",
+        "치즈랍스터"
+      ],
+      "namuCuisine": "기타",
+      "namuResultNote": "",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null
+    },
+    "42": {
+      "ep": 42,
+      "namuWinner": "히아 폰 끄라피오 탓",
+      "namuMenus": [
+        "랭쎕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null
+    },
+    "43": {
+      "ep": 43,
+      "namuWinner": "대련집",
+      "namuMenus": [
+        "시골칼국수",
+        "생배추보쌈"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "44": {
+      "ep": 44,
+      "namuWinner": "인천식당",
+      "namuMenus": [
+        "두루치기 2인"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "45": {
+      "ep": 45,
+      "namuWinner": "함경면옥",
+      "namuMenus": [
+        "냉면",
+        "만두",
+        "온육수"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "46": {
+      "ep": 46,
+      "namuWinner": "한양양곱창",
+      "namuMenus": [
+        "한 판 모둠",
+        "염통 추가"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "47": {
+      "ep": 47,
+      "namuWinner": "이씨식당",
+      "namuMenus": [
+        "쭈꾸미 2인세트"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "48": {
+      "ep": 48,
+      "namuWinner": "돈까스갤러리",
+      "namuMenus": [
+        "모둠까스"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "49": {
+      "ep": 49,
+      "namuWinner": "란주칼면",
+      "namuMenus": [
+        "해물볶음 도삭면",
+        "꿔바로우"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "50": {
+      "ep": 50,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "대구 또방문 특집 · 재방문인 만큼 더욱 신중한 기준으로 1등 선정 보류",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "51": {
+      "ep": 51,
+      "namuWinner": "밀양집",
+      "namuMenus": [
+        "돼지국밥 기본"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": null
+    },
+    "52": {
+      "ep": 52,
+      "namuWinner": "버섯집",
+      "namuMenus": [
+        "들깨버섯탕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "53": {
+      "ep": 53,
+      "namuWinner": "봉용불고기",
+      "namuMenus": [
+        "돼지고기 2인분"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "54": {
+      "ep": 54,
+      "namuWinner": "학곡리막국수닭갈비",
+      "namuMenus": [
+        "닭갈비",
+        "닭내장"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": "빠니보틀(음성)"
+    },
+    "55": {
+      "ep": 55,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "세 곳 모두 맛있었으나 또갈집 포스터 기준에 다소 못 미쳐 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "56": {
+      "ep": 56,
+      "namuWinner": "상운메밀촌",
+      "namuMenus": [
+        "메밀육개장칼국수"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "57": {
+      "ep": 57,
+      "namuWinner": "장안회집",
+      "namuMenus": [
+        "물가자미물회",
+        "우럭미역국"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "58": {
+      "ep": 58,
+      "namuWinner": "돌판하나",
+      "namuMenus": [
+        "흑돼지 김치찌개"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "59": {
+      "ep": 59,
+      "namuWinner": "논고을",
+      "namuMenus": [
+        "갈빗살 4인분"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "60": {
+      "ep": 60,
+      "namuWinner": "충남집순대",
+      "namuMenus": [
+        "순대 접시",
+        "순대 국밥"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "61": {
+      "ep": 61,
+      "namuWinner": "하레하레",
+      "namuMenus": [
+        "모둠타르트",
+        "카스테라",
+        "양파빵"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "간판또간집"
+      ],
+      "guest": null
+    },
+    "62": {
+      "ep": 62,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 모두 맛있었으나 또갈집 1등 선정 기준에 조금 아쉬워 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "63": {
+      "ep": 63,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "은평구(EP.62)에 이어 2연속 보류 (전라도 맛집 기대치 대비 아쉬움)",
+      "specialTags": [],
+      "guest": null
+    },
+    "64": {
+      "ep": 64,
+      "namuWinner": "또순이네집",
+      "namuMenus": [
+        "양념불고기 4인분"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "65": {
+      "ep": 65,
+      "namuWinner": "면마루",
+      "namuMenus": [
+        "삼겹살 3인분"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "66": {
+      "ep": 66,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "원래 1등 선정 후 포스터를 전달했으나 업주 부담감으로 사양·최초 반납 (비공개)",
+      "specialTags": [],
+      "guest": null
+    },
+    "67": {
+      "ep": 67,
+      "namuWinner": "대명관",
+      "namuMenus": [
+        "꼬리곰탕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "68": {
+      "ep": 68,
+      "namuWinner": "되뫼골부대찌개",
+      "namuMenus": [
+        "부대전골"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "69": {
+      "ep": 69,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "70": {
+      "ep": 70,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "71": {
+      "ep": 71,
+      "namuWinner": "농가의하루",
+      "namuMenus": [
+        "하와이안 피자",
+        "닭갈비 볶음밥"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "72": {
+      "ep": 72,
+      "namuWinner": "부산이화양곱창",
+      "namuMenus": [
+        "소금구이",
+        "곱창전골"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "73": {
+      "ep": 73,
+      "namuWinner": "아구훈감",
+      "namuMenus": [
+        "아구불고기"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "74": {
+      "ep": 74,
+      "namuWinner": "목포수산",
+      "namuMenus": [
+        "우럭회",
+        "오징어부추전"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "75": {
+      "ep": 75,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "추천인의 가족 식당 홍보 조작 논란으로 1등 선정 취소 및 편집 (EP.79 안양 재촬영)",
+      "specialTags": [],
+      "guest": null
+    },
+    "76": {
+      "ep": 76,
+      "namuWinner": "성원농장",
+      "namuMenus": [
+        "삼겹살"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "77": {
+      "ep": 77,
+      "namuWinner": "아지쿠라야",
+      "namuMenus": [
+        "오코노미야끼"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null
+    },
+    "78": {
+      "ep": 78,
+      "namuWinner": "멘야유코",
+      "namuMenus": [
+        "하치쿠 라멘"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "해외"
+      ],
+      "guest": null
+    },
+    "79": {
+      "ep": 79,
+      "namuWinner": "동해오징어보쌈",
+      "namuMenus": [
+        "오징어보쌈"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "80": {
+      "ep": 80,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "81": {
+      "ep": 81,
+      "namuWinner": "푸차이로오",
+      "namuMenus": [
+        "팟타이"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "82": {
+      "ep": 82,
+      "namuWinner": "신간짬뽕",
+      "namuMenus": [
+        "간짬뽕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "83": {
+      "ep": 83,
+      "namuWinner": "풀뿌리흑두부",
+      "namuMenus": [
+        "보쌈"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "84": {
+      "ep": 84,
+      "namuWinner": "명문제과",
+      "namuMenus": [
+        "꿀아몬드빵",
+        "생크림소보로빵",
+        "수제햄빵"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "85": {
+      "ep": 85,
+      "namuWinner": "호성식당",
+      "namuMenus": [
+        "꽃게탕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "86": {
+      "ep": 86,
+      "namuWinner": "막내회집",
+      "namuMenus": [
+        "회정식"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "87": {
+      "ep": 87,
+      "namuWinner": "사직로서울",
+      "namuMenus": [
+        "참나무소갈비"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "88": {
+      "ep": 88,
+      "namuWinner": "오리촌",
+      "namuMenus": [
+        "오리 숯불꼬치구이"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "89": {
+      "ep": 89,
+      "namuWinner": "뚱이네포차",
+      "namuMenus": [
+        "굴보쌈",
+        "고추장찌개"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "90": {
+      "ep": 90,
+      "namuWinner": "미락식당",
+      "namuMenus": [
+        "돼지두루치기"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "91": {
+      "ep": 91,
+      "namuWinner": "정각",
+      "namuMenus": [
+        "돈치살",
+        "소갈비된장찌개"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "92": {
+      "ep": 92,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "93": {
+      "ep": 93,
+      "namuWinner": "진수식당",
+      "namuMenus": [
+        "백반"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "94": {
+      "ep": 94,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "95": {
+      "ep": 95,
+      "namuWinner": "동송칡냉면",
+      "namuMenus": [
+        "얼큰수제비 만두전골"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "96": {
+      "ep": 96,
+      "namuWinner": "원조이모네연탄불곱창",
+      "namuMenus": [
+        "소금구이"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "97": {
+      "ep": 97,
+      "namuWinner": "예돈돈까스",
+      "namuMenus": [
+        "돈까스"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문"
+      ],
+      "guest": null
+    },
+    "98": {
+      "ep": 98,
+      "namuWinner": "부엌",
+      "namuMenus": [
+        "스파이시 크림파스타",
+        "우대갈비스튜",
+        "감바스"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "99": {
+      "ep": 99,
+      "namuWinner": "갓포이찌",
+      "namuMenus": [
+        "모둠사시미",
+        "스지오뎅나베"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "100": {
+      "ep": 100,
+      "namuWinner": "천성삼거리장어구이",
+      "namuMenus": [
+        "장어탕"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "100회 특집"
+      ],
+      "guest": null
+    },
+    "101": {
+      "ep": 101,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "102": {
+      "ep": 102,
+      "namuWinner": "북경탕수육",
+      "namuMenus": [
+        "김치치즈탕수육"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "103": {
+      "ep": 103,
+      "namuWinner": "다락가든",
+      "namuMenus": [
+        "청국장정식"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "104": {
+      "ep": 104,
+      "namuWinner": "경림수산",
+      "namuMenus": [
+        "조개구이",
+        "가리비회"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "105": {
+      "ep": 105,
+      "namuWinner": "박가네",
+      "namuMenus": [
+        "단종의 밥상"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "106": {
+      "ep": 106,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "107": {
+      "ep": 107,
+      "namuWinner": "주문진 막국수",
+      "namuMenus": [
+        "물막국수",
+        "수육"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "야구장 특집"
+      ],
+      "guest": "최준석"
+    },
+    "108": {
+      "ep": 108,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "109": {
+      "ep": 109,
+      "namuWinner": "밀향기",
+      "namuMenus": [
+        "김치만둣국"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "110": {
+      "ep": 110,
+      "namuWinner": "아들딸사랑한다",
+      "namuMenus": [
+        "김치매운갈비찜"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "111": {
+      "ep": 111,
+      "namuWinner": "용수촌",
+      "namuMenus": [
+        "오징어볶음"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [],
+      "guest": null
+    },
+    "112": {
+      "ep": 112,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "방문 식당 중 최종 또갈집 선정 보류",
+      "specialTags": [],
+      "guest": null
+    },
+    "113": {
+      "ep": 113,
+      "namuWinner": "키친후가",
+      "namuMenus": [
+        "새우폭탄버거",
+        "감자튀김"
+      ],
+      "namuCuisine": null,
+      "namuResultNote": "",
+      "specialTags": [
+        "또방문",
+        "댓글검증"
+      ],
+      "guest": null
+    },
+    "114": {
+      "ep": 114,
+      "namuWinner": null,
+      "namuMenus": [],
+      "namuCuisine": null,
+      "namuResultNote": "영종도 1탄 한정 보류 (→ EP.115 연장전으로 이어짐)",
+      "specialTags": [],
+      "guest": null
+    },
+    "115": {
+      "ep": 115,
+      "namuWinner": "고가생막창",
+      "namuMenus": [
+        "돼지생막창",
+        "전어구이"
+      ],
+      "namuCuisine": "한식",
+      "namuResultNote": "또간집 사상 최초 영종도 연장전 편 최종 1등 선정",
+      "specialTags": [
+        "연장전",
+        "또방문"
+      ],
+      "guest": null
+    }
+  }
+}

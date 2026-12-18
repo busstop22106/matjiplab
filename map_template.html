@@ -216,12 +216,63 @@ html[data-theme="dark"] .src-btn[data-src="all"].on{background:#F1F5F9;border-co
 .active-banner.show{display:flex}
 .active-banner button{margin-left:auto;font-weight:800;color:inherit}
 .region-eps{margin:2px 6px 10px;padding:10px 12px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.region-eps-head{font-size:12px;font-weight:800;color:var(--ink);margin-bottom:7px}
+.region-eps-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.region-eps-sub{font-size:11px;font-weight:600;color:var(--muted)}
 .region-eps-list{display:flex;flex-wrap:wrap;gap:6px}
+.rep-wrap{display:inline-flex;align-items:stretch;max-width:100%}
 .rep-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;
-  background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--body);transition:border-color .14s}
+  background:var(--surface);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--body);transition:all .14s;min-width:0}
+.rep-wrap .rep-chip{border-top-right-radius:0;border-bottom-right-radius:0;border-right:none}
 .rep-chip:hover{border-color:var(--accent);color:var(--accent-deep)}
-.rep-chip b{color:var(--ink);font-weight:800}
+.rep-chip b{color:var(--ink);font-weight:800;flex:none}
+.rep-chip.hold{border-color:#FCD34D;background:#FFFBEB}
+.rep-chip.withdrawn{border-color:#FCA5A5;background:#FEF2F2}
+html[data-theme="dark"] .rep-chip.hold{border-color:#92400E;background:#291F0B}
+html[data-theme="dark"] .rep-chip.withdrawn{border-color:#7F1D1D;background:#2A1215}
+.rep-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rep-chip.on b{color:#fff}
+.rep-tag{font-size:10px;font-weight:800;padding:1px 5px;border-radius:6px;background:var(--accent-soft);color:var(--accent-deep);flex:none}
+.rep-chip.on .rep-tag{background:rgba(255,255,255,.22);color:#fff}
+.rep-yt{display:inline-flex;align-items:center;justify-content:center;padding:0 8px;border:1px solid var(--line);
+  border-top-right-radius:999px;border-bottom-right-radius:999px;background:var(--surface);color:#DC2626;
+  font-size:10.5px;font-weight:800;transition:background .14s,border-color .14s}
+.rep-yt:hover{background:#FEF2F2;border-color:#DC2626}
+html[data-theme="dark"] .rep-yt:hover{background:#3B1214}
+.region-ep-note{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:12px;line-height:1.5;color:var(--body)}
+.region-ep-note.hold{background:#FFFBEB;border-color:#FDE68A;color:#92400E}
+.region-ep-note.withdrawn{background:#FEF2F2;border-color:#FECACA;color:#991B1B}
+html[data-theme="dark"] .region-ep-note.hold{background:#291F0B;border-color:#92400E;color:#FDE68A}
+html[data-theme="dark"] .region-ep-note.withdrawn{background:#2A1215;border-color:#7F1D1D;color:#FCA5A5}
+.region-ep-note .ren-head{font-weight:800;margin-bottom:2px}
+.region-ep-note .ren-body{opacity:.95}
+.region-picker{flex:none;margin:10px 20px 2px;background:var(--bg);border:1px solid var(--line);
+  border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.rp-head{display:flex;align-items:center;gap:6px}
+.rp-search{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.rp-search:focus-within{border-color:var(--accent)}
+.rp-search svg{flex:none;color:var(--faint)}
+.rp-search input{flex:1;min-width:0;border:none;outline:none;background:none;font:inherit;font-size:13px;color:var(--ink)}
+.rp-search input::placeholder{color:var(--faint)}
+.rp-reset{flex:none;padding:6px 9px;border-radius:9px;font-size:11.5px;font-weight:700;color:var(--accent-deep);background:var(--accent-soft);white-space:nowrap}
+.rp-tabs{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rp-tabs::-webkit-scrollbar{display:none}
+.rp-tab{flex:none;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  font-size:11.5px;font-weight:700;color:var(--body);white-space:nowrap;transition:all .14s}
+.rp-tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+html[data-theme="dark"] .rp-tab.on{background:#F1F5F9;border-color:#F1F5F9;color:#0F172A}
+.rp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:220px;overflow-y:auto;padding-right:2px}
+.rp-item{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:11px;
+  border:1px solid var(--line);background:var(--surface);text-align:left;transition:border-color .14s,background .14s;min-width:0}
+.rp-item:hover{border-color:var(--accent)}
+.rp-item.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.rp-name{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-item.on .rp-name{color:#fff}
+.rp-meta{flex:none;display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--muted)}
+.rp-item.on .rp-meta{color:rgba(255,255,255,.88)}
+.rp-ep{padding:1px 5px;border-radius:999px;background:var(--bg);color:var(--accent-deep);font-weight:800;font-size:10px}
+.rp-item.on .rp-ep{background:rgba(255,255,255,.22);color:#fff}
+.rp-empty{grid-column:1 / -1;padding:18px 8px;text-align:center;font-size:12.5px;color:var(--muted)}
 .chips{flex:none;display:flex;gap:6px;overflow-x:auto;padding:12px 20px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);
@@ -330,6 +381,11 @@ html[data-theme="dark"] .d-show-card.show{background:#0F241F;border-color:#14594
   background:var(--bg);border:1px solid var(--line-soft);border-radius:14px}
 .quote::before{content:"“";color:var(--accent);font-weight:800;margin-right:1px}
 .quote::after{content:"”";color:var(--accent);font-weight:800}
+.d-ep-chips{display:flex;flex-wrap:wrap;gap:6px}
+.d-ep-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:10px;background:var(--bg);
+  border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--body);transition:border-color .14s,color .14s}
+.d-ep-chip:hover{border-color:var(--accent);color:var(--accent-deep)}
+.d-ep-chip b{color:var(--ink);font-weight:800}
 .d-actions{display:flex;gap:8px;margin-top:22px;position:sticky;bottom:0;background:var(--surface);padding:10px 0 2px}
 .btn{flex:1;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:6px;
   font-size:15px;font-weight:700;text-decoration:none;transition:all .16s var(--ease)}
@@ -379,6 +435,10 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
 .info-body p{margin:0 0 12px}
 .info-body a{color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .info-body h2{font-size:20px;font-weight:800;color:var(--ink);margin:0 40px 14px 0;letter-spacing:-.03em}
+.info-rules{margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.info-rules h3{margin:0 0 8px;font-size:13.5px;font-weight:800;color:var(--ink)}
+.info-rules ol{margin:0;padding-left:18px;font-size:13px;line-height:1.65;color:var(--body)}
+.info-rules li{margin-bottom:3px}
 
 /* ---------- 데스크톱: 사이드 패널 + 지도 ---------- */
 @media(min-width:1024px){
@@ -421,6 +481,8 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   .seg button{min-height:34px;padding:5px 8px;font-size:12px}
   .list-head{padding:12px calc(16px + env(safe-area-inset-left)) 6px}
   .active-banner{margin-left:calc(16px + env(safe-area-inset-left));margin-right:calc(16px + env(safe-area-inset-right))}
+  .region-picker{margin-left:calc(16px + env(safe-area-inset-left));margin-right:calc(16px + env(safe-area-inset-right));padding:8px}
+  .rp-grid{max-height:190px}
   .map-legend{top:10px;right:10px;max-width:calc(100vw - 20px);padding:5px 9px;gap:6px;font-size:11px}
   .lg-pill{height:18px;font-size:10px;padding:0 4px}
   .basis-banner{margin-top:8px;padding:8px 10px;font-size:11.5px;line-height:1.45}
@@ -500,14 +562,23 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
         <button data-km="1">1km</button><button data-km="3" class="on">3km</button><button data-km="5">5km</button>
       </div>
       <button class="mode-btn" id="menuBtn" aria-expanded="false">🍜 메뉴로 찾기</button>
-      <button class="mode-btn" id="regionBtn" aria-expanded="false">🏆 지역 랭킹</button>
+      <button class="mode-btn" id="regionBtn" aria-expanded="false">🏆 지역 랭킹 ▾</button>
     </div>
     <nav class="chips" id="menuChips" aria-label="인기 메뉴" style="display:none"></nav>
-    <nav class="chips" id="regionChips" aria-label="지역 랭킹" style="display:none"></nav>
+    <div class="region-picker" id="regionPicker" aria-label="또간집 지역 랭킹 선택" style="display:none">
+      <div class="rp-head">
+        <label class="rp-search" aria-label="또간집 지역 검색">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+          <input id="regionSearch" type="search" placeholder="전주, 부산, 일산, 분당, 망원동..." autocomplete="off">
+        </label>
+        <button type="button" class="rp-reset" id="regionReset" hidden>전체 보기</button>
+      </div>
+      <div class="rp-tabs" id="rpTabs" role="tablist" aria-label="권역 선택"></div>
+      <div class="rp-grid" id="rpGrid" role="listbox" aria-label="또간집 지역 목록"></div>
+    </div>
     <div class="active-banner" id="activeBanner"><span id="activeBannerText"></span>
       <button id="activeClear" aria-label="필터 해제">✕ 해제</button></div>
-    <nav class="chips" id="sidoChips" aria-label="지역 필터">__SIDO_CHIPS__</nav>
-    <nav class="chips" id="catChips" aria-label="카테고리 필터" style="padding-top:6px">__CAT_CHIPS__</nav>
+    <nav class="chips" id="catChips" aria-label="카테고리 필터" style="padding-top:10px">__CAT_CHIPS__</nav>
     <div class="filter-row">
       <div class="seg" id="sortSeg" role="tablist" aria-label="정렬">
         <button data-sort="authors" class="on">추천순</button>
@@ -570,6 +641,9 @@ let POPULAR=__POPULAR__;
 let PLACES=[];
 let SHOW_META={episodesCovered:0,winners:0,featured:0,mapped:0};
 let SHOW_EPS=[];
+let SHOW_RULES=[];
+let TT_REGIONS=[];
+let TT_REGION_MAP=new Map();
 const placeByUid=new Map();
 const placeByCommentRank=new Map();
 const BUILT_NAVER_KEY=__NAVER_KEY__;
@@ -1039,7 +1113,7 @@ function createNaverMapEngine(el,initialView){
 }
 
 /* ---------- 상태 & 데이터 병합 ---------- */
-const state={source:'all',sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',nearbyKm:0,
+const state={source:'all',sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
   selected:null,userLoc:null,listLimit:PAGE};
 let dataLoaded=false;
 
@@ -1085,17 +1159,12 @@ function rebuildUIStats(){
   if($('cntShow'))$('cntShow').textContent=showCnt.toLocaleString();
   if($('cntComment'))$('cntComment').textContent=comCnt.toLocaleString();
 
-  const sidoMap=new Map(),catMap=new Map();
+  const catMap=new Map();
   for(const p of PLACES){
-    if(p.sido)sidoMap.set(p.sido,(sidoMap.get(p.sido)||0)+1);
     if(p.category)catMap.set(p.category,(catMap.get(p.category)||0)+1);
   }
-  const sidos=[...sidoMap.entries()].sort((a,b)=>b[1]-a[1]);
   const cats=[...catMap.entries()].filter(([,v])=>v>=20).sort((a,b)=>b[1]-a[1]).slice(0,12);
-  const curSido=state.region||'';
   const curCat=state.cat||'';
-  $('sidoChips').innerHTML=`<button class="chip${curSido===''?' on':''}" data-sido="">전국<span class="n">${PLACES.length}</span></button>`+
-    sidos.map(([k,v])=>`<button class="chip${curSido===k?' on':''}" data-sido="${esc(k)}">${esc(k)}<span class="n">${v}</span></button>`).join('');
   $('catChips').innerHTML=`<button class="chip${curCat===''?' on':''}" data-cat="">전체 메뉴</button>`+
     cats.map(([k,v])=>`<button class="chip${curCat===k?' on':''}" data-cat="${esc(k)}">${esc(k)}<span class="n">${v}</span></button>`).join('');
 }
@@ -1121,6 +1190,10 @@ function mergeDatasets(commentPayload,showPayload){
       aliases:cp.aliases||[],
       menus:cp.menus||[],
       quotes:cp.quotes||[],
+      ttRegion:cp.ttRegion||'',
+      ttGroup:cp.ttGroup||'',
+      byEpisode:Array.isArray(cp.byEpisode)?cp.byEpisode:[],
+      primaryEp:cp.primaryEp??null,
       hasComment:true,
       commentRank:cp.rank,
       showRole:null,
@@ -1180,6 +1253,7 @@ function mergeDatasets(commentPayload,showPayload){
       }
       target.latestEp=Math.max(target.latestEp,sp.ep);
       target.showRole=(target.showRole==='winner'||sp.role==='winner')?'winner':'featured';
+      if(!target.ttRegion&&sp.ttRegion){target.ttRegion=sp.ttRegion;target.ttGroup=sp.ttGroup||'';}
       for(const m of epInfo.menus){
         if(m&&!target.menus.includes(m)&&target.menus.length<6)target.menus.push(m);
       }
@@ -1192,6 +1266,8 @@ function mergeDatasets(commentPayload,showPayload){
         quotes:[],
         category:sp.category||'',
         sido:sp.sido||'',sigungu:sp.sigungu||'',dong:sp.dong||'',address:sp.address||'',
+        ttRegion:sp.ttRegion||'',ttGroup:sp.ttGroup||'',
+        byEpisode:[],primaryEp:null,
         lat:sp.lat,lon:sp.lon,
         rank:null,commentRank:null,hasComment:false,
         showRole:sp.role,showEps:[epInfo],latestEp:sp.ep
@@ -1201,6 +1277,10 @@ function mergeDatasets(commentPayload,showPayload){
     }
   }
   SHOW_EPS=[...epMap.values()].sort((a,b)=>a.ep-b.ep);
+  SHOW_RULES=Array.isArray(showPayload?.rules)?showPayload.rules:[];
+  TT_REGIONS=Array.isArray(showPayload?.regions)?showPayload.regions:[];
+  TT_REGION_MAP=new Map();
+  TT_REGIONS.forEach(r=>TT_REGION_MAP.set(r.name,r));
   PLACES=list;
   placeByUid.clear();
   placeByCommentRank.clear();
@@ -1237,19 +1317,31 @@ const dataReadyPromise=(async function loadDatasets(){
     mergeDatasets({meta:META,popular:POPULAR,places:[]},{meta:{},places:[]});
   }
 })();
-function matchRegion(p,nr){
-  if(!nr)return true;
+function matchRegion(p,regName){
+  if(!regName)return true;
+  if(p.ttRegion===regName||p.ttGroup===regName)return true;
+  const nr=norm(regName);
+  if(TT_REGION_MAP.has(regName))return p.ttRegion===regName;
   if(nr==='대구')return p.sido==='대구광역시';
   if(nr==='광주')return p.sido==='광주광역시'||(p.sido==='전남광주통합특별시'&&/^(동구|서구|남구|북구|광산구)$/.test(p.sigungu));
   return p._region.includes(nr);
 }
 function getRegionEpisodes(name){
+  const rec=TT_REGION_MAP.get(name);
+  if(rec&&Array.isArray(rec.episodes))return rec.episodes;
   const nr=norm(name);
   if(!nr)return[];
   return SHOW_EPS.filter(e=>norm(e.epRegion).includes(nr)||norm(e.epTitle).includes(nr));
 }
+function getEpStat(p,ep){
+  return (ep!==null&&p.byEpisode&&p.byEpisode.length)?(p.byEpisode.find(x=>x.ep===ep)||null):null;
+}
+function epRoleRank(p,ep){
+  const s=(p.showEps||[]).find(e=>e.ep===ep);
+  return s?(s.role==='winner'?2:1):0;
+}
 function filtered(){
-  const nm=norm(state.menu),nr=norm(state.region);
+  const nm=norm(state.menu);
   return PLACES.filter(p=>
     (state.source==='all'||
      (state.source==='winner'&&p.showRole==='winner')||
@@ -1258,7 +1350,8 @@ function filtered(){
     (!state.sido||p.sido===state.sido)&&
     (!state.cat||p.category===state.cat)&&
     (!nm||p._menus.some(m=>m.includes(nm)))&&
-    matchRegion(p,nr)&&
+    (!state.region||matchRegion(p,state.region)||(state.ep!==null&&!!getEpStat(p,state.ep)))&&
+    (state.ep===null||p.showEps.some(e=>e.ep===state.ep)||!!getEpStat(p,state.ep))&&
     (!state.nearbyKm||(state.userLoc&&
       distKm(state.userLoc,[p.lat,p.lon])<=state.nearbyKm))&&
     (state.min===0||p.authors>=state.min));
@@ -1270,7 +1363,10 @@ function updateBanner(){
   else if(state.menu)txt=`🍜 '${state.menu}' 메뉴 전국 랭킹`;
   else if(state.region){
     const eps=getRegionEpisodes(state.region);
-    txt=`🏆 ${state.region} 댓글 언급 랭킹`+(eps.length?` · 또간집 ${eps.length}편`:'');
+    const curEp=state.ep!==null?eps.find(e=>e.ep===state.ep):null;
+    txt=curEp
+      ?`🏆 ${state.region} · ${curEp.epLabel} 댓글 랭킹`
+      :`🏆 ${state.region} 댓글 언급 랭킹`+(eps.length?` · 또간집 ${eps.length}편`:'');
   }
   b.classList.toggle('show',!!txt);
   $('activeBannerText').textContent=txt;
@@ -1278,11 +1374,20 @@ function updateBanner(){
   $('nearSeg').classList.toggle('show',!!state.nearbyKm);
   $('menuBtn').classList.toggle('on',!!state.menu);
   $('regionBtn').classList.toggle('on',!!state.region);
+  $('regionBtn').textContent=state.region?`🏆 ${state.region} ▾`:'🏆 지역 랭킹 ▾';
+  if($('regionReset'))$('regionReset').hidden=!state.region;
   document.querySelectorAll('#menuChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.menu===state.menu));
-  document.querySelectorAll('#regionChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.region===state.region));
+  document.querySelectorAll('#rpGrid .rp-item').forEach(b=>b.classList.toggle('on',b.dataset.region===state.region));
 }
 function sorted(list){
   const roleRank=p=>p.showRole==='winner'?2:p.showRole==='featured'?1:0;
+  if(state.region&&state.ep!==null){
+    return [...list].sort((a,b)=>
+      (getEpStat(b,state.ep)?.mentions||0)-(getEpStat(a,state.ep)?.mentions||0)
+      ||(getEpStat(b,state.ep)?.authors||0)-(getEpStat(a,state.ep)?.authors||0)
+      ||epRoleRank(b,state.ep)-epRoleRank(a,state.ep)
+      ||(b.mentions||0)-(a.mentions||0));
+  }
   if(state.region){
     return [...list].sort((a,b)=>
       (b.mentions||0)-(a.mentions||0)||(b.authors||0)-(a.authors||0)||roleRank(b)-roleRank(a)||(b.latestEp??-1)-(a.latestEp??-1));
@@ -1320,38 +1425,63 @@ function refresh(){
 let listSig='';
 function renderList(list,baseCount,inViewCount){
   const el=$('list');
-  const sig=[state.source,baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.region,state.nearbyKm,
+  const sig=[state.source,baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.region,state.ep,state.nearbyKm,
     state.selected?state.selected.uid:0,
     list.slice(0,state.listLimit).map(p=>p.uid).join(',')].join('|');
   if(sig===listSig)return;listSig=sig;
+  const regionEps=state.region?getRegionEpisodes(state.region):[];
+  const activeEpObj=(state.region&&state.ep!==null)?(regionEps.find(e=>e.ep===state.ep)||null):null;
+  const activeEpLabel=activeEpObj?activeEpObj.epLabel:(state.ep!==null?'EP.'+state.ep:'');
   $('listCount').innerHTML=state.nearbyKm
     ?`내 주변 ${state.nearbyKm}km <b>${baseCount.toLocaleString()}</b>곳`
     :state.menu?`'${esc(state.menu)}' 맛집 <b>${baseCount.toLocaleString()}</b>곳`
+    :state.region&&activeEpObj?`${esc(state.region)} · ${esc(activeEpLabel)} <b>${baseCount.toLocaleString()}</b>곳`
     :state.region?`${esc(state.region)} 댓글 언급 TOP <b>${Math.min(state.listLimit,baseCount)}</b>`
     :state.viewportOnly
     ?`지도 안 맛집 <b>${inViewCount.toLocaleString()}</b>곳`
     :`맛집 <b>${baseCount.toLocaleString()}</b>곳`;
-  $('listHint').textContent=state.region
+  $('listHint').textContent=state.region&&state.ep!==null
+    ?'해당 회차 댓글 언급 순'
+    :state.region
     ?'댓글 언급 많은 순'
     :(state.nearbyKm||(state.sort==='near'&&state.userLoc))
     ?'가까운 순 · 추천순':state.sort==='ep'?'최신 회차 순':'추천자 많은 순';
+  const epsHtml=regionEps.length
+    ?`<div class="region-eps">
+        <div class="region-eps-head">
+          <span>🎬 또간집 ‘${esc(state.region)}’ 방영 회차 (${regionEps.length}편)</span>
+          <span class="region-eps-sub">회차 선택 시 해당 영상 댓글만 보기</span>
+        </div>
+        <div class="region-eps-list">
+          <button type="button" class="rep-chip${state.ep===null?' on':''}" data-ep="">전체 회차</button>
+          ${regionEps.map(ep=>{
+            const res=ep.result||(ep.winners&&ep.winners.length?'winner':'hold');
+            const stCls=res==='hold'?' hold':res==='withdrawn'?' withdrawn':'';
+            const stTxt=res==='withdrawn'?(ep.resultLabel||'🔒 비공개'):res==='hold'?'⏸ 보류':(ep.winners&&ep.winners.length?'🏆 '+ep.winners[0]:(ep.resultLabel||'🏆 1등'));
+            const tag=(ep.specialTags||[]).find(t=>['간판또간집','댓글검증','야구장 특집','연장전','1주년','100회 특집','또방문'].includes(t))||(ep.specialTags||[])[0]||'';
+            const tagHtml=tag?`<span class="rep-tag">${esc(tag)}</span>`:'';
+            const cntHtml=ep.commentPlacesCount?`<span>· 댓글 ${ep.commentPlacesCount}곳</span>`:'';
+            return `<span class="rep-wrap"><button type="button" class="rep-chip${state.ep===ep.ep?' on':''}${stCls}" data-ep="${ep.ep}"><b>${esc(ep.epLabel)}</b><span>${esc(stTxt)}</span>${tagHtml}${cntHtml}</button><a class="rep-yt" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}" target="_blank" rel="noopener" title="${esc(ep.epLabel)} 유튜브에서 보기" aria-label="${esc(ep.epLabel)} 유튜브 보기">▶</a></span>`;
+          }).join('')}
+        </div>
+        ${activeEpObj&&(activeEpObj.resultNote||activeEpObj.guest||activeEpObj.result==='hold'||activeEpObj.result==='withdrawn')
+          ?`<div class="region-ep-note${activeEpObj.result==='hold'?' hold':activeEpObj.result==='withdrawn'?' withdrawn':''}">
+              <div class="ren-head">${esc(activeEpObj.epLabel)} · ${esc(activeEpObj.publishedAt)} · ${esc(activeEpObj.resultLabel||'')}${activeEpObj.guest?' · 게스트 '+esc(activeEpObj.guest):''}</div>
+              ${activeEpObj.resultNote?`<div class="ren-body">${esc(activeEpObj.resultNote)}</div>`:''}
+            </div>`:''}
+      </div>`:'';
   if(!list.length){
-    el.innerHTML=`<div class="empty"><div class="big">🍽️</div>
+    el.innerHTML=epsHtml+`<div class="empty"><div class="big">🍽️</div>
       <p>조건에 맞는 맛집이 없어요.<br>지도를 움직이거나 필터를 넓혀보세요.</p>
       <button id="resetFilters">필터 초기화</button></div>`;
     $('resetFilters').onclick=resetFilters;
     return;
   }
-  const regionEps=state.region?getRegionEpisodes(state.region):[];
-  const epsHtml=regionEps.length
-    ?`<div class="region-eps">
-        <div class="region-eps-head">🎬 또간집 ‘${esc(state.region)}’ 방영 회차 (${regionEps.length}편) · 댓글 언급 순위</div>
-        <div class="region-eps-list">${regionEps.map(ep=>`<a class="rep-chip" href="https://www.youtube.com/watch?v=${encodeURIComponent(ep.videoId)}" target="_blank" rel="noopener"><b>${esc(ep.epLabel)}</b><span>${esc(ep.publishedAt)}${ep.winners.length?' · 🏆 '+esc(ep.winners[0]):''}</span><span aria-hidden="true">▶</span></a>`).join('')}</div>
-      </div>`:'';
   const page=list.slice(0,state.listLimit);
   el.innerHTML=epsHtml+page.map((p,i)=>{
     const d=state.userLoc?distKm(state.userLoc,[p.lat,p.lon]):null;
     const isReg=!!state.region;
+    const epStat=isReg?getEpStat(p,state.ep):null;
     const rankBox=isReg
       ?`<div class="rank">${i+1}</div>`
       :p.hasComment
@@ -1363,13 +1493,25 @@ function renderList(list,baseCount,inViewCount){
       ?`<div class="place-badges">${p.showEps.slice(0,2).map(ep=>ep.role==='winner'
           ?`<span class="sbadge win">🏆 ${esc(ep.epLabel)} 1등</span>`
           :`<span class="sbadge show">🎬 ${esc(ep.epLabel)} 출연</span>`).join('')}</div>`:'';
-    const sideMain=isReg&&p.hasComment
-      ?`<div class="authors">${p.mentions}<small> 회 언급</small></div><div class="dist">${p.authors}명 추천</div>`
-      :p.hasComment
-      ?`<div class="authors">${p.authors}<small> 명 추천</small></div>`
-      :p.showRole==='winner'
-      ?`<div class="authors" style="color:#C62F1D;font-size:14px">1등집</div>`
-      :`<div class="authors" style="color:#14594A;font-size:14px">본편 출연</div>`;
+    let sideMain;
+    if(isReg&&state.ep!==null){
+      if(epStat){
+        sideMain=`<div class="authors">${epStat.mentions}<small> 회 언급</small></div><div class="dist">${epStat.authors}명 추천</div>`;
+      }else{
+        const sRole=epRoleRank(p,state.ep);
+        sideMain=sRole===2
+          ?`<div class="authors" style="color:#C62F1D;font-size:14px">1등집</div>`
+          :`<div class="authors" style="color:#14594A;font-size:14px">본편 출연</div>`;
+      }
+    }else if(isReg&&p.hasComment){
+      sideMain=`<div class="authors">${p.mentions}<small> 회 언급</small></div><div class="dist">${p.authors}명 추천</div>`;
+    }else if(p.hasComment){
+      sideMain=`<div class="authors">${p.authors}<small> 명 추천</small></div>`;
+    }else if(p.showRole==='winner'){
+      sideMain=`<div class="authors" style="color:#C62F1D;font-size:14px">1등집</div>`;
+    }else{
+      sideMain=`<div class="authors" style="color:#14594A;font-size:14px">본편 출연</div>`;
+    }
     return `<article class="place${(isReg?i<3:(p.hasComment&&p.commentRank<=3))?' top':''}${state.selected&&state.selected.uid===p.uid?' sel':''}"
       role="listitem" tabindex="0" data-uid="${p.uid}" style="animation-delay:${Math.min(i,10)*28}ms">
       ${rankBox}
@@ -1393,6 +1535,19 @@ function renderList(list,baseCount,inViewCount){
 (function initListEvents(){
   const el=$('list');
   el.addEventListener('click',e=>{
+    if(e.target.closest('.rep-yt'))return;
+    const epBtn=e.target.closest('.rep-chip[data-ep]');
+    if(epBtn){
+      const raw=epBtn.dataset.ep;
+      const nextEp=raw===''?null:+raw;
+      state.ep=(nextEp!==null&&state.ep===nextEp)?null:nextEp;
+      state.listLimit=PAGE;listSig='';
+      try{history.replaceState(null,'','#region='+encodeURIComponent(state.region)+(state.ep!==null?'&ep='+state.ep:''));}catch(err){}
+      const pts=filtered().map(p=>[p.dlat,p.dlon]);
+      if(pts.length&&mapApi)mapApi.flyToBounds(pts,13);
+      refresh();
+      return;
+    }
     const node=e.target.closest('.place');if(!node)return;
     const p=placeByUid.get(+node.dataset.uid);if(p)selectPlace(p,{fly:true});
   });
@@ -1478,6 +1633,8 @@ function openDetail(p){
       <div class="place-menus">${p.menus.map(m=>`<span class="mchip" style="font-size:13px;padding:5px 11px">${esc(m)}</span>`).join('')}</div>`:''}
     ${p.hasComment&&p.quotes.length?`<div class="d-sec">대표 댓글</div>
       ${p.quotes.slice(0,3).map(t=>`<p class="quote">${esc(t)}</p>`).join('')}`:''}
+    ${p.byEpisode&&p.byEpisode.length?`<div class="d-sec">댓글이 달린 또간집 회차</div>
+      <div class="d-ep-chips">${p.byEpisode.map(be=>`<button type="button" class="d-ep-chip" data-region="${esc(be.ttRegion||p.ttRegion)}" data-ep="${be.ep}"><b>${esc(be.epLabel)}</b>${be.ttRegion?' '+esc(be.ttRegion):''}<span> · ${be.mentions}회 언급</span></button>`).join('')}</div>`:''}
     <div class="d-actions">
       <a class="btn ghost map-link" href="${naver}" target="_blank" rel="noopener"><span class="brand-dot naver"></span>네이버지도에서 보기</a>
       <a class="btn ghost map-link" href="${kakao}" target="_blank" rel="noopener"><span class="brand-dot kakao"></span>카카오맵에서 보기</a>
@@ -1487,6 +1644,14 @@ function openDetail(p){
     </div>`;
   d.classList.add('open');
   d.scrollTop=0;
+  d.querySelectorAll('.d-ep-chip').forEach(btn=>{
+    btn.onclick=()=>{
+      const reg=btn.dataset.region;
+      const ep=+btn.dataset.ep;
+      closeDetail();
+      if(reg)applyRegion(reg,true,ep);
+    };
+  });
   $('backBtn').onclick=closeDetail;
   $('copyAddr').onclick=async()=>{
     try{await navigator.clipboard.writeText(p.address);toast('주소를 복사했어요.');}
@@ -1538,35 +1703,31 @@ function chipGroup(id,attr,apply){
     refresh();
   });
 }
-chipGroup('sidoChips','sido',v=>{
-  state.sido='';state.menu='';state.nearbyKm=0;
-  if(!v){state.region='';state.listLimit=PAGE;
-    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-    if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);return;}
-  applyRegion(v,false);
-});
-function applyRegion(name,fly=true){
-  state.region=name;state.menu='';state.nearbyKm=0;state.sido='';
+function applyRegion(name,fly=true,ep=null){
+  const matchedAlias=TT_REGIONS.find(r=>r.name===name||norm(r.name)===norm(name)||(r.aliases||[]).some(a=>norm(a)===norm(name)));
+  const canonical=matchedAlias?matchedAlias.name:name;
+  state.region=canonical;state.ep=ep;state.menu='';state.nearbyKm=0;state.sido='';
   state.listLimit=20;listSig='';
-  try{history.replaceState(null,'','#region='+encodeURIComponent(name));}catch(e){}
+  closeChipRows();
+  try{history.replaceState(null,'','#region='+encodeURIComponent(canonical)+(ep!==null?'&ep='+ep:''));}catch(e){}
   const pts=filtered().map(p=>[p.dlat,p.dlon]);
-  if(fly&&pts.length&&mapApi)mapApi.flyToBounds(pts,12);
+  if(fly&&pts.length&&mapApi)mapApi.flyToBounds(pts,13);
   if(isMobile())setSheet('half');
   refresh();
 }
 function applyMenu(menu){
-  state.menu=menu;state.region='';state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  state.menu=menu;state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
   if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
   if(isMobile())setSheet('half');
   refresh();
 }
 function closeChipRows(){
-  [['menuChips','menuBtn'],['regionChips','regionBtn']].forEach(([r,b])=>{
+  [['menuChips','menuBtn'],['regionPicker','regionBtn']].forEach(([r,b])=>{
     $(r).style.display='none';$(b).setAttribute('aria-expanded','false');
   });
 }
 function clearModes(){
-  state.menu='';state.region='';state.nearbyKm=0;state.listLimit=PAGE;listSig='';
+  state.menu='';state.region='';state.ep=null;state.nearbyKm=0;state.listLimit=PAGE;listSig='';
   closeChipRows();
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   refresh();
@@ -1598,57 +1759,73 @@ $('activeClear').addEventListener('click',clearModes);
 function toggleChipRow(rowId,btnId,build){
   const row=$(rowId);
   const show=row.style.display==='none';
-  /* 메뉴/지역 칩 행은 한 번에 하나만 연다 */
-  [['menuChips','menuBtn'],['regionChips','regionBtn']].forEach(([r,b])=>{
+  /* 메뉴/지역 드롭다운은 한 번에 하나만 연다 */
+  [['menuChips','menuBtn'],['regionPicker','regionBtn']].forEach(([r,b])=>{
     if(r!==rowId){$(r).style.display='none';$(b).setAttribute('aria-expanded','false');}
   });
   row.style.display=show?'flex':'none';
   $(btnId).setAttribute('aria-expanded',String(show));
-  if(show&&!row.children.length)build(row);
+  if(show)build(row);
 }
 $('menuBtn').addEventListener('click',()=>{
   toggleChipRow('menuChips','menuBtn',row=>{
+    if(row.children.length)return;
     row.innerHTML=POPULAR.map(m=>
       `<button class="chip" data-menu="${esc(m)}">${esc(m)}</button>`).join('');
     row.querySelectorAll('.chip').forEach(c=>
       c.addEventListener('click',()=>applyMenu(c.dataset.menu)));
   });
 });
-/* 지역 랭킹 칩: 데이터에서 가게 수 많은 지역 순으로 자동 산출.
-   광역시·특별시는 시도 단위(서울·부산…), 그 외는 시군구 첫 토큰의
-   시/군 접미사를 뗀 이름(전주시 완산구→전주)으로 묶는다. 이름 부분일치
-   (applyRegion)로 다시 셌을 때 개수가 어긋나는 후보(다른 지역 동 이름
-   등과 겹치는 경우)는 제외해 칩 개수와 실제 결과가 일치하게 한다. */
-function topRegions(limit=18){
-  const METRO={'서울특별시':'서울','부산광역시':'부산','인천광역시':'인천',
-    '대구광역시':'대구','대전광역시':'대전','울산광역시':'울산','세종특별자치시':'세종'};
-  const agg=new Map();
-  PLACES.forEach(p=>{
-    const name=METRO[p.sido]||(p.sigungu||'').split(' ')[0].replace(/(시|군)$/,'');
-    if(!name)return;
-    const a=agg.get(name)||{name,count:0,authors:0};
-    a.count++;a.authors+=p.authors;agg.set(name,a);
+const TT_GROUP_ORDER=['인기','전체','서울','경기·인천','강원','충청·대전·세종','전라·광주','경상·부산·대구·울산','제주'];
+let rpGroup='인기';
+function renderRegionPicker(){
+  const query=norm($('regionSearch').value||'');
+  const tabsEl=$('rpTabs'),gridEl=$('rpGrid');
+  if(!tabsEl||!gridEl)return;
+  const grpCounts=new Map([['인기',Math.min(20,TT_REGIONS.length)],['전체',TT_REGIONS.length]]);
+  TT_REGIONS.forEach(r=>grpCounts.set(r.group,(grpCounts.get(r.group)||0)+1));
+  tabsEl.innerHTML=TT_GROUP_ORDER.filter(g=>grpCounts.get(g)).map(g=>
+    `<button type="button" class="rp-tab${!query&&rpGroup===g?' on':''}" data-grp="${esc(g)}">${esc(g)}${g!=='인기'?' '+grpCounts.get(g):''}</button>`
+  ).join('');
+  tabsEl.querySelectorAll('.rp-tab').forEach(t=>{
+    t.onclick=()=>{rpGroup=t.dataset.grp;$('regionSearch').value='';renderRegionPicker();};
   });
-  return [...agg.values()]
-    .filter(a=>PLACES.reduce((n,p)=>n+(matchRegion(p,norm(a.name))?1:0),0)===a.count)
-    .sort((x,y)=>y.count-x.count||y.authors-x.authors)
-    .slice(0,limit);
+  let items;
+  if(query){
+    items=TT_REGIONS.filter(r=>
+      norm(r.name).includes(query)||(r.aliases||[]).some(a=>norm(a).includes(query))||norm(r.group).includes(query));
+  }else if(rpGroup==='인기'){
+    items=TT_REGIONS.slice(0,20);
+  }else if(rpGroup==='전체'){
+    items=TT_REGIONS;
+  }else{
+    items=TT_REGIONS.filter(r=>r.group===rpGroup);
+  }
+  gridEl.innerHTML=items.length?items.map(r=>`
+    <button type="button" class="rp-item${state.region===r.name?' on':''}" data-region="${esc(r.name)}" role="option" aria-selected="${state.region===r.name}">
+      <span class="rp-name">${esc(r.name)}</span>
+      <span class="rp-meta">${r.episodeCount?`<span class="rp-ep">${r.episodeCount}편</span>`:''}<span>${r.totalPlaces}</span></span>
+    </button>`).join('')
+    :'<div class="rp-empty">해당 이름의 또간집 회차 지역을 찾지 못했어요.</div>';
+  gridEl.querySelectorAll('.rp-item').forEach(b=>{
+    b.onclick=()=>applyRegion(b.dataset.region);
+  });
+  if($('regionReset'))$('regionReset').hidden=!state.region;
 }
 $('regionBtn').addEventListener('click',()=>{
-  toggleChipRow('regionChips','regionBtn',row=>{
-    row.innerHTML=topRegions().map(r=>
-      `<button class="chip" data-region="${esc(r.name)}">${esc(r.name)}<span class="n">${r.count}</span></button>`).join('');
-    row.querySelectorAll('.chip').forEach(c=>
-      c.addEventListener('click',()=>{
-        row.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));
-        applyRegion(c.dataset.region);
-      }));
+  toggleChipRow('regionPicker','regionBtn',()=>{
+    if(state.region&&TT_REGION_MAP.has(state.region)){
+      rpGroup=TT_REGION_MAP.get(state.region).group||rpGroup;
+    }
+    renderRegionPicker();
   });
 });
+$('regionSearch').addEventListener('input',renderRegionPicker);
+$('regionReset').addEventListener('click',()=>clearModes());
 $('nearbyBtn').addEventListener('click',()=>{
   if(state.nearbyKm){clearModes();return;}
   locate(true,()=>{
-    state.nearbyKm=3;state.menu='';state.region='';state.listLimit=PAGE;listSig='';
+    state.nearbyKm=3;state.menu='';state.region='';state.ep=null;state.listLimit=PAGE;listSig='';
     closeChipRows();
     document.querySelectorAll('#nearSeg button').forEach(b=>
       b.classList.toggle('on',b.dataset.km==='3'));
@@ -1667,13 +1844,11 @@ document.querySelectorAll('#nearSeg button').forEach(b=>
 function resetFilters(){
   state.source='all';state.sido='';state.cat='';state.min=0;state.sort='authors';
   state.viewportOnly=true;state.listLimit=PAGE;
-  state.menu='';state.region='';state.nearbyKm=0;listSig='';
+  state.menu='';state.region='';state.ep=null;state.nearbyKm=0;listSig='';
   closeChipRows();
   $('sourceBar').querySelectorAll('.src-btn').forEach(b=>b.classList.toggle('on',b.dataset.src==='all'));
   $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
-  document.querySelectorAll('#sidoChips .chip,#catChips .chip').forEach((c,i)=>{
-    c.classList.toggle('on',c.dataset.sido===''||c.dataset.cat==='');
-  });
+  document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.cat===''));
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
   $('vpToggle').classList.add('on');
   if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
@@ -1713,9 +1888,10 @@ function searchPlaces(query){
     if(s>=0)scored.push([s,p.showRole==='winner'?0:p.showRole==='featured'?1:2,-p.authors,p]);
   }
   const places=scored.sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2]).slice(0,8).map(x=>x[3]);
-  const regionNames=[...new Set(PLACES.flatMap(p=>[p.sigungu,p.sido]))]
-    .filter(n=>n&&norm(n).includes(nq)).slice(0,2)
-    .map(n=>({region:n.replace(/^(전북|전남|경북|경남|충북|충남|경기|강원|제주|서울|부산|대구|인천|광주|대전|울산|세종)(특별자치도|특별자치시|특별시|광역시|도)?\s*/,'')||n,full:n}));
+  const regionNames=TT_REGIONS
+    .filter(r=>norm(r.name).includes(nq)||(r.aliases||[]).some(a=>norm(a).includes(nq)))
+    .slice(0,3)
+    .map(r=>({region:r.name,full:r.name,meta:r}));
   const areas=NEIGHBORHOODS
     .filter(a=>norm(a.name).includes(nq)||a.aliases.some(x=>norm(x)===nq||norm(x).includes(nq)))
     .map(a=>({area:a}));
@@ -1748,8 +1924,8 @@ function renderResults(){
   hits=searchPlaces(q.value);activeIdx=hits.length?0:-1;
   results.innerHTML=hits.length?hits.map((p,i)=>p.region?`
     <div class="result${i===activeIdx?' active':''}" data-i="${i}" role="option">
-      <div style="min-width:0"><div class="rname">🏆 ${esc(p.full)} 맛집 TOP 20</div>
-      <div class="rmeta">지역 랭킹으로 보기 · 공유 링크로 열 수 있어요</div></div>
+      <div style="min-width:0"><div class="rname">🏆 ${esc(p.full)} 댓글 언급 랭킹</div>
+      <div class="rmeta">${p.meta?`${esc(p.meta.group)} · 또간집 ${p.meta.episodeCount}편 · 맛집 ${p.meta.totalPlaces}곳`:'지역 랭킹으로 보기'}</div></div>
       <span class="badge">지역</span>
     </div>`:p.area?`
     <div class="result${i===activeIdx?' active':''}" data-i="${i}" role="option">
@@ -1770,8 +1946,8 @@ function renderResults(){
 }
 function resetFiltersSoft(){
   state.sido='';state.cat='';state.min=0;state.listLimit=PAGE;listSig='';
-  document.querySelectorAll('.chip[data-sido],.chip[data-cat]').forEach(c=>
-    c.classList.toggle('on',c.dataset.sido===''||c.dataset.cat===''));
+  document.querySelectorAll('.chip[data-cat]').forEach(c=>
+    c.classList.toggle('on',c.dataset.cat===''));
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
 }
 function pick(p){
@@ -1918,7 +2094,18 @@ function setSheet(name,animate=true){
 /* ---------- 데이터 안내 ---------- */
 const overlay=$('overlay'),sheet=$('sheet');
 function closeInfo(){overlay.classList.remove('open');}
+const DEFAULT_RULES=[
+  '촬영 당일 시민 즉석 인터뷰로 추천받고 방문한다.',
+  '방문한 지역 주민에게 추천받는다.',
+  '내가 2번 이상 방문한 지역 內 나만의 맛집으로 추천 가능하다.',
+  '프랜차이즈 음식점 불가, 단, 지역 내에서 5개 미만으로 운영하는 체인점은 가능하다.',
+  '가족 관계 및 지인이 운영하는 음식점 불가하다.',
+  '당일 예약 없이 방문 후 사장님이 촬영을 허가한 음식점만 촬영.',
+  '서비스는 받지 않는다.',
+  '최종 맛집에 선정된 음식점엔 풍자 포스터를 증정한다.'
+];
 $('infoBtn').addEventListener('click',()=>{
+  const rulesList=SHOW_RULES.length?SHOW_RULES:DEFAULT_RULES;
   sheet.innerHTML=`
     <button class="close" id="infoClose" aria-label="닫기">✕</button>
     <div class="info-body">
@@ -1926,6 +2113,11 @@ $('infoBtn').addEventListener('click',()=>{
       ${META.note?`<p><b>${esc(META.note)}</b></p>`:''}
       <p><b>🏆 1등집(또갈집) · 🎬 본편 출연</b>은 <a href="https://youtube.com/@studio_suze?si=uDYPPiSdDU6FCy_o" target="_blank" rel="noopener">스튜디오 수제 〈또간집〉</a> 본편 영상 자막에서 추출해 위치를 확인한 가게이고, <b>💬 댓글 추천</b>은 전 회차 댓글에서 추천 ${META.minAuthors}명 이상을 받고 공공데이터 상가정보로 실존이 확인된 ${META.total.toLocaleString()}곳이에요.</p>
       <p>본편과 댓글에 모두 등장한 가게는 하나의 마커로 통합해 표시하며, 지도 위에서 <b>🏆 방송 1등</b>(레드·골드), <b>🎬 방송 출연</b>(청록), <b>💬 댓글 언급</b>(파랑·언급 횟수)으로 구분해 확인할 수 있어요.</p>
+      <div class="info-rules">
+        <h3>📋 또간집 공식 선정 룰</h3>
+        <ol>${rulesList.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+        <p style="margin:6px 0 0;font-size:12px">보류·비공개·취소 등 회차별 상세 내역 포함 출처: <a href="https://namu.wiki/w/%EB%98%90%EA%B0%84%EC%A7%91" target="_blank" rel="noopener">나무위키 〈또간집〉 ›</a></p>
+      </div>
       <p>추천 수와 방송 선정은 방문 시점 기준이며 폐업·이전이 늦게 반영될 수 있어요. 방문 전 영업 여부를 확인하세요.</p>
       <p>신규 또간집 에피소드는 방영 직후 바로 데이터 수집과 지도 반영을 시작해요.</p>
     </div>`;
@@ -1942,29 +2134,25 @@ function applyInitialHash(){
     const btn=$(`sourceBar`).querySelector(`.src-btn[data-src="${hashSrc[1]}"]`);
     if(btn)setTimeout(()=>btn.click(),150);
   }
-  const hashSido=/sido=([^&]+)/.exec(location.hash);
-  if(hashSido){
-    const v=decodeURIComponent(hashSido[1]);
-    const chip=document.querySelector(`#sidoChips .chip[data-sido="${CSS.escape(v)}"]`);
-    if(chip)setTimeout(()=>chip.click(),200);
-  }
   const hashRegion=/region=([^&]+)/.exec(location.hash);
-  if(hashRegion)setTimeout(()=>applyRegion(decodeURIComponent(hashRegion[1])),250);
+  const hashEp=/(?:^|[&#])ep=(\d+)/.exec(location.hash);
+  if(hashRegion){setTimeout(()=>applyRegion(decodeURIComponent(hashRegion[1]),true,hashEp?+hashEp[1]:null),250);return;}
   const hashMenu=/menu=([^&]+)/.exec(location.hash);
-  if(hashMenu)setTimeout(()=>applyMenu(decodeURIComponent(hashMenu[1])),250);
+  if(hashMenu){setTimeout(()=>applyMenu(decodeURIComponent(hashMenu[1])),250);return;}
   const hashQ=/q=([^&]+)/.exec(location.hash);
   if(hashQ){q.value=decodeURIComponent(hashQ[1]);renderResults();}
   const hashPlace=/place=(\d+)/.exec(location.hash);
   if(hashPlace){
     const p=placeByCommentRank.get(+hashPlace[1]);
-    if(p)setTimeout(()=>selectPlace(p,{fly:true}),350);
+    if(p){setTimeout(()=>selectPlace(p,{fly:true}),350);return;}
   }
   const hashId=/id=(\d+)/.exec(location.hash);
   if(hashId){
     const p=placeByUid.get(+hashId[1]);
-    if(p)setTimeout(()=>selectPlace(p,{fly:true}),350);
+    if(p){setTimeout(()=>selectPlace(p,{fly:true}),350);return;}
   }
 }
+window.addEventListener('hashchange',()=>{if(dataLoaded)applyInitialHash();});
 
 async function bootApp(){
   if(appBooted)return;
