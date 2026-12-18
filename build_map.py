@@ -6,94 +6,153 @@ Re-run after extraction completes and matching is regenerated to refresh the map
 UX: full-bleed map, floating search + region dropdown, viewport-based markers
 (top 100 by recommender count, clustered), card popup on marker click.
 """
-import base64, json, sys, collections, pathlib, html as htmlmod, re, urllib.request, math
+import base64, json, sys, collections, pathlib, html as htmlmod, re, urllib.request, math, os
 
 ROOT = pathlib.Path(__file__).parent
-out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('--') else ROOT / 'map.html'
+out = None
 min_authors = 3
+min_authors_set = False
 note = ''
+note_set = False
+naver_key = (os.environ.get('NAVER_MAP_KEY') or os.environ.get('NAVER_MAP_CLIENT_ID') or '').strip()
+from_html = None
+sync_index = False
 args = sys.argv[1:]
-for i, a in enumerate(args):
-    if a == '--min-authors': min_authors = int(args[i+1])
-    if a == '--note': note = args[i+1]
+i = 0
+while i < len(args):
+    a = args[i]
+    if a == '--min-authors':
+        min_authors = int(args[i+1]); min_authors_set = True; i += 2
+    elif a == '--note':
+        note = args[i+1]; note_set = True; i += 2
+    elif a == '--naver-key':
+        naver_key = args[i+1].strip(); i += 2
+    elif a == '--from-html':
+        from_html = pathlib.Path(args[i+1]); i += 2
+    elif a == '--sync-index':
+        sync_index = True; i += 1
+    elif not a.startswith('--') and out is None:
+        out = pathlib.Path(a); i += 1
+    else:
+        raise SystemExit(f'Unknown argument: {a}')
 
-rows = [json.loads(l) for l in open(ROOT/'data/places_sbiz.jsonl', encoding='utf-8')]
+if out is None:
+    out = ROOT / 'map.html'
+if from_html is None:
+    from_html = ROOT / 'map.html' if (ROOT / 'map.html').exists() else ROOT / 'index.html'
 
-# Manual review overrides (data/review_overrides.json): human-verified
-# decisions for review/unmatched candidates the matcher could not settle.
-# Each entry: {"name", "region", "decision": "approve"|"reject"|"hold",
-#              "sbiz": {...store snapshot...} (approve only), "reason"}.
-# Approving replaces the row's sbiz/status so it joins the map (and merges
-# with any existing matched group sharing the same bizesId). Re-running the
-# matcher does not lose these decisions; they re-apply on every build.
-overrides_path = ROOT / 'data' / 'review_overrides.json'
-if overrides_path.exists():
-    overrides = json.loads(overrides_path.read_text(encoding='utf-8'))
-    by_key = {(r['name'], r['region']): r for r in rows}
-    applied = 0
-    for o in overrides.get('decisions', []):
-        row = by_key.get((o['name'], o['region']))
-        if row is None:
-            print(f"override target not found: {o['name']} ({o['region']})")
-            continue
-        if o['decision'] == 'approve' and o.get('sbiz'):
-            row['sbiz'] = o['sbiz']
-            row['status'] = 'matched'
-            row['match_score'] = 1.0
-            # Cache 상호 is sometimes a 법인명 (주나장, 밀선생 등) that users
-            # would not recognize; display_name keeps the known store name.
-            if o.get('display_name'):
-                row['_display_name'] = o['display_name']
-            applied += 1
-    print(f'review overrides applied: {applied} approved')
-
-matched = [r for r in rows if r.get('status') == 'matched' and r.get('sbiz')]
-by = collections.defaultdict(list)
-for r in matched:
-    by[r['sbiz']['bizesId']].append(r)
-
-places = []
-for bid, group in by.items():
-    authors = sum(g['unique_authors'] for g in group)
-    if authors < min_authors:
-        continue
-    g0 = max(group, key=lambda g: g['unique_authors'])
-    s = g0['sbiz']
-    menus, quotes = [], []
-    for g in sorted(group, key=lambda x: -x['unique_authors']):
-        for m in g.get('menus', []):
-            if m and m not in menus: menus.append(m)
-        for q in g.get('quotes', []):
-            if q and q not in quotes: quotes.append(q)
-    display = next((g['_display_name'] for g in sorted(group, key=lambda x: -x['unique_authors'])
-                    if g.get('_display_name')), None)
-    places.append({
-        'name': display or (s['bizesNm'] + (f" {s['brchNm']}" if s.get('brchNm') else '')),
-        'aliases': sorted({g['name'] for g in group if g['name'] != s['bizesNm']}),
-        'authors': authors,
-        'mentions': sum(g['mentions'] for g in group),
-        'negative': sum(g['negative'] for g in group),
-        'menus': menus[:4],
-        'quotes': quotes[:3],
-        'category': s.get('indsSclsNm') or s.get('indsMclsNm') or '',
-        'sido': s['ctprvnNm'], 'sigungu': s['signguNm'],
-        'dong': ' '.join(x for x in dict.fromkeys(
-            [s.get('adongNm') or '', s.get('ldongNm') or '']) if x),
-        'address': s['rdnmAdr'] or s['lnoAdr'],
-        'lat': s['lat'], 'lon': s['lon'],
-    })
-places.sort(key=lambda p: -p['authors'])
-for i, p in enumerate(places):
-    p['rank'] = i + 1
-sido_counts = collections.Counter(p['sido'] for p in places)
+fallback_html = None
+def get_fallback_html():
+    global fallback_html
+    if fallback_html is None:
+        if not from_html.exists():
+            raise SystemExit(f'Fallback HTML not found: {from_html}')
+        fallback_html = from_html.read_text(encoding='utf-8')
+    return fallback_html
 
 def js_json(obj):
     # Escape </ so comment text can never break out of the inline <script>.
     return json.dumps(obj, ensure_ascii=False).replace('</', '<\\/')
 
+def extract_js_const(html_text, name):
+    m = re.search(rf'const {re.escape(name)}=([^\r\n]+);', html_text)
+    if not m:
+        raise SystemExit(f'Could not extract {name} from {from_html}')
+    return json.loads(m.group(1))
+
+sbiz_path = ROOT / 'data' / 'places_sbiz.jsonl'
+if sbiz_path.exists():
+    rows = [json.loads(l) for l in open(sbiz_path, encoding='utf-8')]
+
+    # Manual review overrides (data/review_overrides.json): human-verified
+    # decisions for review/unmatched candidates the matcher could not settle.
+    # Each entry: {"name", "region", "decision": "approve"|"reject"|"hold",
+    #              "sbiz": {...store snapshot...} (approve only), "reason"}.
+    # Approving replaces the row's sbiz/status so it joins the map (and merges
+    # with any existing matched group sharing the same bizesId). Re-running the
+    # matcher does not lose these decisions; they re-apply on every build.
+    overrides_path = ROOT / 'data' / 'review_overrides.json'
+    if overrides_path.exists():
+        overrides = json.loads(overrides_path.read_text(encoding='utf-8'))
+        by_key = {(r['name'], r['region']): r for r in rows}
+        applied = 0
+        for o in overrides.get('decisions', []):
+            row = by_key.get((o['name'], o['region']))
+            if row is None:
+                print(f"override target not found: {o['name']} ({o['region']})")
+                continue
+            if o['decision'] == 'approve' and o.get('sbiz'):
+                row['sbiz'] = o['sbiz']
+                row['status'] = 'matched'
+                row['match_score'] = 1.0
+                # Cache 상호 is sometimes a 법인명 (주나장, 밀선생 등) that users
+                # would not recognize; display_name keeps the known store name.
+                if o.get('display_name'):
+                    row['_display_name'] = o['display_name']
+                applied += 1
+        print(f'review overrides applied: {applied} approved')
+
+    matched = [r for r in rows if r.get('status') == 'matched' and r.get('sbiz')]
+    by = collections.defaultdict(list)
+    for r in matched:
+        by[r['sbiz']['bizesId']].append(r)
+
+    places = []
+    for bid, group in by.items():
+        authors = sum(g['unique_authors'] for g in group)
+        if authors < min_authors:
+            continue
+        g0 = max(group, key=lambda g: g['unique_authors'])
+        s = g0['sbiz']
+        menus, quotes = [], []
+        for g in sorted(group, key=lambda x: -x['unique_authors']):
+            for m in g.get('menus', []):
+                if m and m not in menus: menus.append(m)
+            for q in g.get('quotes', []):
+                if q and q not in quotes: quotes.append(q)
+        display = next((g['_display_name'] for g in sorted(group, key=lambda x: -x['unique_authors'])
+                        if g.get('_display_name')), None)
+        places.append({
+            'name': display or (s['bizesNm'] + (f" {s['brchNm']}" if s.get('brchNm') else '')),
+            'aliases': sorted({g['name'] for g in group if g['name'] != s['bizesNm']}),
+            'authors': authors,
+            'mentions': sum(g['mentions'] for g in group),
+            'negative': sum(g['negative'] for g in group),
+            'menus': menus[:4],
+            'quotes': quotes[:3],
+            'category': s.get('indsSclsNm') or s.get('indsMclsNm') or '',
+            'sido': s['ctprvnNm'], 'sigungu': s['signguNm'],
+            'dong': ' '.join(x for x in dict.fromkeys(
+                [s.get('adongNm') or '', s.get('ldongNm') or '']) if x),
+            'address': s['rdnmAdr'] or s['lnoAdr'],
+            'lat': s['lat'], 'lon': s['lon'],
+        })
+    places.sort(key=lambda p: -p['authors'])
+    for i, p in enumerate(places):
+        p['rank'] = i + 1
+    meta_obj = {'minAuthors': min_authors, 'note': note, 'total': len(places)}
+    menu_counts = collections.Counter(m for p in places for m in p['menus'])
+    popular = [m for m, _ in menu_counts.most_common(10)]
+else:
+    src_html = get_fallback_html()
+    places = extract_js_const(src_html, 'PLACES')
+    prev_meta = extract_js_const(src_html, 'META')
+    popular = extract_js_const(src_html, 'POPULAR')
+    if min_authors_set:
+        places = [p for p in places if p['authors'] >= min_authors]
+        for idx, p in enumerate(places):
+            p['rank'] = idx + 1
+    else:
+        min_authors = prev_meta.get('minAuthors', min_authors)
+    if not note_set:
+        note = prev_meta.get('note', '')
+    meta_obj = {'minAuthors': min_authors, 'note': note, 'total': len(places)}
+    print(f'loaded {len(places)} places from {from_html}')
+
+sido_counts = collections.Counter(p['sido'] for p in places)
 data = js_json(places)
 sidos = js_json([{'name': k, 'count': v} for k, v in sido_counts.most_common()])
-meta = js_json({'minAuthors': min_authors, 'note': note, 'total': len(places)})
+meta = js_json(meta_obj)
 
 # Region options + note are baked into the HTML at build time so they are
 # visible even if JS fails to initialize (e.g. in-app webview quirks).
@@ -295,13 +354,30 @@ sido_chips = f'<button class="chip on" data-sido="">전국<span class="n">{len(p
     f'{htmlmod.escape(k)}<span class="n">{v}</span></button>'
     for k, v in sido_counts.most_common())
 menu_counts = collections.Counter(m for p in places for m in p['menus'])
-popular = [m for m, _ in menu_counts.most_common(10)]
+if sbiz_path.exists():
+    popular = [m for m, _ in menu_counts.most_common(10)]
 note_html = (f'<span class="note" id="note">{htmlmod.escape(note)}</span>' if note
              else '<span class="note" id="note" hidden></span>')
 
+def load_b64_asset(file_path, regex_pattern, label):
+    if file_path.exists():
+        return base64.b64encode(file_path.read_bytes()).decode()
+    m = re.search(regex_pattern, get_fallback_html())
+    if not m:
+        raise SystemExit(f'Missing {label} asset at {file_path} and fallback HTML')
+    return m.group(1)
+
 template = (ROOT / 'map_template.html').read_text(encoding='utf-8')
-logo_b64 = base64.b64encode((ROOT/'vendor'/'daetganjip-logo.png').read_bytes()).decode()
-favicon_b64 = base64.b64encode((ROOT/'vendor'/'daetganjip-favicon.png').read_bytes()).decode()
+logo_b64 = load_b64_asset(
+    ROOT / 'vendor' / 'daetganjip-logo.png',
+    r'class="brand-logo"\s+src="data:image/png;base64,([A-Za-z0-9+/=]+)"',
+    'logo',
+)
+favicon_b64 = load_b64_asset(
+    ROOT / 'vendor' / 'daetganjip-favicon.png',
+    r'rel="icon"[^>]*href="data:image/png;base64,([A-Za-z0-9+/=]+)"',
+    'favicon',
+)
 page = (template.replace('__LOGO_B64__', logo_b64)
             .replace('__FAVICON_B64__', favicon_b64)
             .replace('__LEAFLET_CSS__', leaflet_css)
@@ -315,9 +391,14 @@ page = (template.replace('__LOGO_B64__', logo_b64)
             .replace('__TOTAL__', f'{len(places):,}')
             .replace('__NOTE_HTML__', note_html)
             .replace('__POPULAR__', js_json(popular))
+            .replace('__NAVER_KEY__', js_json(naver_key))
             .replace('__DATA__', data)
             .replace('__META__', meta))
 
 out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(page, encoding='utf-8')
-print(f"{out} places={len(places)} bytes={out.stat().st_size}")
+print(f"{out} places={len(places)} bytes={out.stat().st_size} naver_key={'set' if naver_key else 'empty'}")
+if sync_index and out.resolve() != (ROOT / 'index.html').resolve():
+    index_out = ROOT / 'index.html'
+    index_out.write_text(page, encoding='utf-8')
+    print(f"{index_out} synced bytes={index_out.stat().st_size}")

@@ -55,6 +55,9 @@ a{color:inherit}
 
 /* ---------- 지도 ---------- */
 #map{position:fixed;inset:0;z-index:0;font-family:inherit}
+#mapCanvas{width:100%;height:100%}
+#map.naver-dark{background:var(--sea)}
+#map.naver-dark img[src*="/styles/"]{filter:invert(90%) hue-rotate(180deg) brightness(.92) contrast(.92) saturate(.6)}
 .leaflet-container{font-family:inherit;background:var(--sea)}
 .geo-label{pointer-events:none;white-space:nowrap;text-align:center;transform:translate(-50%,-50%);
   text-shadow:0 1px 2px rgba(255,255,255,.9),0 -1px 2px rgba(255,255,255,.9),1px 0 2px rgba(255,255,255,.9),-1px 0 2px rgba(255,255,255,.9)}
@@ -95,6 +98,12 @@ html[data-theme="dark"] .pin.sel{background:#fff;color:#0F172A}
 .marker-cluster div{border-radius:50%!important;margin:4px;background:var(--accent)!important;color:#fff!important;font-family:inherit!important;font-weight:800;
   box-shadow:0 2px 10px rgba(37,99,235,.4)}
 .marker-cluster span{line-height:30px}
+.nm-cluster{position:relative;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  background:rgba(37,99,235,.22);cursor:pointer;transform:translate(-50%,-50%);transition:transform .16s var(--spring)}
+.nm-cluster:hover{transform:translate(-50%,-50%) scale(1.08)}
+.nm-cluster>div{border-radius:50%;background:var(--accent);color:#fff;font-family:inherit;font-weight:800;font-size:13px;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(37,99,235,.4)}
+.me-dot-wrap{transform:translate(-50%,-50%);pointer-events:none}
 .me-dot{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.35)}
 
 /* ---------- 패널 (데스크톱 사이드 / 모바일 바텀시트) ---------- */
@@ -346,7 +355,7 @@ html[data-theme="dark"] .toast{background:#F1F5F9;color:#0F172A}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style></head><body>
-<div id="map" aria-label="맛집 지도"></div>
+<div id="map" aria-label="맛집 지도"><div id="mapCanvas"></div></div>
 
 <aside id="panel" aria-label="맛집 목록">
   <button class="grabber" id="grabber" aria-label="목록 펼치기/접기"><i></i></button>
@@ -452,7 +461,14 @@ window.addEventListener('unhandledrejection',function(e){
 const PLACES=__DATA__;
 const META=__META__;
 const POPULAR=__POPULAR__;
+const BUILT_NAVER_KEY=__NAVER_KEY__;
+const urlParams=new URLSearchParams(location.search);
+const naverKey=(urlParams.get('naverKey')||BUILT_NAVER_KEY||'').trim();
+const forcedEngine=(urlParams.get('engine')||'').toLowerCase();
+const shouldTryNaver=!!naverKey&&forcedEngine!=='leaflet'&&location.protocol!=='file:';
 const CAP=120, PAGE=40;
+const KOREA={center:[36.45,127.85],zoom:7};
+const KR=__KR_BOUNDARIES__;
 const $=id=>document.getElementById(id);
 const isMobile=()=>innerWidth<1024;
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
@@ -465,6 +481,8 @@ let toastTimer;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.remove('error');t.classList.add('show');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
 
+let mapApi=null,appBooted=false;
+
 /* 테마: 기본값은 라이트. 토글로 고른 경우에만 저장하고 그 선택을 존중한다.
    저장 키를 v2로 바꿔, 예전에 시스템 다크 설정을 따라 자동 저장된 값은 무시한다. */
 function applyTheme(t,persist){
@@ -472,146 +490,531 @@ function applyTheme(t,persist){
   if(persist)store.set('matjip-theme-v2',t);
   if(window.__onTheme)window.__onTheme(t);
 }
-applyTheme(store.get('matjip-theme-v2')==='dark'?'dark':'light');
+const hashTheme=/theme=(dark|light)/.exec(location.hash);
+applyTheme(hashTheme?hashTheme[1]:(store.get('matjip-theme-v2')==='dark'?'dark':'light'));
 $('themeBtn').addEventListener('click',()=>{
   applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
 });
+window.__onTheme=t=>{if(mapApi)mapApi.setTheme(t);};
 
-if(typeof L==='undefined'){
-  $('listCount').textContent='지도 라이브러리를 불러오지 못했어요.';
-  throw new Error('Leaflet failed to load');
+function pinHtml(p,sel){
+  const tier=p.authors>=50?'t1':p.authors>=20?'t2':'t3';
+  return `<div class="pin-wrap${sel?' sel':''}" style="transform:translate(-50%,-50%)">
+    <div class="pin ${tier}${sel?' sel':''}" data-rank="${p.rank}">
+      <span class="pname">${esc(p.name)}</span>${p.authors}
+    </div></div>`;
 }
 
-/* ---------- 지도 ---------- */
-const KOREA={center:[36.45,127.85],zoom:7};
-const map=L.map('map',{zoomControl:false,zoomSnap:.5,zoomDelta:.5,maxZoom:19,
-  wheelPxPerZoomLevel:90}).setView(KOREA.center,isMobile()?6.5:KOREA.zoom);
-L.control.zoom({position:'bottomright'}).addTo(map);
-map.attributionControl.addAttribution('행정구역 경계 © 통계청');
+/* ---------- 지도 엔진 어댑터 (Leaflet / 네이버 지도 v3) ---------- */
+function createLeafletMapEngine(el,initialView){
+  if(typeof L==='undefined'){
+    $('listCount').textContent='지도 라이브러리를 불러오지 못했어요.';
+    throw new Error('Leaflet failed to load');
+  }
+  const map=L.map(el,{zoomControl:false,zoomSnap:.5,zoomDelta:.5,maxZoom:19,
+    wheelPxPerZoomLevel:90}).setView(initialView.center,initialView.zoom);
+  L.control.zoom({position:'bottomright'}).addTo(map);
+  map.attributionControl.addAttribution('행정구역 경계 © 통계청');
 
-/* 행정구역 벡터 배경 (타일 아래, 타일 차단 시 폴백) */
-const KR=__KR_BOUNDARIES__;
-function decodeRings(rings){
-  return rings.map(enc=>{
-    let x=enc[0],y=enc[1];
-    const pts=[[y/10000,x/10000]];
-    for(let i=2;i<enc.length;i+=2){x+=enc[i];y+=enc[i+1];pts.push([y/10000,x/10000]);}
-    return pts;
-  });
-}
-map.createPane('krbg');
-map.getPane('krbg').style.zIndex=150;
-map.getPane('krbg').style.pointerEvents='none';
-const bgRenderer=L.canvas({pane:'krbg',padding:.5});
-const provRings=decodeRings(KR.prov);
-const landPoly=L.polygon(provRings,{pane:'krbg',renderer:bgRenderer,interactive:false,
-  fillColor:'#F7F5EC',fillOpacity:1,color:'#8FA3B8',weight:1.2,opacity:.9}).addTo(map);
-const muniPoly=L.polygon(decodeRings(KR.muni),{pane:'krbg',renderer:bgRenderer,interactive:false,
-  fill:false,color:'#C3CEDA',weight:.7,opacity:.9}).addTo(map);
-const provLine=L.polygon(provRings,{pane:'krbg',renderer:bgRenderer,interactive:false,
-  fill:false,color:'#8FA3B8',weight:1.3,opacity:.95}).addTo(map);
-function styleBoundaries(dark){
-  landPoly.setStyle({fillColor:dark?'#16233A':'#F7F5EC',color:dark?'#3D5578':'#8FA3B8'});
-  muniPoly.setStyle({color:dark?'#26395A':'#C3CEDA'});
-  provLine.setStyle({color:dark?'#3D5578':'#8FA3B8'});
-}
-styleBoundaries(document.documentElement.dataset.theme==='dark');
-
-const labelLayer=L.layerGroup().addTo(map);
-let tilesLoaded=false;
-function geoLabel(lat,lon,text,cls){
-  return L.marker([lat,lon],{interactive:false,keyboard:false,
-    icon:L.divIcon({className:'',iconSize:[0,0],
-      html:`<div class="geo-label ${cls}">${esc(text)}</div>`})});
-}
-function refreshLabels(){
-  const z=map.getZoom();
-  labelLayer.clearLayers();
-  if(z<=10.5){
-    KR.sidoLabels.forEach(([name,lat,lon,tier])=>{
-      if(tier===2&&z<7.5)return;
-      labelLayer.addLayer(geoLabel(lat,lon,name,'sido-label'));
+  /* 행정구역 벡터 배경 (타일 아래, 타일 차단 시 폴백) */
+  function decodeRings(rings){
+    return rings.map(enc=>{
+      let x=enc[0],y=enc[1];
+      const pts=[[y/10000,x/10000]];
+      for(let i=2;i<enc.length;i+=2){x+=enc[i];y+=enc[i+1];pts.push([y/10000,x/10000]);}
+      return pts;
     });
   }
-  if(z>=10.5&&z<=15){
-    const b=map.getBounds().pad(0.1);
-    KR.muniLabels.forEach(([name,lat,lon])=>{
-      if(b.contains([lat,lon]))labelLayer.addLayer(geoLabel(lat,lon,name,'muni-label'));
-    });
+  map.createPane('krbg');
+  map.getPane('krbg').style.zIndex=150;
+  map.getPane('krbg').style.pointerEvents='none';
+  const bgRenderer=L.canvas({pane:'krbg',padding:.5});
+  const provRings=decodeRings(KR.prov);
+  const landPoly=L.polygon(provRings,{pane:'krbg',renderer:bgRenderer,interactive:false,
+    fillColor:'#F7F5EC',fillOpacity:1,color:'#8FA3B8',weight:1.2,opacity:.9}).addTo(map);
+  const muniPoly=L.polygon(decodeRings(KR.muni),{pane:'krbg',renderer:bgRenderer,interactive:false,
+    fill:false,color:'#C3CEDA',weight:.7,opacity:.9}).addTo(map);
+  const provLine=L.polygon(provRings,{pane:'krbg',renderer:bgRenderer,interactive:false,
+    fill:false,color:'#8FA3B8',weight:1.3,opacity:.95}).addTo(map);
+  function styleBoundaries(dark){
+    landPoly.setStyle({fillColor:dark?'#16233A':'#F7F5EC',color:dark?'#3D5578':'#8FA3B8'});
+    muniPoly.setStyle({color:dark?'#26395A':'#C3CEDA'});
+    provLine.setStyle({color:dark?'#3D5578':'#8FA3B8'});
   }
-  if(tilesLoaded)labelLayer.eachLayer(m=>m.setOpacity(0));
-}
-refreshLabels();
+  let currentTheme=document.documentElement.dataset.theme==='dark'?'dark':'light';
+  styleBoundaries(currentTheme==='dark');
 
-/* 배경 지도: 순수 Leaflet 래스터 타일.
-   개요 줌(<=13.5)은 Esri World Gray(연한 회색 미니멀, Positron 느낌) +
-   라벨 오버레이, 상세 줌(>13.5)은 Esri 회색 타일이 한국에서 z14부터
-   비어 있어 OSM 표준 타일에 CSS 필터를 입혀 쓴다. 키 불필요.
-   타일 로드 실패 시 행정구역 벡터 배경이 그대로 보인다. */
-const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
-const TILE_DEFS={
-  light:{
-    gray:[ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-          ESRI+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
-    osmClass:'tiles-light'},
-  dark:{
-    gray:[ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
-          ESRI+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
-    osmClass:'tiles-dark'}
-};
-map.attributionControl.addAttribution(
-  'Tiles © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> — Esri, DeLorme, NAVTEQ · '+
-  '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors');
-let tileLayers=[],tileKey='',tileErrors=0,tileNoticeShown=false;
-function tileFailNotice(){
-  if(tileNoticeShown||tilesLoaded)return;tileNoticeShown=true;
-  toast('지도 타일을 불러오지 못해 행정구역 배경으로 표시 중이에요.');
-}
-function setTiles(theme){
-  const detail=map.getZoom()>13.5;
-  const key=theme+(detail?'-osm':'-gray');
-  if(key===tileKey)return;tileKey=key;
-  tileLayers.forEach(l=>map.removeLayer(l));tileLayers=[];
-  const def=TILE_DEFS[theme]||TILE_DEFS.light;
-  const opts={maxZoom:19,updateWhenIdle:true,keepBuffer:2};
-  const layers=detail
-    ?[L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {...opts,className:def.osmClass})]
-    :def.gray.map((u,i)=>L.tileLayer(u,{...opts,maxNativeZoom:13,
-        opacity:i?0.9:1}));
-  layers.forEach(l=>{
-    l.on('tileload',()=>{
-      if(!tilesLoaded){tilesLoaded=true;
-        labelLayer.eachLayer(m=>m.setOpacity(0));}
+  const labelLayer=L.layerGroup().addTo(map);
+  let tilesLoaded=false;
+  function geoLabel(lat,lon,text,cls){
+    return L.marker([lat,lon],{interactive:false,keyboard:false,
+      icon:L.divIcon({className:'',iconSize:[0,0],
+        html:`<div class="geo-label ${cls}">${esc(text)}</div>`})});
+  }
+  function refreshLabels(){
+    const z=map.getZoom();
+    labelLayer.clearLayers();
+    if(z<=10.5){
+      KR.sidoLabels.forEach(([name,lat,lon,tier])=>{
+        if(tier===2&&z<7.5)return;
+        labelLayer.addLayer(geoLabel(lat,lon,name,'sido-label'));
+      });
+    }
+    if(z>=10.5&&z<=15){
+      const b=map.getBounds().pad(0.1);
+      KR.muniLabels.forEach(([name,lat,lon])=>{
+        if(b.contains([lat,lon]))labelLayer.addLayer(geoLabel(lat,lon,name,'muni-label'));
+      });
+    }
+    if(tilesLoaded)labelLayer.eachLayer(m=>m.setOpacity(0));
+  }
+  refreshLabels();
+
+  /* 배경 지도: 순수 Leaflet 래스터 타일.
+     개요 줌(<=13.5)은 Esri World Gray(연한 회색 미니멀, Positron 느낌) +
+     라벨 오버레이, 상세 줌(>13.5)은 Esri 회색 타일이 한국에서 z14부터
+     비어 있어 OSM 표준 타일에 CSS 필터를 입혀 쓴다. 키 불필요.
+     타일 로드 실패 시 행정구역 벡터 배경이 그대로 보인다. */
+  const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+  const TILE_DEFS={
+    light:{
+      gray:[ESRI+'World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            ESRI+'World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
+      osmClass:'tiles-light'},
+    dark:{
+      gray:[ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+            ESRI+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}'],
+      osmClass:'tiles-dark'}
+  };
+  map.attributionControl.addAttribution(
+    'Tiles © <a href="https://www.esri.com" target="_blank" rel="noopener">Esri</a> — Esri, DeLorme, NAVTEQ · '+
+    '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors');
+  let tileLayers=[],tileKey='',tileErrors=0,tileNoticeShown=false;
+  function tileFailNotice(){
+    if(tileNoticeShown||tilesLoaded)return;tileNoticeShown=true;
+    toast('지도 타일을 불러오지 못해 행정구역 배경으로 표시 중이에요.');
+  }
+  function setTiles(theme){
+    const detail=map.getZoom()>13.5;
+    const key=theme+(detail?'-osm':'-gray');
+    if(key===tileKey)return;tileKey=key;
+    tileLayers.forEach(l=>map.removeLayer(l));tileLayers=[];
+    const def=TILE_DEFS[theme]||TILE_DEFS.light;
+    const opts={maxZoom:19,updateWhenIdle:true,keepBuffer:2};
+    const layers=detail
+      ?[L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          {...opts,className:def.osmClass})]
+      :def.gray.map((u,i)=>L.tileLayer(u,{...opts,maxNativeZoom:13,
+          opacity:i?0.9:1}));
+    layers.forEach(l=>{
+      l.on('tileload',()=>{
+        if(!tilesLoaded){tilesLoaded=true;
+          labelLayer.eachLayer(m=>m.setOpacity(0));}
+      });
+      l.on('tileerror',()=>{if(++tileErrors>=8)tileFailNotice();});
+      l.addTo(map);tileLayers.push(l);
     });
-    l.on('tileerror',()=>{if(++tileErrors>=8)tileFailNotice();});
-    l.addTo(map);tileLayers.push(l);
-  });
-  /* 타일이 행정구역 배경(zIndex 150) 위, 마커 아래에 오도록 */
-  tileLayers.forEach(l=>l.bringToBack());
+    /* 타일이 행정구역 배경(zIndex 150) 위, 마커 아래에 오도록 */
+    tileLayers.forEach(l=>l.bringToBack());
+  }
+  setTiles(currentTheme);
+  map.on('zoomend',()=>setTiles(currentTheme));
+  const tileFailTimer=setTimeout(tileFailNotice,9000);
+
+  const cluster=(typeof L.markerClusterGroup==='function')
+    ?L.markerClusterGroup({maxClusterRadius:54,disableClusteringAtZoom:15,
+        spiderfyOnMaxZoom:true,showCoverageOnHover:false,chunkedLoading:true,
+        iconCreateFunction:c=>{
+          const n=c.getChildCount();
+          const s=n>=100?52:n>=30?46:40;
+          return L.divIcon({className:'marker-cluster',iconSize:[s,s],
+            html:`<div style="width:${s-8}px;height:${s-8}px;line-height:${s-8}px"><span>${n}</span></div>`});
+        }})
+    :L.layerGroup();
+  map.addLayer(cluster);
+  const markerByRank=new Map();
+  const markerCache=new Map();
+  let shownRanks=new Set();
+  let currentOnSelect=null,meMarker=null;
+
+  function pinIcon(p,sel){
+    return L.divIcon({className:'',iconSize:[0,0],iconAnchor:[0,0],html:pinHtml(p,sel)});
+  }
+
+  return {
+    engineName:'leaflet',
+    getZoom(){return map.getZoom();},
+    getView(){const c=map.getCenter();return{center:[c.lat,c.lng],zoom:map.getZoom()};},
+    getBoundsPad(padRatio){
+      const b=map.getBounds().pad(padRatio);
+      return {contains:(lat,lon)=>b.contains([lat,lon])};
+    },
+    flyTo(lat,lon,zoom,durationSec){
+      map.flyTo([lat,lon],zoom,{duration:durationSec||0.8});
+    },
+    flyToBounds(pts,maxZoom){
+      if(!pts||!pts.length)return;
+      if(pts.length===1){map.flyTo(pts[0],maxZoom,{duration:.85});return;}
+      map.flyToBounds(L.latLngBounds(pts).pad(0.12),{duration:.85,maxZoom});
+    },
+    invalidateSize(){map.invalidateSize();},
+    setTheme(theme){
+      currentTheme=theme;
+      styleBoundaries(theme==='dark');
+      setTiles(theme);
+    },
+    setMeMarker(lat,lon){
+      if(meMarker)meMarker.remove();
+      meMarker=L.marker([lat,lon],{interactive:false,
+        icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
+          html:'<div class="me-dot"></div>'})}).addTo(map);
+    },
+    updatePlaceIcon(place,isSelected){
+      const m=markerCache.get(place.rank);
+      if(!m)return;
+      m.setIcon(pinIcon(place,isSelected));
+      m._sel=isSelected;
+      m.setZIndexOffset(isSelected?10000:place.authors);
+    },
+    syncMarkers(shown,selected,onSelect){
+      currentOnSelect=onSelect;
+      const selRank=selected?selected.rank:null;
+      const nextRanks=new Set(shown.map(p=>p.rank));
+      const toRemove=[],toAdd=[];
+      shownRanks.forEach(r=>{if(!nextRanks.has(r))toRemove.push(markerCache.get(r));});
+      shown.forEach(p=>{
+        const isSel=selRank===p.rank;
+        let m=markerCache.get(p.rank);
+        if(!m){
+          m=L.marker([p.dlat,p.dlon],{icon:pinIcon(p,isSel),title:p.name,
+            zIndexOffset:isSel?10000:p.authors});
+          m._sel=isSel;
+          m.on('click',()=>{if(currentOnSelect)currentOnSelect(p);});
+          markerCache.set(p.rank,m);
+        }else if(m._sel!==isSel){
+          m.setIcon(pinIcon(p,isSel));
+          m._sel=isSel;
+          m.setZIndexOffset(isSel?10000:p.authors);
+        }
+        if(!shownRanks.has(p.rank))toAdd.push(m);
+      });
+      if(toRemove.length){
+        if(typeof cluster.removeLayers==='function')cluster.removeLayers(toRemove);
+        else toRemove.forEach(m=>cluster.removeLayer(m));
+      }
+      if(toAdd.length){
+        if(typeof cluster.addLayers==='function')cluster.addLayers(toAdd);
+        else toAdd.forEach(m=>cluster.addLayer(m));
+      }
+      shownRanks=nextRanks;
+      markerByRank.clear();
+      shown.forEach(p=>markerByRank.set(p.rank,markerCache.get(p.rank)));
+      $('map').classList.toggle('show-names',map.getZoom()>=14);
+    },
+    highlightPlace(rank,on){
+      const m=markerByRank.get(rank);
+      if(!m||!m.getElement)return;
+      const pinEl=m.getElement();
+      const pin=pinEl&&pinEl.querySelector('.pin');
+      if(pin)pin.classList.toggle('hl',on);
+    },
+    onViewportChange(cb){
+      map.on('moveend zoomend',()=>{refreshLabels();cb();});
+    },
+    destroy(){
+      clearTimeout(tileFailTimer);
+      map.remove();
+      el.className='';
+      el.removeAttribute('style');
+      el.innerHTML='';
+      $('map').classList.remove('show-names');
+    }
+  };
 }
-setTiles(document.documentElement.dataset.theme);
-map.on('zoomend',()=>setTiles(document.documentElement.dataset.theme));
-setTimeout(tileFailNotice,9000);
-window.__onTheme=t=>{styleBoundaries(t==='dark');setTiles(t);};
+
+function createNaverMapEngine(el,initialView){
+  const map=new naver.maps.Map(el,{
+    center:new naver.maps.LatLng(initialView.center[0],initialView.center[1]),
+    zoom:Math.round(initialView.zoom),
+    minZoom:6,
+    maxZoom:19,
+    zoomControl:!isMobile(),
+    zoomControlOptions:{
+      position:naver.maps.Position.RIGHT_BOTTOM,
+      style:naver.maps.ZoomControlStyle.SMALL
+    },
+    scaleControl:!isMobile(),
+    logoControl:true,
+    mapDataControl:true
+  });
+  const pinCache=new Map();
+  let activePinRanks=new Set();
+  const clusterPool=[];
+  let activeClusters=0;
+  let currentOnSelect=null;
+  let meMarker=null;
+  const mapListeners=[];
+
+  function clusterHtml(n,s){
+    return `<div class="nm-cluster" style="width:${s}px;height:${s}px"><div style="width:${s-8}px;height:${s-8}px"><span>${n}</span></div></div>`;
+  }
+  function hideAllClusters(){
+    for(let i=0;i<activeClusters;i++)clusterPool[i].marker.setMap(null);
+    activeClusters=0;
+  }
+  function renderPins(pins,selRank){
+    const nextRanks=new Set(pins.map(p=>p.rank));
+    activePinRanks.forEach(r=>{
+      if(!nextRanks.has(r)){
+        const m=pinCache.get(r);
+        if(m)m.setMap(null);
+      }
+    });
+    for(const p of pins){
+      const isSel=selRank===p.rank;
+      let m=pinCache.get(p.rank);
+      if(!m){
+        m=new naver.maps.Marker({
+          position:new naver.maps.LatLng(p.dlat,p.dlon),
+          zIndex:isSel?10000:p.authors,
+          icon:{content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)}
+        });
+        m._sel=isSel;
+        naver.maps.Event.addListener(m,'click',()=>{if(currentOnSelect)currentOnSelect(p);});
+        pinCache.set(p.rank,m);
+      }else if(m._sel!==isSel){
+        m.setIcon({content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)});
+        m.setZIndex(isSel?10000:p.authors);
+        m._sel=isSel;
+      }
+      if(!activePinRanks.has(p.rank))m.setMap(map);
+    }
+    activePinRanks=nextRanks;
+  }
+
+  const api={
+    engineName:'naver',
+    getZoom(){return map.getZoom();},
+    getView(){
+      const c=map.getCenter();
+      const lat=typeof c.lat==='function'?c.lat():c.y;
+      const lng=typeof c.lng==='function'?c.lng():c.x;
+      return{center:[lat,lng],zoom:map.getZoom()};
+    },
+    getBoundsPad(padRatio){
+      const b=map.getBounds();
+      if(!b||typeof b.getSW!=='function')return{contains:()=>true};
+      const sw=b.getSW(),ne=b.getNE();
+      const swLat=typeof sw.lat==='function'?sw.lat():sw.y;
+      const swLng=typeof sw.lng==='function'?sw.lng():sw.x;
+      const neLat=typeof ne.lat==='function'?ne.lat():ne.y;
+      const neLng=typeof ne.lng==='function'?ne.lng():ne.x;
+      const dLat=(neLat-swLat)*padRatio,dLng=(neLng-swLng)*padRatio;
+      const minLat=swLat-dLat,maxLat=neLat+dLat;
+      const minLng=swLng-dLng,maxLng=neLng+dLng;
+      return{
+        contains(lat,lon){
+          return lat>=minLat&&lat<=maxLat&&lon>=minLng&&lon<=maxLng;
+        }
+      };
+    },
+    flyTo(lat,lon,zoom,durationSec){
+      map.morph(new naver.maps.LatLng(lat,lon),Math.round(zoom),
+        {duration:Math.round((durationSec||0.8)*1000)});
+    },
+    flyToBounds(pts,maxZoom){
+      if(!pts||!pts.length)return;
+      if(pts.length===1){
+        api.flyTo(pts[0][0],pts[0][1],maxZoom,0.85);
+        return;
+      }
+      let minLat=Infinity,maxLat=-Infinity,minLng=Infinity,maxLng=-Infinity;
+      for(const [lat,lon] of pts){
+        if(lat<minLat)minLat=lat;if(lat>maxLat)maxLat=lat;
+        if(lon<minLng)minLng=lon;if(lon>maxLng)maxLng=lon;
+      }
+      const padLat=Math.max(maxLat-minLat,0.002)*0.12;
+      const padLng=Math.max(maxLng-minLng,0.002)*0.12;
+      const bounds=new naver.maps.LatLngBounds(
+        new naver.maps.LatLng(minLat-padLat,minLng-padLng),
+        new naver.maps.LatLng(maxLat+padLat,maxLng+padLng)
+      );
+      map.fitBounds(bounds,{top:48,right:48,bottom:isMobile()?240:64,left:48});
+      naver.maps.Event.once(map,'idle',()=>{
+        if(map.getZoom()>maxZoom)map.setZoom(maxZoom);
+      });
+    },
+    invalidateSize(){
+      const host=$('map');
+      const w=host?host.clientWidth:el.clientWidth;
+      const h=host?host.clientHeight:el.clientHeight;
+      if(w>0&&h>0&&typeof map.setSize==='function')map.setSize(new naver.maps.Size(w,h));
+    },
+    setTheme(theme){
+      $('map').classList.toggle('naver-dark',theme==='dark');
+    },
+    setMeMarker(lat,lon){
+      const pos=new naver.maps.LatLng(lat,lon);
+      if(meMarker){meMarker.setPosition(pos);return;}
+      meMarker=new naver.maps.Marker({
+        position:pos,
+        map,
+        clickable:false,
+        zIndex:9999,
+        icon:{content:'<div class="me-dot-wrap"><div class="me-dot"></div></div>',
+          anchor:new naver.maps.Point(0,0)}
+      });
+    },
+    updatePlaceIcon(place,isSelected){
+      const m=pinCache.get(place.rank);
+      if(!m)return;
+      m.setIcon({content:pinHtml(place,isSelected),anchor:new naver.maps.Point(0,0)});
+      m.setZIndex(isSelected?10000:place.authors);
+      m._sel=isSelected;
+    },
+    syncMarkers(shown,selected,onSelect){
+      currentOnSelect=onSelect;
+      const zoom=map.getZoom();
+      const selRank=selected?selected.rank:null;
+      $('map').classList.toggle('show-names',zoom>=14);
+      const proj=zoom<15&&typeof map.getProjection==='function'?map.getProjection():null;
+      if(zoom>=15||!proj||typeof proj.fromCoordToOffset!=='function'){
+        hideAllClusters();
+        renderPins(shown,selRank);
+        return;
+      }
+      const CELL=54,CELL_SQ=CELL*CELL;
+      const grid=new Map(),groups=[],singlePins=[];
+      let selIncluded=false;
+      for(const p of shown){
+        if(selRank===p.rank){
+          singlePins.push(p);
+          selIncluded=true;
+          continue;
+        }
+        const pt=proj.fromCoordToOffset(new naver.maps.LatLng(p.dlat,p.dlon));
+        const gx=Math.floor(pt.x/CELL),gy=Math.floor(pt.y/CELL);
+        let bestG=null,bestD2=CELL_SQ;
+        for(let dx=-1;dx<=1;dx++){
+          for(let dy=-1;dy<=1;dy++){
+            const bucket=grid.get((gx+dx)+','+(gy+dy));
+            if(!bucket)continue;
+            for(const gi of bucket){
+              const g=groups[gi];
+              const vx=pt.x-g.pt.x,vy=pt.y-g.pt.y;
+              const d2=vx*vx+vy*vy;
+              if(d2<bestD2){bestD2=d2;bestG=g;}
+            }
+          }
+        }
+        if(bestG){
+          bestG.items.push(p);
+          bestG.sumLat+=p.dlat;
+          bestG.sumLon+=p.dlon;
+        }else{
+          const gi=groups.length;
+          groups.push({pt,items:[p],sumLat:p.dlat,sumLon:p.dlon});
+          const key=gx+','+gy;
+          if(!grid.has(key))grid.set(key,[]);
+          grid.get(key).push(gi);
+        }
+      }
+      const clusterGroups=[];
+      for(const g of groups){
+        if(g.items.length===1)singlePins.push(g.items[0]);
+        else clusterGroups.push(g);
+      }
+      renderPins(singlePins,selIncluded?selRank:null);
+      const prevActive=activeClusters;
+      for(let i=0;i<clusterGroups.length;i++){
+        const g=clusterGroups[i];
+        const n=g.items.length;
+        const s=n>=100?52:n>=30?46:40;
+        const pos=new naver.maps.LatLng(g.sumLat/n,g.sumLon/n);
+        let entry=clusterPool[i];
+        if(!entry){
+          const marker=new naver.maps.Marker({
+            position:pos,
+            map,
+            zIndex:500+n,
+            icon:{content:clusterHtml(n,s),anchor:new naver.maps.Point(0,0)}
+          });
+          entry={marker,items:g.items,n,s};
+          naver.maps.Event.addListener(marker,'click',()=>{
+            const items=entry.items;
+            if(!items||!items.length)return;
+            let minLat=Infinity,maxLat=-Infinity,minLng=Infinity,maxLng=-Infinity,sLat=0,sLon=0;
+            for(const p of items){
+              if(p.dlat<minLat)minLat=p.dlat;if(p.dlat>maxLat)maxLat=p.dlat;
+              if(p.dlon<minLng)minLng=p.dlon;if(p.dlon>maxLng)maxLng=p.dlon;
+              sLat+=p.dlat;sLon+=p.dlon;
+            }
+            if(Math.max(maxLat-minLat,maxLng-minLng)<0.0008){
+              api.flyTo(sLat/items.length,sLon/items.length,Math.min(15,map.getZoom()+2),0.6);
+            }else{
+              api.flyToBounds(items.map(p=>[p.dlat,p.dlon]),16);
+            }
+          });
+          clusterPool.push(entry);
+        }else{
+          entry.items=g.items;
+          entry.marker.setPosition(pos);
+          entry.marker.setZIndex(500+n);
+          if(entry.n!==n||entry.s!==s){
+            entry.n=n;entry.s=s;
+            entry.marker.setIcon({content:clusterHtml(n,s),anchor:new naver.maps.Point(0,0)});
+          }
+          if(i>=prevActive)entry.marker.setMap(map);
+        }
+      }
+      for(let i=clusterGroups.length;i<prevActive;i++){
+        clusterPool[i].marker.setMap(null);
+      }
+      activeClusters=clusterGroups.length;
+    },
+    highlightPlace(rank,on){
+      if(!activePinRanks.has(rank))return;
+      const m=pinCache.get(rank);
+      if(!m)return;
+      const dom=typeof m.getElement==='function'?m.getElement():null;
+      const pin=dom&&dom.querySelector('.pin');
+      if(pin)pin.classList.toggle('hl',on);
+      const p=PLACES[rank-1];
+      const isSel=state.selected&&state.selected.rank===rank;
+      m.setZIndex(on?9500:(isSel?10000:(p?p.authors:1)));
+    },
+    onViewportChange(cb){
+      mapListeners.push(naver.maps.Event.addListener(map,'idle',cb));
+      mapListeners.push(naver.maps.Event.addListener(map,'zoom_changed',()=>{
+        $('map').classList.toggle('show-names',map.getZoom()>=14);
+      }));
+    },
+    destroy(){
+      if(typeof naver.maps.Event.removeListener==='function'){
+        mapListeners.forEach(l=>naver.maps.Event.removeListener(l));
+      }
+      mapListeners.length=0;
+      const clearInst=typeof naver.maps.Event.clearInstanceListeners==='function';
+      pinCache.forEach(m=>{if(clearInst)naver.maps.Event.clearInstanceListeners(m);m.setMap(null);});
+      pinCache.clear();
+      activePinRanks.clear();
+      clusterPool.forEach(e=>{if(clearInst)naver.maps.Event.clearInstanceListeners(e.marker);e.marker.setMap(null);});
+      clusterPool.length=0;
+      activeClusters=0;
+      if(meMarker){meMarker.setMap(null);meMarker=null;}
+      try{map.destroy();}catch(e){}
+      $('map').classList.remove('naver-dark','show-names');
+      el.className='';
+      el.removeAttribute('style');
+      el.innerHTML='';
+    }
+  };
+  return api;
+}
 
 /* ---------- 상태 ---------- */
 const state={sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',nearbyKm:0,
   selected:null,userLoc:null,listLimit:PAGE};
-const cluster=(typeof L.markerClusterGroup==='function')
-  ?L.markerClusterGroup({maxClusterRadius:54,disableClusteringAtZoom:15,
-      spiderfyOnMaxZoom:true,showCoverageOnHover:false,chunkedLoading:true,
-      iconCreateFunction:c=>{
-        const n=c.getChildCount();
-        const s=n>=100?52:n>=30?46:40;
-        return L.divIcon({className:'marker-cluster',iconSize:[s,s],
-          html:`<div style="width:${s-8}px;height:${s-8}px;line-height:${s-8}px"><span>${n}</span></div>`});
-      }})
-  :L.layerGroup();
-map.addLayer(cluster);
-const markerByRank=new Map();
-const markerCache=new Map();
-let shownRanks=new Set();
 /* 동일 좌표 가게(21개 그룹·50곳)는 작은 원형 오프셋으로 펼쳐
    확대 시 각각 클릭할 수 있게 한다. 원본 좌표는 상세 링크용으로 유지. */
 (function jitterDuplicates(){
@@ -682,46 +1085,18 @@ function sorted(list){
   }
   return [...list].sort((a,b)=>b.authors-a.authors);
 }
-function pinIcon(p){
-  const tier=p.authors>=50?'t1':p.authors>=20?'t2':'t3';
-  const sel=state.selected&&state.selected.rank===p.rank;
-  return L.divIcon({className:'',iconSize:[0,0],iconAnchor:[0,0],
-    html:`<div class="pin-wrap${sel?' sel':''}" style="transform:translate(-50%,-50%)">
-      <div class="pin ${tier}${sel?' sel':''}" data-rank="${p.rank}">
-        <span class="pname">${esc(p.name)}</span>${p.authors}
-      </div></div>`});
-}
 function refresh(){
+  if(!mapApi)return;
   const base=filtered();
-  const b=map.getBounds().pad(0.04);
-  const inView=base.filter(p=>b.contains([p.dlat,p.dlon]));
-  const capNow=map.getZoom()>=14?300:Infinity;
+  const b=mapApi.getBoundsPad(0.04);
+  const inView=base.filter(p=>b.contains(p.dlat,p.dlon));
+  const capNow=mapApi.getZoom()>=14?300:Infinity;
   let shown=[...inView].sort((a,b2)=>b2.authors-a.authors).slice(0,capNow);
-  if(state.selected&&b.contains([state.selected.dlat,state.selected.dlon])
+  if(state.selected&&b.contains(state.selected.dlat,state.selected.dlon)
      &&!shown.includes(state.selected)){
     shown=shown.slice(0,CAP-1).concat(state.selected);
   }
-  /* 마커 diff: 바뀐 것만 추가/제거하고 기존 마커는 재사용 */
-  const nextRanks=new Set(shown.map(p=>p.rank));
-  const toRemove=[],toAdd=[];
-  shownRanks.forEach(r=>{if(!nextRanks.has(r))toRemove.push(markerCache.get(r));});
-  shown.forEach(p=>{
-    if(shownRanks.has(p.rank))return;
-    let m=markerCache.get(p.rank);
-    if(!m){
-      m=L.marker([p.dlat,p.dlon],{icon:pinIcon(p),title:p.name,
-        zIndexOffset:p.authors});
-      m.on('click',()=>selectPlace(p,{fly:false}));
-      markerCache.set(p.rank,m);
-    }
-    toAdd.push(m);
-  });
-  if(toRemove.length)cluster.removeLayers(toRemove);
-  if(toAdd.length)cluster.addLayers(toAdd);
-  shownRanks=nextRanks;
-  markerByRank.clear();
-  shown.forEach(p=>markerByRank.set(p.rank,markerCache.get(p.rank)));
-  document.getElementById('map').classList.toggle('show-names',map.getZoom()>=14);
+  mapApi.syncMarkers(shown,state.selected,p=>selectPlace(p,{fly:false}));
   const listBase=(state.viewportOnly&&!modeActive())?inView:base;
   updateBanner();
   const list=sorted(listBase);
@@ -797,36 +1172,31 @@ function renderList(list,baseCount,inViewCount){
   });
 })();
 function highlightPin(p,on){
-  const m=markerByRank.get(p.rank);
-  if(!m||!m.getElement)return;
-  const el=m.getElement();
-  const pin=el&&el.querySelector('.pin');
-  if(pin)pin.classList.toggle('hl',on);
+  if(mapApi&&p)mapApi.highlightPlace(p.rank,on);
 }
 let refreshTimer,refreshRaf=0;
 function scheduleRefresh(ms=70){
   clearTimeout(refreshTimer);
   refreshTimer=setTimeout(()=>{
     cancelAnimationFrame(refreshRaf);
-    refreshRaf=requestAnimationFrame(()=>{refreshLabels();refresh();});
+    refreshRaf=requestAnimationFrame(()=>{if(mapApi)refresh();});
   },ms);
 }
-map.on('moveend zoomend',()=>scheduleRefresh(60));
-window.addEventListener('resize',()=>{map.invalidateSize();scheduleRefresh(140);});
-window.addEventListener('load',()=>{map.invalidateSize();scheduleRefresh(30);});
-setTimeout(()=>{map.invalidateSize();refresh();},450);
+function attachMapEvents(){
+  if(mapApi)mapApi.onViewportChange(()=>scheduleRefresh(60));
+}
+window.addEventListener('resize',()=>{if(mapApi){mapApi.invalidateSize();scheduleRefresh(140);}});
+window.addEventListener('load',()=>{if(mapApi){mapApi.invalidateSize();scheduleRefresh(30);}});
 
 /* ---------- 선택 / 상세 ---------- */
 function selectPlace(p,{fly}){
   const prev=state.selected;
   state.selected=p;
   [prev,p].forEach(x=>{
-    if(!x)return;
-    const m=markerCache.get(x.rank);
-    if(m)m.setIcon(pinIcon(x));
+    if(x&&mapApi)mapApi.updatePlaceIcon(x,x===p);
   });
-  if(fly){
-    map.flyTo([p.dlat,p.dlon],Math.max(map.getZoom(),15),{duration:.85});
+  if(fly&&mapApi){
+    mapApi.flyTo(p.dlat,p.dlon,Math.max(mapApi.getZoom(),15),.85);
   }
   openDetail(p);
   scheduleRefresh(30);
@@ -883,7 +1253,9 @@ function openDetail(p){
 function closeDetail(){
   $('detail').classList.remove('open');
   $('listView').style.display='flex';
+  const prev=state.selected;
   state.selected=null;
+  if(prev&&mapApi)mapApi.updatePlaceIcon(prev,false);
   try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
   refresh();
 }
@@ -904,7 +1276,7 @@ chipGroup('sidoChips','sido',v=>{
   state.sido='';state.menu='';state.nearbyKm=0;
   if(!v){state.region='';state.listLimit=PAGE;
     try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
-    map.flyTo(KOREA.center,isMobile()?6.5:KOREA.zoom,{duration:.8});return;}
+    if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);return;}
   applyRegion(v,false);
 });
 function applyRegion(name,fly=true){
@@ -912,13 +1284,13 @@ function applyRegion(name,fly=true){
   state.listLimit=20;listSig='';
   try{history.replaceState(null,'','#region='+encodeURIComponent(name));}catch(e){}
   const pts=filtered().map(p=>[p.dlat,p.dlon]);
-  if(fly&&pts.length)map.flyToBounds(L.latLngBounds(pts).pad(0.12),{duration:.85,maxZoom:12});
+  if(fly&&pts.length&&mapApi)mapApi.flyToBounds(pts,12);
   if(isMobile())setSheet('half');
   refresh();
 }
 function applyMenu(menu){
   state.menu=menu;state.region='';state.nearbyKm=0;state.listLimit=PAGE;listSig='';
-  map.flyTo(KOREA.center,isMobile()?6.5:KOREA.zoom,{duration:.8});
+  if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
   if(isMobile())setSheet('half');
   refresh();
 }
@@ -1016,7 +1388,7 @@ document.querySelectorAll('#nearSeg button').forEach(b=>
     state.nearbyKm=+b.dataset.km;state.listLimit=PAGE;listSig='';
     document.querySelectorAll('#nearSeg button').forEach(x=>
       x.classList.toggle('on',x===b));
-    if(state.userLoc)map.flyTo(state.userLoc,state.nearbyKm<=1?15:state.nearbyKm<=3?13.5:12.5,{duration:.8});
+    if(state.userLoc&&mapApi)mapApi.flyTo(state.userLoc[0],state.userLoc[1],state.nearbyKm<=1?15:state.nearbyKm<=3?13.5:12.5,.8);
     refresh();
   }));
 function resetFilters(){
@@ -1027,7 +1399,7 @@ function resetFilters(){
   });
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
   $('vpToggle').classList.add('on');
-  map.flyTo(KOREA.center,isMobile()?6.5:KOREA.zoom,{duration:.8});
+  if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
   refresh();
 }
 
@@ -1138,7 +1510,7 @@ function pick(p){
     results.classList.remove('open');
     q.blur();
     resetFiltersSoft();
-    map.flyTo([p.area.lat,p.area.lon],p.area.zoom,{duration:.9});
+    if(mapApi)mapApi.flyTo(p.area.lat,p.area.lon,p.area.zoom,.9);
     toast(p.area.name+' 인근으로 이동했어요. 지도 안 가게를 확인해 보세요.');
     return;
   }
@@ -1178,17 +1550,15 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- 현위치 ---------- */
-let meMarker=null;
 function locate(fly=true,onOk=null){
   if(!navigator.geolocation){toast('이 브라우저에서는 현위치를 쓸 수 없어요.');return;}
   toast('현위치를 찾는 중이에요…');
   navigator.geolocation.getCurrentPosition(pos=>{
     state.userLoc=[pos.coords.latitude,pos.coords.longitude];
-    if(meMarker)meMarker.remove();
-    meMarker=L.marker(state.userLoc,{interactive:false,
-      icon:L.divIcon({className:'',iconSize:[18,18],iconAnchor:[9,9],
-        html:'<div class="me-dot"></div>'})}).addTo(map);
-    if(fly)map.flyTo(state.userLoc,14,{duration:.9});
+    if(mapApi){
+      mapApi.setMeMarker(state.userLoc[0],state.userLoc[1]);
+      if(fly)mapApi.flyTo(state.userLoc[0],state.userLoc[1],14,.9);
+    }
     refresh();
     if(onOk)onOk();
   },()=>toast('위치 권한이 필요해요. 브라우저 주소창의 위치 권한을 허용해 주세요.'),{timeout:8000});
@@ -1280,7 +1650,9 @@ $('infoBtn').addEventListener('click',()=>{
       <p>방송에 나온 가게가 아니라, 스튜디오 수제 또간집 전 회차 댓글에서 구독자들이 직접 추천한 가게를 모았어요. 마커와 순위의 숫자는 추천한 사람 수예요.</p>
       <p>추천 ${META.minAuthors}명 이상이고 소상공인시장진흥공단 상가(상권)정보로 실존이 확인된 ${META.total.toLocaleString()}곳만 보여줘요. 확대했을 때는 화면 안 가게 중 추천순 상위 300곳까지 마커로 표시해요.</p>
       <p>댓글 추천 수는 맛의 보증이 아니고, 폐업·이전이 늦게 반영될 수 있어요. 방문 전 영업 여부를 확인하세요.</p>
-      <p>지도 타일을 불러오지 못하는 환경에서는 통계청 행정구역 경계(2018)를 배경으로 표시해요.</p>
+      <p>${mapApi&&mapApi.engineName==='naver'
+        ?'지도 배경은 네이버 지도(Web Dynamic Map)를 사용하며, 지도 연결이 원활하지 않으면 기본 지도(행정구역 경계)로 자동 전환돼요.'
+        :'지도 타일을 불러오지 못하는 환경에서는 통계청 행정구역 경계(2018)를 배경으로 표시해요.'}</p>
       <p style="color:var(--faint);font-size:13px">댓간집 · matjiplab</p>
     </div>`;
   overlay.classList.add('open');
@@ -1288,25 +1660,96 @@ $('infoBtn').addEventListener('click',()=>{
 });
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeInfo();});
 
-/* ---------- 시작 ---------- */
-refresh();
-const hashTheme=/theme=(dark|light)/.exec(location.hash);
-if(hashTheme)applyTheme(hashTheme[1]);
-const hashSido=/sido=([^&]+)/.exec(location.hash);
-if(hashSido){
-  const v=decodeURIComponent(hashSido[1]);
-  const chip=document.querySelector(`#sidoChips .chip[data-sido="${CSS.escape(v)}"]`);
-  if(chip)setTimeout(()=>chip.click(),200);
+/* ---------- 시작 및 엔진 부트스트랩 ---------- */
+function applyInitialHash(){
+  const hashSido=/sido=([^&]+)/.exec(location.hash);
+  if(hashSido){
+    const v=decodeURIComponent(hashSido[1]);
+    const chip=document.querySelector(`#sidoChips .chip[data-sido="${CSS.escape(v)}"]`);
+    if(chip)setTimeout(()=>chip.click(),200);
+  }
+  const hashRegion=/region=([^&]+)/.exec(location.hash);
+  if(hashRegion)setTimeout(()=>applyRegion(decodeURIComponent(hashRegion[1])),250);
+  const hashMenu=/menu=([^&]+)/.exec(location.hash);
+  if(hashMenu)setTimeout(()=>applyMenu(decodeURIComponent(hashMenu[1])),250);
+  const hashQ=/q=([^&]+)/.exec(location.hash);
+  if(hashQ){q.value=decodeURIComponent(hashQ[1]);renderResults();}
+  const hashPlace=/place=(\d+)/.exec(location.hash);
+  if(hashPlace){
+    const p=PLACES[+hashPlace[1]-1];
+    if(p)setTimeout(()=>selectPlace(p,{fly:true}),350);
+  }
 }
-const hashRegion=/region=([^&]+)/.exec(location.hash);
-if(hashRegion)setTimeout(()=>applyRegion(decodeURIComponent(hashRegion[1])),250);
-const hashMenu=/menu=([^&]+)/.exec(location.hash);
-if(hashMenu)setTimeout(()=>applyMenu(decodeURIComponent(hashMenu[1])),250);
-const hashQ=/q=([^&]+)/.exec(location.hash);
-if(hashQ){q.value=decodeURIComponent(hashQ[1]);renderResults();}
-const hashPlace=/place=(\d+)/.exec(location.hash);
-if(hashPlace){
-  const p=PLACES[+hashPlace[1]-1];
-  if(p)setTimeout(()=>selectPlace(p,{fly:true}),350);
+
+function bootApp(){
+  if(appBooted)return;
+  appBooted=true;
+  mapApi.setTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
+  attachMapEvents();
+  refresh();
+  setTimeout(()=>{if(mapApi)mapApi.invalidateSize();refresh();},450);
+  applyInitialHash();
 }
+
+function initMapEngine(){
+  const canvasEl=$('mapCanvas');
+  const initialView={center:[KOREA.center[0],KOREA.center[1]],zoom:isMobile()?6.5:KOREA.zoom};
+  if(!shouldTryNaver){
+    mapApi=createLeafletMapEngine(canvasEl,initialView);
+    bootApp();
+    return;
+  }
+  let fellBack=false,naverTimeout=0;
+  function fallbackToLeaflet(reason){
+    if(fellBack)return;
+    fellBack=true;
+    clearTimeout(naverTimeout);
+    let view=initialView;
+    if(mapApi){
+      try{view=mapApi.getView();}catch(e){}
+      try{mapApi.destroy();}catch(e){}
+      mapApi=null;
+    }
+    mapApi=createLeafletMapEngine(canvasEl,view);
+    mapApi.setTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
+    if(state.userLoc)mapApi.setMeMarker(state.userLoc[0],state.userLoc[1]);
+    if(!appBooted){
+      bootApp();
+    }else{
+      attachMapEvents();
+      listSig='';
+      refresh();
+    }
+    if(reason)toast(reason);
+  }
+  window.navermap_authFailure=()=>fallbackToLeaflet('네이버 지도 인증에 실패해 기본 지도로 전환했어요.');
+  const s=document.createElement('script');
+  s.async=true;
+  s.src='https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(naverKey);
+  s.onload=()=>{
+    if(fellBack)return;
+    clearTimeout(naverTimeout);
+    if(!(window.naver&&window.naver.maps)){
+      fallbackToLeaflet('네이버 지도를 불러오지 못해 기본 지도로 전환했어요.');
+      return;
+    }
+    try{
+      const engine=createNaverMapEngine(canvasEl,initialView);
+      if(fellBack){
+        try{engine.destroy();}catch(e){}
+        return;
+      }
+      mapApi=engine;
+      bootApp();
+    }catch(err){
+      fallbackToLeaflet('네이버 지도를 초기화하지 못해 기본 지도로 전환했어요.');
+    }
+  };
+  s.onerror=()=>fallbackToLeaflet('네이버 지도를 불러오지 못해 기본 지도로 전환했어요.');
+  naverTimeout=setTimeout(()=>{
+    if(!appBooted&&!fellBack)fallbackToLeaflet('네이버 지도 응답이 지연돼 기본 지도로 전환했어요.');
+  },6000);
+  document.head.appendChild(s);
+}
+initMapEngine();
 </script></body></html>
