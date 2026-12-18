@@ -1296,9 +1296,9 @@ html[data-theme="dark"] .info-letter-head{color:#FDBA74}
         <button type="button" class="basis-more" id="basisMoreBtn">자세히 ›</button>
       </div>
       <ul class="basis-list">
-        <li><span aria-hidden="true">🏆</span><span><b>또간집 1등집</b> · 또간집 유튜브 최종 1등 맛집</span></li>
-        <li><span aria-hidden="true">🎬</span><span><b>또간집 본편 출연</b> · 영상 본편·인터뷰 소개 맛집</span></li>
-        <li><span aria-hidden="true">💬</span><span><b>유튜브 댓글 언급</b> · 전 회차 댓글 수집 · 언급 횟수 표시</span></li>
+        <li><span aria-hidden="true">🏆</span><span><b>1등집</b> · 또간집 유튜브 최종 1등 맛집</span></li>
+        <li><span aria-hidden="true">🎬</span><span><b>본편 출연</b> · 또간집 유튜브 인터뷰 소개 맛집</span></li>
+        <li><span aria-hidden="true">💬</span><span><b>댓글 추천</b> · 전 회차 댓글 수집 후 추천 횟수 카운트</span></li>
       </ul>
     </div>
     <span class="note" id="note" hidden></span>
@@ -2705,16 +2705,16 @@ function renderMenuPicker(){
 $('menuBtn').addEventListener('click',()=>{
   toggleChipRow('menuChips','menuBtn',renderMenuPicker);
 });
-const TT_GROUP_ORDER=['인기','전체','서울','경기·인천','강원','충청·대전·세종','전라·광주','경상·부산·대구·울산','제주'];
-let rpGroup='인기';
+const TT_GROUP_ORDER=['전체','서울','경기·인천','강원','충청·대전·세종','전라·광주','경상·부산·대구·울산','제주'];
+let rpGroup='전체';
 function renderRegionPicker(){
   const query=norm($('regionSearch').value||'');
   const tabsEl=$('rpTabs'),gridEl=$('rpGrid');
   if(!tabsEl||!gridEl)return;
-  const grpCounts=new Map([['인기',Math.min(20,TT_REGIONS.length)],['전체',TT_REGIONS.length]]);
+  const grpCounts=new Map([['전체',TT_REGIONS.length]]);
   TT_REGIONS.forEach(r=>grpCounts.set(r.group,(grpCounts.get(r.group)||0)+1));
   tabsEl.innerHTML=TT_GROUP_ORDER.filter(g=>grpCounts.get(g)).map(g=>
-    `<button type="button" class="rp-tab${!query&&rpGroup===g?' on':''}" data-grp="${esc(g)}">${esc(g)}${g!=='인기'?' '+grpCounts.get(g):''}</button>`
+    `<button type="button" class="rp-tab${!query&&rpGroup===g?' on':''}" data-grp="${esc(g)}">${esc(g)} ${grpCounts.get(g)}</button>`
   ).join('');
   tabsEl.querySelectorAll('.rp-tab').forEach(t=>{
     t.onclick=()=>{rpGroup=t.dataset.grp;$('regionSearch').value='';renderRegionPicker();};
@@ -2723,8 +2723,6 @@ function renderRegionPicker(){
   if(query){
     items=TT_REGIONS.filter(r=>
       norm(r.name).includes(query)||(r.aliases||[]).some(a=>norm(a).includes(query))||norm(r.group).includes(query));
-  }else if(rpGroup==='인기'){
-    items=TT_REGIONS.slice(0,20);
   }else if(rpGroup==='전체'){
     items=TT_REGIONS;
   }else{
@@ -2931,6 +2929,29 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---------- 현위치 ---------- */
+function showLocHelp(fly,onOk){
+  const ov=$('overlay'),sh=$('sheet');
+  if(!ov||!sh){toast('위치 권한이 차단되어 있어요. 브라우저 설정에서 허용해 주세요.');return;}
+  sh.innerHTML=`
+    <button class="close" id="locClose" aria-label="닫기">✕</button>
+    <div class="info-body">
+      <h2>위치 권한이 꺼져 있어요</h2>
+      <p class="info-sub">한 번 위치 접근을 거부하면 브라우저 보안 정책상 OS 허용 팝업이 다시 자동으로 뜨지 않아요.</p>
+      <div class="info-notes" style="margin-bottom:14px">
+        <div class="info-note-item"><span class="ico" aria-hidden="true">📱</span><span><b>모바일(크롬·사파리)</b>: 주소창 왼쪽 아이콘(자물쇠/설정) → <b>위치</b>를 <b>허용</b>으로 바꾸고 다시 시도해 주세요. (iPhone은 <b>설정 › 개인정보 보호 › 위치 서비스 › Safari</b>도 확인)</span></div>
+        <div class="info-note-item"><span class="ico" aria-hidden="true">💻</span><span><b>PC 브라우저</b>: 주소창 왼쪽 사이트 정보 아이콘 → <b>위치 권한</b>을 <b>허용</b>으로 변경해 주세요.</span></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn primary" id="locRetryBtn" style="flex:1">허용했어요 · 다시 시도</button>
+        <button type="button" class="btn ghost" id="locCancelBtn">닫기</button>
+      </div>
+    </div>`;
+  ov.classList.add('open');
+  const close=()=>ov.classList.remove('open');
+  $('locClose').onclick=close;
+  $('locCancelBtn').onclick=close;
+  $('locRetryBtn').onclick=()=>{close();locate(fly,onOk);};
+}
 function locate(fly=true,onOk=null){
   if(!navigator.geolocation){toast('이 브라우저에서는 현위치를 쓸 수 없어요.');return;}
   toast('현위치를 찾는 중이에요…');
@@ -2942,7 +2963,15 @@ function locate(fly=true,onOk=null){
     }
     refresh();
     if(onOk)onOk();
-  },()=>toast('위치 권한이 필요해요. 브라우저 주소창의 위치 권한을 허용해 주세요.'),{timeout:8000});
+  },err=>{
+    if(err&&err.code===1){
+      showLocHelp(fly,onOk);
+    }else if(err&&err.code===3){
+      toast('위치 확인 시간이 초과되었어요. 잠시 후 다시 시도해 주세요.');
+    }else{
+      toast('현재 위치를 확인하지 못했어요. GPS·네트워크 상태를 확인해 주세요.');
+    }
+  },{enableHighAccuracy:false,timeout:8000,maximumAge:60000});
 }
 $('locateBtn').addEventListener('click',()=>locate(true));
 
