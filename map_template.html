@@ -80,8 +80,8 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(11,18,32,.7
 .pin{width:max-content;display:flex;align-items:center;gap:3px;justify-content:center;
   height:26px;min-width:26px;padding:0 7px;border-radius:999px;
   font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;
-  box-shadow:0 2px 8px rgba(15,23,42,.26);border:2px solid #fff;
-  transition:transform .18s var(--spring),background .15s,color .15s;transform-origin:50% 100%}
+  box-shadow:0 1px 3px rgba(15,23,42,.24);border:2px solid #fff;
+  transition:transform .12s ease-out;transform-origin:50% 100%}
 .pin .pname{display:none;font-weight:700;max-width:110px;overflow:hidden;text-overflow:ellipsis}
 .show-names .pin .pname,.pin.sel .pname{display:inline}
 .pin .cbadge{display:inline-flex;align-items:center;gap:2px}
@@ -92,27 +92,27 @@ html[data-theme="dark"] .leaflet-control-attribution{background:rgba(11,18,32,.7
 .pin.c-md{background:#2563EB;color:#fff;border-color:#fff}
 .pin.c-lo{background:#EFF6FF;color:#1D4ED8;border-color:#3B82F6}
 html[data-theme="dark"] .pin.c-lo{background:#172554;color:#93C5FD;border-color:#3B82F6}
-.pin.show{background:#0F766E;color:#fff;border-color:#fff;height:30px;min-width:30px;padding:0 7px;font-size:14px;box-shadow:0 2px 10px rgba(15,118,110,.38)}
+.pin.show{background:#0F766E;color:#fff;border-color:#fff;height:30px;min-width:30px;padding:0 7px;font-size:14px;box-shadow:0 1px 4px rgba(15,118,110,.32)}
 html[data-theme="dark"] .pin.show{background:#0F766E;color:#F8FAFC;border-color:#5EEAD4}
-.pin.win{background:#C62F1D;color:#fff;border-color:#FACC15;height:32px;min-width:32px;padding:0 7px;font-size:15px;box-shadow:0 3px 12px rgba(198,47,29,.42)}
+.pin.win{background:#C62F1D;color:#fff;border-color:#FACC15;height:32px;min-width:32px;padding:0 7px;font-size:15px;box-shadow:0 2px 5px rgba(198,47,29,.35)}
 html[data-theme="dark"] .pin.win{background:#C62F1D;color:#fff;border-color:#FACC15}
 .show-names .pin.win,.show-names .pin.show,.pin.win.sel,.pin.show.sel{padding:0 10px;font-size:13px}
-.zoom-far .pin{height:20px;min-width:20px;padding:0 5px;font-size:10px;border-width:1.5px;box-shadow:0 1px 4px rgba(15,23,42,.24)}
+.zoom-far .pin{height:20px;min-width:20px;padding:0 5px;font-size:10px;border-width:1.5px;box-shadow:0 1px 2px rgba(15,23,42,.2)}
 .zoom-far .pin.show{height:24px;min-width:24px;padding:0 4px;font-size:12px}
 .zoom-far .pin.win{height:26px;min-width:26px;padding:0 4px;font-size:14px}
 .pin:hover,.pin.hl{transform:scale(1.16);z-index:5}
 .pin.sel,.zoom-far .pin.sel{background:var(--ink);color:#fff;border-color:#fff;height:32px;min-width:32px;padding:0 11px;font-size:13px;border-width:2px;transform:scale(1.12)}
 html[data-theme="dark"] .pin.sel,html[data-theme="dark"] .zoom-far .pin.sel{background:#fff;color:#0F172A;border-color:#0F172A}
-.pin-wrap{position:relative;width:max-content}
+.pin-wrap{position:relative;width:max-content;contain:layout style}
 .pin-wrap.sel::after{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;border-radius:50%;
   border:2px solid var(--accent);transform:translate(-50%,-50%);animation:pulse 1.6s var(--ease) infinite;pointer-events:none}
 @keyframes pulse{0%{opacity:.75;scale:.55}100%{opacity:0;scale:1.5}}
 .me-dot-wrap{transform:translate(-50%,-50%);pointer-events:none}
 .me-dot{width:18px;height:18px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(15,23,42,.35)}
 .map-legend{position:fixed;top:14px;right:14px;z-index:850;display:flex;align-items:center;gap:10px;
-  background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);
+  background:rgba(255,255,255,.95);border:1px solid var(--line);
   border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:var(--body);box-shadow:var(--shadow-sm)}
-html[data-theme="dark"] .map-legend{background:rgba(17,27,44,.9)}
+html[data-theme="dark"] .map-legend{background:rgba(17,27,44,.94)}
 .lg-item{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .lg-pill{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;
   border-radius:999px;font-size:11px;font-weight:800;line-height:1;border:1.5px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.2)}
@@ -302,7 +302,9 @@ html[data-theme="dark"] .chip.on{background:#F1F5F9;border-color:#F1F5F9;color:#
 .list-head .hint{font-size:12px;color:var(--faint);font-weight:600}
 #listWrap{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(16px + env(safe-area-inset-bottom));scrollbar-width:thin}
 .place{display:flex;gap:12px;padding:14px 10px;border-radius:16px;cursor:pointer;position:relative;
-  transition:background .14s var(--ease);animation:rise .34s var(--ease) both}
+  contain:layout style;transition:background .14s var(--ease);animation:rise .34s var(--ease) both}
+.place:nth-child(n+12){content-visibility:auto;contain-intrinsic-size:auto none auto 96px}
+@supports not (content-visibility:auto){.place:nth-child(n+12){contain:layout style paint}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .place:hover{background:var(--bg)}
 .place.sel{background:var(--accent-soft)}
@@ -409,7 +411,7 @@ html[data-theme="dark"] .d-show-card.show{background:#0F241F;border-color:#14594
 .countbar{position:fixed;z-index:900;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   background:rgba(15,23,42,.92);color:#fff;border-radius:999px;padding:10px 18px;font-size:13px;font-weight:600;
   box-shadow:var(--shadow);white-space:nowrap;max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis;
-  backdrop-filter:blur(8px);transition:opacity .2s}
+  transition:opacity .2s}
 .countbar b{color:#93C5FD}
 .countbar .cap{color:#FDBA74}
 .toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom));left:50%;z-index:1300;
@@ -708,6 +710,55 @@ function pinHtml(p,sel){
     </div></div>`;
 }
 
+function yieldToMain(){
+  if('scheduler' in window&&'yield' in window.scheduler)return window.scheduler.yield();
+  return new Promise(r=>setTimeout(r,0));
+}
+
+function selectVisiblePins(prioritySortedInView,zoom,selUid){
+  if(!prioritySortedInView.length)return{pins:[],culled:false};
+  const maxDefault=320;
+  if(prioritySortedInView.length<=120||zoom>=14){
+    if(prioritySortedInView.length<=maxDefault)return{pins:prioritySortedInView,culled:false};
+    const out=prioritySortedInView.slice(0,maxDefault);
+    if(selUid!=null&&!out.some(p=>p.uid===selUid)){
+      const sp=prioritySortedInView.find(p=>p.uid===selUid);
+      if(sp)out[out.length-1]=sp;
+    }
+    return{pins:out,culled:true};
+  }
+  const zFloor=Math.floor(zoom);
+  let cellPx=14,maxPins=240;
+  if(zFloor<=8){cellPx=28;maxPins=110;}
+  else if(zFloor===9){cellPx=26;maxPins=130;}
+  else if(zFloor===10){cellPx=24;maxPins=150;}
+  else if(zFloor===11){cellPx=22;maxPins=170;}
+  else if(zFloor===12){cellPx=18;maxPins=200;}
+  const scale=256*Math.pow(2,zoom);
+  const rad=Math.PI/180,pi4=Math.PI*4;
+  const cellKey=p=>{
+    const x=((p.dlon+180)/360)*scale;
+    const s=Math.sin(p.dlat*rad);
+    const y=(0.5-Math.log((1+s)/(1-s))/pi4)*scale;
+    return Math.floor(x/cellPx)*1048576+Math.floor(y/cellPx);
+  };
+  const used=new Set();
+  const pins=[];
+  if(selUid!=null){
+    const sp=prioritySortedInView.find(p=>p.uid===selUid);
+    if(sp){pins.push(sp);used.add(cellKey(sp));}
+  }
+  for(const p of prioritySortedInView){
+    if(pins.length>=maxPins)break;
+    if(selUid!=null&&p.uid===selUid)continue;
+    const k=cellKey(p);
+    if(used.has(k))continue;
+    used.add(k);
+    pins.push(p);
+  }
+  return{pins,culled:prioritySortedInView.length>pins.length};
+}
+
 /* ---------- 지도 엔진 어댑터 (Leaflet / 네이버 지도 v3) ---------- */
 function createLeafletMapEngine(el,initialView){
   if(typeof L==='undefined'){
@@ -828,18 +879,53 @@ function createLeafletMapEngine(el,initialView){
   const markerByUid=new Map();
   const markerCache=new Map();
   let shownUids=new Set();
+  let renderToken=0,lastShowNames=null,lastZoomFar=null;
   let currentOnSelect=null,meMarker=null;
 
   function pinIcon(p,sel){
     return L.divIcon({className:'',iconSize:[0,0],iconAnchor:[0,0],html:pinHtml(p,sel)});
   }
-  function removeBatch(layer,arr){
-    if(!arr.length)return;
-    arr.forEach(m=>layer.removeLayer(m));
+  function applyZoomClasses(z){
+    const sn=z>=14,zf=z<11;
+    if(sn!==lastShowNames){lastShowNames=sn;$('map').classList.toggle('show-names',sn);}
+    if(zf!==lastZoomFar){lastZoomFar=zf;$('map').classList.toggle('zoom-far',zf);}
   }
-  function addBatch(layer,arr){
-    if(!arr.length)return;
-    arr.forEach(m=>layer.addLayer(m));
+  function getOrCreateMarker(p,isSel){
+    let m=markerCache.get(p.uid);
+    if(!m){
+      m=L.marker([p.dlat,p.dlon],{icon:pinIcon(p,isSel),title:p.name,
+        zIndexOffset:pinZIndex(p,isSel)});
+      m._sel=isSel;
+      m.on('click',()=>{if(currentOnSelect)currentOnSelect(p);});
+      markerCache.set(p.uid,m);
+    }else if(m._sel!==isSel){
+      m.setIcon(pinIcon(p,isSel));
+      m._sel=isSel;
+      m.setZIndexOffset(pinZIndex(p,isSel));
+    }
+    return m;
+  }
+  async function renderPins(shown,selUid){
+    const token=++renderToken;
+    const nextUids=new Set(shown.map(p=>p.uid));
+    const toRemove=[];
+    shownUids.forEach(u=>{if(!nextUids.has(u))toRemove.push(u);});
+    let deadline=performance.now()+10;
+    for(const u of toRemove){
+      if(token!==renderToken)return;
+      const m=markerCache.get(u);
+      if(m)plainLayer.removeLayer(m);
+      shownUids.delete(u);
+      markerByUid.delete(u);
+      if(performance.now()>=deadline){await yieldToMain();if(token!==renderToken)return;deadline=performance.now()+10;}
+    }
+    for(const p of shown){
+      if(token!==renderToken)return;
+      const m=getOrCreateMarker(p,selUid===p.uid);
+      if(!shownUids.has(p.uid)){plainLayer.addLayer(m);shownUids.add(p.uid);}
+      markerByUid.set(p.uid,m);
+      if(performance.now()>=deadline){await yieldToMain();if(token!==renderToken)return;deadline=performance.now()+10;}
+    }
   }
 
   return {
@@ -877,36 +963,17 @@ function createLeafletMapEngine(el,initialView){
       m._sel=isSelected;
       m.setZIndexOffset(pinZIndex(place,isSelected));
     },
+    ensurePinVisible(place,isSelected){
+      const m=getOrCreateMarker(place,isSelected);
+      if(!shownUids.has(place.uid)){plainLayer.addLayer(m);shownUids.add(place.uid);}
+      markerByUid.set(place.uid,m);
+    },
+    cancelPendingRender(){renderToken++;},
     syncMarkers(shown,selected,onSelect){
       currentOnSelect=onSelect;
       const selUid=selected?selected.uid:null;
-      const nextUids=new Set(shown.map(p=>p.uid));
-      const toRemove=[],toAdd=[];
-      shownUids.forEach(u=>{if(!nextUids.has(u))toRemove.push(markerCache.get(u));});
-      shown.forEach(p=>{
-        const isSel=selUid===p.uid;
-        let m=markerCache.get(p.uid);
-        if(!m){
-          m=L.marker([p.dlat,p.dlon],{icon:pinIcon(p,isSel),title:p.name,
-            zIndexOffset:pinZIndex(p,isSel)});
-          m._sel=isSel;
-          m.on('click',()=>{if(currentOnSelect)currentOnSelect(p);});
-          markerCache.set(p.uid,m);
-        }else if(m._sel!==isSel){
-          m.setIcon(pinIcon(p,isSel));
-          m._sel=isSel;
-          m.setZIndexOffset(pinZIndex(p,isSel));
-        }
-        if(!shownUids.has(p.uid))toAdd.push(m);
-      });
-      removeBatch(plainLayer,toRemove);
-      addBatch(plainLayer,toAdd);
-      shownUids=nextUids;
-      markerByUid.clear();
-      shown.forEach(p=>markerByUid.set(p.uid,markerCache.get(p.uid)));
-      const z=map.getZoom();
-      $('map').classList.toggle('show-names',z>=14);
-      $('map').classList.toggle('zoom-far',z<11);
+      applyZoomClasses(map.getZoom());
+      renderPins(shown,selUid);
     },
     highlightPlace(uid,on){
       const m=markerByUid.get(uid);
@@ -915,15 +982,15 @@ function createLeafletMapEngine(el,initialView){
       const pin=pinEl&&pinEl.querySelector('.pin');
       if(pin)pin.classList.toggle('hl',on);
     },
-    onViewportChange(cb){
+    onViewportChange(cb,onInteractStart){
+      map.on('movestart zoomstart',()=>{renderToken++;if(onInteractStart)onInteractStart();});
       map.on('moveend zoomend',()=>{
-        const z=map.getZoom();
-        $('map').classList.toggle('show-names',z>=14);
-        $('map').classList.toggle('zoom-far',z<11);
+        applyZoomClasses(map.getZoom());
         refreshLabels();cb();
       });
     },
     destroy(){
+      renderToken++;
       clearTimeout(tileFailTimer);
       map.remove();
       el.className='';
@@ -940,6 +1007,7 @@ function createNaverMapEngine(el,initialView){
     zoom:Math.round(initialView.zoom),
     minZoom:6,
     maxZoom:19,
+    tileSpare:2,
     zoomControl:!isMobile(),
     zoomControlOptions:{
       position:naver.maps.Position.RIGHT_BOTTOM,
@@ -951,38 +1019,53 @@ function createNaverMapEngine(el,initialView){
   });
   const pinCache=new Map();
   let activePinUids=new Set();
+  let renderToken=0,lastShowNames=null,lastZoomFar=null;
   let currentOnSelect=null;
   let meMarker=null;
   const mapListeners=[];
 
-  function renderPins(pins,selUid){
-    const nextUids=new Set(pins.map(p=>p.uid));
-    activePinUids.forEach(u=>{
-      if(!nextUids.has(u)){
-        const m=pinCache.get(u);
-        if(m)m.setMap(null);
-      }
-    });
-    for(const p of pins){
-      const isSel=selUid===p.uid;
-      let m=pinCache.get(p.uid);
-      if(!m){
-        m=new naver.maps.Marker({
-          position:new naver.maps.LatLng(p.dlat,p.dlon),
-          zIndex:pinZIndex(p,isSel),
-          icon:{content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)}
-        });
-        m._sel=isSel;
-        naver.maps.Event.addListener(m,'click',()=>{if(currentOnSelect)currentOnSelect(p);});
-        pinCache.set(p.uid,m);
-      }else if(m._sel!==isSel){
-        m.setIcon({content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)});
-        m.setZIndex(pinZIndex(p,isSel));
-        m._sel=isSel;
-      }
-      if(!activePinUids.has(p.uid))m.setMap(map);
+  function applyZoomClasses(z){
+    const sn=z>=14,zf=z<11;
+    if(sn!==lastShowNames){lastShowNames=sn;$('map').classList.toggle('show-names',sn);}
+    if(zf!==lastZoomFar){lastZoomFar=zf;$('map').classList.toggle('zoom-far',zf);}
+  }
+  function getOrCreateMarker(p,isSel){
+    let m=pinCache.get(p.uid);
+    if(!m){
+      m=new naver.maps.Marker({
+        position:new naver.maps.LatLng(p.dlat,p.dlon),
+        zIndex:pinZIndex(p,isSel),
+        icon:{content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)}
+      });
+      m._sel=isSel;
+      naver.maps.Event.addListener(m,'click',()=>{if(currentOnSelect)currentOnSelect(p);});
+      pinCache.set(p.uid,m);
+    }else if(m._sel!==isSel){
+      m.setIcon({content:pinHtml(p,isSel),anchor:new naver.maps.Point(0,0)});
+      m.setZIndex(pinZIndex(p,isSel));
+      m._sel=isSel;
     }
-    activePinUids=nextUids;
+    return m;
+  }
+  async function renderPins(pins,selUid){
+    const token=++renderToken;
+    const nextUids=new Set(pins.map(p=>p.uid));
+    const toRemove=[];
+    activePinUids.forEach(u=>{if(!nextUids.has(u))toRemove.push(u);});
+    let deadline=performance.now()+10;
+    for(const u of toRemove){
+      if(token!==renderToken)return;
+      const m=pinCache.get(u);
+      if(m)m.setMap(null);
+      activePinUids.delete(u);
+      if(performance.now()>=deadline){await yieldToMain();if(token!==renderToken)return;deadline=performance.now()+10;}
+    }
+    for(const p of pins){
+      if(token!==renderToken)return;
+      const m=getOrCreateMarker(p,selUid===p.uid);
+      if(!activePinUids.has(p.uid)){m.setMap(map);activePinUids.add(p.uid);}
+      if(performance.now()>=deadline){await yieldToMain();if(token!==renderToken)return;deadline=performance.now()+10;}
+    }
   }
 
   const api={
@@ -1065,12 +1148,15 @@ function createNaverMapEngine(el,initialView){
       m.setZIndex(pinZIndex(place,isSelected));
       m._sel=isSelected;
     },
+    ensurePinVisible(place,isSelected){
+      const m=getOrCreateMarker(place,isSelected);
+      if(!activePinUids.has(place.uid)){m.setMap(map);activePinUids.add(place.uid);}
+    },
+    cancelPendingRender(){renderToken++;},
     syncMarkers(shown,selected,onSelect){
       currentOnSelect=onSelect;
-      const zoom=map.getZoom();
       const selUid=selected?selected.uid:null;
-      $('map').classList.toggle('show-names',zoom>=14);
-      $('map').classList.toggle('zoom-far',zoom<11);
+      applyZoomClasses(map.getZoom());
       renderPins(shown,selUid);
     },
     highlightPlace(uid,on){
@@ -1084,15 +1170,14 @@ function createNaverMapEngine(el,initialView){
       const isSel=state.selected&&state.selected.uid===uid;
       m.setZIndex(on?9500:(p?pinZIndex(p,isSel):1));
     },
-    onViewportChange(cb){
+    onViewportChange(cb,onInteractStart){
       mapListeners.push(naver.maps.Event.addListener(map,'idle',cb));
-      mapListeners.push(naver.maps.Event.addListener(map,'zoom_changed',()=>{
-        const z=map.getZoom();
-        $('map').classList.toggle('show-names',z>=14);
-        $('map').classList.toggle('zoom-far',z<11);
-      }));
+      const cancel=()=>{renderToken++;if(onInteractStart)onInteractStart();};
+      mapListeners.push(naver.maps.Event.addListener(map,'zoom_changed',cancel));
+      mapListeners.push(naver.maps.Event.addListener(map,'dragstart',cancel));
     },
     destroy(){
+      renderToken++;
       if(typeof naver.maps.Event.removeListener==='function'){
         mapListeners.forEach(l=>naver.maps.Event.removeListener(l));
       }
@@ -1291,6 +1376,7 @@ function mergeDatasets(commentPayload,showPayload){
   });
   jitterDuplicates();
   rebuildUIStats();
+  filterCacheSig='';
   dataLoaded=true;
 }
 
@@ -1407,20 +1493,36 @@ function sorted(list){
   }
   return [...list].sort((a,b)=>b.authors-a.authors||roleRank(b)-roleRank(a)||(b.latestEp??-1)-(a.latestEp??-1));
 }
+let filterCacheSig='',cachedBase=[],cachedPinSorted=[];
+function getFilteredData(){
+  const sig=[state.source,state.sido,state.cat,state.min,state.menu,state.region,state.ep,
+    state.nearbyKm,state.userLoc?state.userLoc.join(','):'',PLACES.length].join('|');
+  if(sig===filterCacheSig)return{base:cachedBase,pinSorted:cachedPinSorted};
+  filterCacheSig=sig;
+  cachedBase=filtered();
+  const roleRank=p=>p.showRole==='winner'?2:p.showRole==='featured'?1:0;
+  cachedPinSorted=[...cachedBase].sort((a,b)=>
+    roleRank(b)-roleRank(a)||(b.mentions||0)-(a.mentions||0)||(b.authors||0)-(a.authors||0));
+  return{base:cachedBase,pinSorted:cachedPinSorted};
+}
 function refresh(){
   if(!mapApi||!dataLoaded)return;
-  const base=filtered();
+  const {base,pinSorted}=getFilteredData();
   const b=mapApi.getBoundsPad(0.04);
-  const inView=base.filter(p=>b.contains(p.dlat,p.dlon));
-  mapApi.syncMarkers(inView,state.selected,p=>selectPlace(p,{fly:false}));
+  const inView=pinSorted.filter(p=>b.contains(p.dlat,p.dlon));
+  const zoom=mapApi.getZoom();
+  const selUid=state.selected?state.selected.uid:null;
+  const {pins,culled}=selectVisiblePins(inView,zoom,selUid);
+  mapApi.syncMarkers(pins,state.selected,p=>selectPlace(p,{fly:false}));
   const listBase=(state.viewportOnly&&!modeActive())?inView:base;
   updateBanner();
   const list=sorted(listBase);
   renderList(list,base.length,inView.length);
   const srcLabel=state.source==='winner'?'1등집':state.source==='show'?'본편 출연':state.source==='comment'?'댓글 추천':'';
+  const zoomHint=(culled&&zoom<14)?' · <span class="cap">확대 시 모두 표시</span>':'';
   $('countbar').innerHTML=(srcLabel
-    ?`${srcLabel} · 지도 내 <b>${inView.length.toLocaleString()}</b> / <b>${base.length.toLocaleString()}</b>곳`
-    :`지도 내 <b>${inView.length.toLocaleString()}</b>곳 · 전체 <b>${PLACES.length.toLocaleString()}</b>곳`);
+    ?`${srcLabel} · 지도 내 <b>${inView.length.toLocaleString()}</b> / <b>${base.length.toLocaleString()}</b>곳${zoomHint}`
+    :`지도 내 <b>${inView.length.toLocaleString()}</b>곳 · 전체 <b>${PLACES.length.toLocaleString()}</b>곳${zoomHint}`);
 }
 let listSig='';
 function renderList(list,baseCount,inViewCount){
@@ -1569,7 +1671,11 @@ function highlightPin(p,on){
   if(mapApi&&p)mapApi.highlightPlace(p.uid,on);
 }
 let refreshTimer,refreshRaf=0;
-function scheduleRefresh(ms=70){
+function cancelScheduledRefresh(){
+  clearTimeout(refreshTimer);
+  cancelAnimationFrame(refreshRaf);
+}
+function scheduleRefresh(ms=95){
   clearTimeout(refreshTimer);
   refreshTimer=setTimeout(()=>{
     cancelAnimationFrame(refreshRaf);
@@ -1577,7 +1683,7 @@ function scheduleRefresh(ms=70){
   },ms);
 }
 function attachMapEvents(){
-  if(mapApi)mapApi.onViewportChange(()=>scheduleRefresh(60));
+  if(mapApi)mapApi.onViewportChange(()=>scheduleRefresh(95),cancelScheduledRefresh);
 }
 window.addEventListener('resize',()=>{if(mapApi){mapApi.invalidateSize();scheduleRefresh(140);}});
 window.addEventListener('load',()=>{if(mapApi){mapApi.invalidateSize();scheduleRefresh(30);}});
@@ -1586,14 +1692,16 @@ window.addEventListener('load',()=>{if(mapApi){mapApi.invalidateSize();scheduleR
 function selectPlace(p,{fly}){
   const prev=state.selected;
   state.selected=p;
-  [prev,p].forEach(x=>{
-    if(x&&mapApi)mapApi.updatePlaceIcon(x,x===p);
-  });
+  if(mapApi){
+    if(prev&&prev!==p)mapApi.updatePlaceIcon(prev,false);
+    if(typeof mapApi.ensurePinVisible==='function')mapApi.ensurePinVisible(p,true);
+    else mapApi.updatePlaceIcon(p,true);
+  }
   if(fly&&mapApi){
     mapApi.flyTo(p.dlat,p.dlon,Math.max(mapApi.getZoom(),15),.85);
   }
   openDetail(p);
-  scheduleRefresh(30);
+  if(!fly)scheduleRefresh(30);
   if(isMobile())setSheet('half');
   try{history.replaceState(null,'',p.hasComment?'#place='+p.commentRank:'#id='+p.uid);}catch(e){}
 }
