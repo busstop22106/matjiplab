@@ -2010,7 +2010,7 @@ function createNaverMapEngine(el,initialView){
 
 /* ---------- 상태 & 데이터 병합 ---------- */
 const ALL_SOURCES=['winner','show','comment'];
-const state={sources:new Set(ALL_SOURCES),sido:'',cat:'',min:0,sort:'authors',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
+const state={sources:new Set(ALL_SOURCES),sido:'',cat:'',min:0,sort:'authors',sortDir:'desc',viewportOnly:true,menu:'',region:'',ep:null,nearbyKm:0,
   selected:null,userLoc:null,listLimit:PAGE};
 let dataLoaded=false;
 
@@ -2320,8 +2320,18 @@ function sorted(list){
       distKm(state.userLoc,[a.lat,a.lon])-distKm(state.userLoc,[b.lat,b.lon]));
   }
   if(state.sort==='ep'){
+    if(state.sortDir==='asc'){
+      return [...list].sort((a,b)=>{
+        const ae=a.latestEp>=0?a.latestEp:99999;
+        const be=b.latestEp>=0?b.latestEp:99999;
+        return ae-be||roleRank(b)-roleRank(a)||b.authors-a.authors;
+      });
+    }
     return [...list].sort((a,b)=>
       (b.latestEp??-1)-(a.latestEp??-1)||roleRank(b)-roleRank(a)||b.authors-a.authors);
+  }
+  if(state.sortDir==='asc'){
+    return [...list].sort((a,b)=>a.authors-b.authors||roleRank(b)-roleRank(a)||(b.latestEp??-1)-(a.latestEp??-1));
   }
   return [...list].sort((a,b)=>b.authors-a.authors||roleRank(b)-roleRank(a)||(b.latestEp??-1)-(a.latestEp??-1));
 }
@@ -2361,7 +2371,7 @@ function refresh(){
 let listSig='';
 function renderList(list,baseCount,inViewCount){
   const el=$('list');
-  const sig=[sourceSig(),baseCount,inViewCount,state.listLimit,state.sort,state.viewportOnly,state.menu,state.cat,state.region,state.ep,state.nearbyKm,
+  const sig=[sourceSig(),baseCount,inViewCount,state.listLimit,state.sort,state.sortDir,state.viewportOnly,state.menu,state.cat,state.region,state.ep,state.nearbyKm,
     state.selected?state.selected.uid:0,
     list.slice(0,state.listLimit).map(p=>p.uid).join(',')].join('|');
   if(sig===listSig)return;listSig=sig;
@@ -2382,7 +2392,9 @@ function renderList(list,baseCount,inViewCount){
     :state.region
     ?'댓글 언급 많은 순'
     :(state.nearbyKm||(state.sort==='near'&&state.userLoc))
-    ?'가까운 순 · 추천순':state.sort==='ep'?'최신 회차 순':'추천자 많은 순';
+    ?'가까운 순 · 추천순'
+    :state.sort==='ep'?(state.sortDir==='asc'?'오래된 회차 순':'최신 회차 순')
+    :(state.sortDir==='asc'?'추천 적은 순':'추천자 많은 순');
   const epsHtml=regionEps.length
     ?`<div class="region-eps">
         <div class="region-eps-head">
@@ -2421,8 +2433,8 @@ function renderList(list,baseCount,inViewCount){
     const epStat=isReg?getEpStat(p,state.ep):null;
     const recAuthors=(isReg&&state.ep!==null&&epStat)?epStat.authors:(p.hasComment?p.authors:0);
     const rankBox=recAuthors>0
-      ?`<div class="rank has" aria-label="댓글 ${recAuthors}명 추천"><b>${recAuthors.toLocaleString()}</b><small>명 추천</small></div>`
-      :`<div class="rank" aria-label="댓글 추천 없음"><b>0</b><small>명 추천</small></div>`;
+      ?`<div class="rank has" aria-label="댓글 ${recAuthors}명 추천"><b>${recAuthors.toLocaleString()}</b><small>추천</small></div>`
+      :`<div class="rank" aria-label="댓글 추천 없음"><b>0</b><small>추천</small></div>`;
     let roleCls='ep';
     let roleEmoji='💬';
     let epNum=null;
@@ -2627,11 +2639,11 @@ $('sourceBar').addEventListener('click',e=>{
   syncSourceBarUI();
   state.listLimit=PAGE;listSig='';
   if(state.sources.size>0&&!state.sources.has('comment')&&state.sort==='authors'){
-    state.sort='ep';
-    $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='ep'));
+    state.sort='ep';state.sortDir='desc';
+    syncSortButtons();
   }else if(state.sources.has('comment')&&state.sort==='ep'){
-    state.sort='authors';
-    $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
+    state.sort='authors';state.sortDir='desc';
+    syncSortButtons();
   }
   refresh();
 });
@@ -2692,10 +2704,26 @@ function segGroup(id,attr,apply){
   });
 }
 segGroup('minSeg','min',v=>{state.min=+v;});
+function syncSortButtons(){
+  $('sortSeg').querySelectorAll('button').forEach(b=>{
+    const s=b.dataset.sort;
+    const on=s===state.sort;
+    b.classList.toggle('on',on);
+    if(s==='authors')b.textContent=on?(state.sortDir==='asc'?'추천순 ↑':'추천순 ↓'):'추천순';
+    else if(s==='ep')b.textContent=on?(state.sortDir==='asc'?'회차순 ↑':'회차순 ↓'):'회차순';
+  });
+}
 segGroup('sortSeg','sort',v=>{
-  state.sort=v;
-  if(v==='near'&&!state.userLoc)locate(false);
+  if(v==='authors'||v==='ep'){
+    if(state.sort===v)state.sortDir=state.sortDir==='desc'?'asc':'desc';
+    else{state.sort=v;state.sortDir='desc';}
+  }else{
+    state.sort=v;state.sortDir='desc';
+    if(v==='near'&&!state.userLoc)locate(false);
+  }
+  syncSortButtons();
 });
+syncSortButtons();
 $('vpToggle').addEventListener('click',()=>{
   state.viewportOnly=!state.viewportOnly;
   $('vpToggle').classList.toggle('on',state.viewportOnly);
@@ -2811,12 +2839,12 @@ document.querySelectorAll('#nearSeg button').forEach(b=>
     refresh();
   }));
 function resetFilters(){
-  state.sources=new Set(ALL_SOURCES);state.sido='';state.cat='';state.min=0;state.sort='authors';
+  state.sources=new Set(ALL_SOURCES);state.sido='';state.cat='';state.min=0;state.sort='authors';state.sortDir='desc';
   state.viewportOnly=true;state.listLimit=PAGE;
   state.menu='';state.region='';state.ep=null;state.nearbyKm=0;listSig='';
   closeChipRows();
   syncSourceBarUI();
-  $('sortSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.sort==='authors'));
+  syncSortButtons();
   document.querySelectorAll('#minSeg button').forEach(b=>b.classList.toggle('on',b.dataset.min==='0'));
   $('vpToggle').classList.add('on');
   if(mapApi)mapApi.flyTo(KOREA.center[0],KOREA.center[1],isMobile()?6.5:KOREA.zoom,.8);
@@ -3131,7 +3159,7 @@ function openInfoModal(){
           <span class="lg-pill comment" aria-hidden="true">💬</span>
           <div class="info-tier-txt">
             <b>댓글 추천</b>
-            <span>댓글 ${META.minAuthors}명+ 추천 · 상가정보 실존 확인 ${META.total.toLocaleString()}곳</span>
+            <span>댓글 ${META.minAuthors}명 이상 추천</span>
           </div>
         </div>
       </div>
