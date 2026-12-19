@@ -321,13 +321,11 @@ html[data-theme="dark"] .chip.on{background:#F1F5F9;border-color:#F1F5F9;color:#
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .place:hover{border-color:var(--line-strong);box-shadow:0 4px 12px rgba(15,23,42,.07);transform:translateY(-1px)}
 .place.sel{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.rank{flex:none;width:38px;height:38px;border-radius:11px;background:var(--bg);border:1px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:var(--fs-sm);font-weight:800;color:var(--body)}
-.rank.ep{flex-direction:column;gap:0;line-height:1.02;background:var(--accent-soft);border-color:rgba(37,99,235,.2);color:var(--accent-deep)}
-.rank.ep small{font-size:9.5px;font-weight:800;opacity:.75;letter-spacing:.02em}
-.rank.ep b{font-size:12.5px;font-weight:800}
-.rank.win{background:#FEF2F2;border-color:#FECACA;color:#C62F1D;font-size:var(--fs-base)}
-.rank.show{background:#ECFDF5;border-color:#A7F3D0;color:#14594A;font-size:var(--fs-base)}
+.rank{flex:none;min-width:44px;height:42px;padding:0 5px;border-radius:12px;background:var(--bg);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.05;color:var(--muted)}
+.rank.has{background:var(--accent-soft);border-color:rgba(37,99,235,.22);color:var(--accent-deep)}
+.rank b{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.rank small{font-size:9.5px;font-weight:700;opacity:.8}
 html[data-theme="dark"] .rank.win{background:#451211;border-color:#7F1D1D;color:#FCA5A5}
 html[data-theme="dark"] .rank.show{background:#0D2E26;border-color:#14594A;color:#6EE7B7}
 .place-main{flex:1;min-width:0}
@@ -344,9 +342,12 @@ html[data-theme="dark"] .sbadge.show{background:#0D2E26;color:#6EE7B7;border-col
 .mchip{font-size:var(--fs-xs);font-weight:600;color:var(--body);background:var(--bg);border:1px solid var(--line);
   border-radius:999px;padding:2px 8px}
 .place-side{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
-.authors{display:inline-flex;align-items:baseline;gap:2px;font-size:var(--fs-lg);font-weight:800;color:var(--accent-deep);
-  background:var(--accent-soft);padding:4px 9px;border-radius:10px;line-height:1.2}
-.authors.tag{font-size:var(--fs-base);background:var(--bg);border:1px solid var(--line)}
+.authors{display:inline-flex;align-items:center;gap:4px;font-size:var(--fs-sm);font-weight:800;color:var(--accent-deep);
+  background:var(--accent-soft);padding:5px 10px;border-radius:999px;line-height:1.2;white-space:nowrap}
+.authors.win{background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C}
+.authors.show{background:#ECFDF5;border:1px solid #A7F3D0;color:#0F5132}
+html[data-theme="dark"] .authors.win{background:#451211;border-color:#7F1D1D;color:#FCA5A5}
+html[data-theme="dark"] .authors.show{background:#0D2E26;border-color:#14594A;color:#6EE7B7}
 .authors small{font-size:var(--fs-xs);color:var(--muted);font-weight:700}
 .dist{font-size:var(--fs-xs);color:var(--faint);font-weight:600;margin-top:3px}
 .more-btn{width:100%;height:46px;margin-top:8px;border:1px solid var(--line);border-radius:14px;
@@ -1678,49 +1679,41 @@ function renderList(list,baseCount,inViewCount){
     const d=state.userLoc?distKm(state.userLoc,[p.lat,p.lon]):null;
     const isReg=!!state.region;
     const epStat=isReg?getEpStat(p,state.ep):null;
-    const epNum=(isReg&&state.ep!==null)?state.ep:(p.primaryEp??(p.byEpisode&&p.byEpisode.length?p.byEpisode[0].ep:null)??(p.latestEp>=0?p.latestEp:null));
-    const rankBox=p.showRole==='winner'
-      ?`<div class="rank win">🏆</div>`
-      :p.showRole==='show'
-      ?`<div class="rank show">🎬</div>`
-      :epNum!==null
-      ?`<div class="rank ep" aria-label="EP.${epNum}"><small>EP</small><b>${epNum}</b></div>`
-      :`<div class="rank ep">💬</div>`;
-    const badges=p.showEps.length
-      ?`<div class="place-badges">${p.showEps.slice(0,2).map(ep=>ep.role==='winner'
-          ?`<span class="sbadge win">🏆 ${esc(ep.epLabel)} 1등</span>`
-          :`<span class="sbadge show">🎬 ${esc(ep.epLabel)} 출연</span>`).join('')}</div>`:'';
-    let sideMain;
+    const recAuthors=(isReg&&state.ep!==null&&epStat)?epStat.authors:(p.hasComment?p.authors:0);
+    const rankBox=recAuthors>0
+      ?`<div class="rank has" aria-label="댓글 ${recAuthors}명 추천"><b>${recAuthors.toLocaleString()}</b><small>명 추천</small></div>`
+      :`<div class="rank" aria-label="댓글 추천 없음"><b>0</b><small>명 추천</small></div>`;
+    let roleCls='ep';
+    let roleEmoji='💬';
+    let epNum=null;
     if(isReg&&state.ep!==null){
-      if(epStat){
-        sideMain=`<div class="authors">${epStat.mentions}<small> 회 언급</small></div><div class="dist">${epStat.authors}명 추천</div>`;
-      }else{
-        const sRole=epRoleRank(p,state.ep);
-        sideMain=sRole===2
-          ?`<div class="authors tag" style="color:#C62F1D">1등집</div>`
-          :`<div class="authors tag" style="color:#14594A">본편 출연</div>`;
-      }
-    }else if(isReg&&p.hasComment){
-      sideMain=`<div class="authors">${p.mentions}<small> 회 언급</small></div><div class="dist">${p.authors}명 추천</div>`;
-    }else if(p.hasComment){
-      sideMain=`<div class="authors">${p.authors}<small> 명 추천</small></div>`;
+      epNum=state.ep;
+      const sRole=epRoleRank(p,state.ep);
+      if(sRole===2){roleCls='win';roleEmoji='🏆';}
+      else if(sRole===1){roleCls='show';roleEmoji='🎬';}
     }else if(p.showRole==='winner'){
-      sideMain=`<div class="authors tag" style="color:#C62F1D">1등집</div>`;
+      roleCls='win';roleEmoji='🏆';
+      const wEp=(p.showEps||[]).find(e=>e.role==='winner');
+      epNum=wEp?wEp.ep:(p.latestEp>=0?p.latestEp:null);
+    }else if(p.showRole==='featured'){
+      roleCls='show';roleEmoji='🎬';
+      epNum=(p.showEps&&p.showEps.length)?p.showEps[0].ep:(p.latestEp>=0?p.latestEp:null);
     }else{
-      sideMain=`<div class="authors tag" style="color:#14594A">본편 출연</div>`;
+      epNum=p.primaryEp??(p.byEpisode&&p.byEpisode.length?p.byEpisode[0].ep:null);
     }
+    const epText=epNum!==null?`EP.${epNum}`:'댓글';
+    const sideMain=`<div class="authors ${roleCls}">${esc(epText)} ${roleEmoji}</div>`;
     return `<article class="place${state.selected&&state.selected.uid===p.uid?' sel':''}"
       role="listitem" tabindex="0" data-uid="${p.uid}" style="animation-delay:${Math.min(i,10)*28}ms">
       ${rankBox}
       <div class="place-main">
         <div class="place-name"><span class="nm">${esc(p.name)}</span></div>
         <div class="place-meta">${esc(p.sido)} ${esc(p.sigungu)}${p.category?' · '+esc(p.category):''}</div>
-        ${badges}
         ${p.menus.length?`<div class="place-menus">${p.menus.slice(0,3).map(m=>`<span class="mchip">${esc(m)}</span>`).join('')}</div>`:''}
       </div>
       <div class="place-side">
         ${sideMain}
-        ${!(isReg&&p.hasComment)&&d!==null?`<div class="dist">${d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km'}</div>`:''}
+        ${d!==null?`<div class="dist">${d<1?Math.round(d*1000)+'m':d.toFixed(1)+'km'}</div>`:''}
       </div>
     </article>`;
   }).join('')+(list.length>page.length
