@@ -92,7 +92,7 @@ export default async function handler(req, res) {
           padding: 12,
           backgroundColor: '#0e4a3d',
         },
-        [logoCell('댓'), logoCell('간'), logoCell('집')],
+        [logoCell('또'), logoCell('간'), logoCell('집')],
       ),
       // 부제
       el(
@@ -106,7 +106,7 @@ export default async function handler(req, res) {
           letterSpacing: -1,
           lineHeight: 1.2,
         },
-        '또간집 댓글 맛집 지도',
+        '또간집 본편·댓글 맛집 지도',
       ),
       el(
         'div',
