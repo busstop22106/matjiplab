@@ -4,7 +4,7 @@
     "domesticRegular": 110,
     "overseas": 5,
     "withCommentsCollected": 116,
-    "totalCollectedComments": 121650,
+    "totalCollectedComments": 121943,
     "results": {
       "prologue": 1,
       "winner": 93,
@@ -7655,9 +7655,9 @@
         }
       ],
       "commentCountTotal": 114,
-      "collectedComments": 88,
-      "commentPlacesCount": 4,
-      "commentMentionsTotal": 6
+      "collectedComments": 381,
+      "commentPlacesCount": 7,
+      "commentMentionsTotal": 13
     }
   ]
 }
