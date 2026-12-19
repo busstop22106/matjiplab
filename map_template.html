@@ -1420,7 +1420,8 @@ function mergeDatasets(commentPayload,showPayload){
         if(ck.length<3)continue;
         if(ck.includes(nk)||nk.includes(ck)){
           const d=distKm([sp.lat,sp.lon],[cand.lat,cand.lon]);
-          if(d<0.08&&d<bestDist){bestDist=d;target=cand;}
+          const maxR=(ck.length>=4&&nk.length>=4)?0.5:0.08;
+          if(d<maxR&&d<bestDist){bestDist=d;target=cand;}
         }
       }
     }
@@ -1441,18 +1442,19 @@ function mergeDatasets(commentPayload,showPayload){
         if(m&&!target.menus.includes(m)&&target.menus.length<6)target.menus.push(m);
       }
     }else{
+      const spAuthors=sp.authors||0;
       const obj={
         name:sp.name,
         aliases:(sp.matchedName&&normAlnum(sp.matchedName)!==nk)?[sp.matchedName]:[],
-        authors:0,mentions:0,negative:0,
+        authors:spAuthors,mentions:sp.mentions||0,negative:0,
         menus:epInfo.menus.slice(0,4),
-        quotes:[],
+        quotes:Array.isArray(sp.quotes)?sp.quotes:[],
         category:sp.category||'',
         sido:sp.sido||'',sigungu:sp.sigungu||'',dong:sp.dong||'',address:sp.address||'',
         ttRegion:sp.ttRegion||'',ttGroup:sp.ttGroup||'',
-        byEpisode:[],primaryEp:null,
+        byEpisode:Array.isArray(sp.byEpisode)?sp.byEpisode:[],primaryEp:sp.primaryEp??null,
         lat:sp.lat,lon:sp.lon,
-        rank:null,commentRank:null,hasComment:false,
+        rank:null,commentRank:null,hasComment:spAuthors>0,
         showRole:sp.role,showEps:[epInfo],latestEp:sp.ep
       };
       list.push(obj);
