@@ -1,5 +1,7 @@
-// Vercel Serverless Function: 일 / 월 / 누적 방문자 수 카운터
-// Upstash Redis (Vercel Marketplace) 또는 Vercel KV REST API 사용 (추가 npm 의존성 없음)
+// Vercel Serverless Function: 일 / 월 / 누적 방문자 수 카운터 (Supabase RPC)
+
+const DEFAULT_SUPABASE_URL = 'https://kdfmwelktntsxvfmricu.supabase.co';
+const DEFAULT_SUPABASE_KEY = 'sb_publishable_c7VsOGgl_suB0VF9lswSZg_ABXharZk';
 
 function getKstParts() {
   const kst = new Date(Date.now() + 9 * 60 * 60 * 1000);
@@ -9,89 +11,62 @@ function getKstParts() {
   return { day: `${yyyy}-${mm}-${dd}`, month: `${yyyy}-${mm}` };
 }
 
-function getRedisConfig() {
-  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return { url: url.replace(/\/$/, ''), token };
-}
-
-async function redisPipeline(cfg, commands) {
-  const res = await fetch(`${cfg.url}/pipeline`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${cfg.token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(commands),
-  });
-  if (!res.ok) {
-    throw new Error(`Redis pipeline failed: ${res.status}`);
-  }
-  const data = await res.json();
-  return Array.isArray(data) ? data.map((item) => item?.result ?? 0) : [];
-}
-
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store, max-age=0');
 
-  const cfg = getRedisConfig();
-  if (!cfg) {
+  const supabaseUrl = (process.env.SUPABASE_URL || DEFAULT_SUPABASE_URL).replace(/\/$/, '');
+  const supabaseKey = process.env.SUPABASE_ANON_KEY || DEFAULT_SUPABASE_KEY;
+  if (!supabaseUrl || !supabaseKey) {
     return res.status(200).json({ configured: false, day: null, month: null, total: null });
   }
 
   const { day: kstDay, month: kstMonth } = getKstParts();
-  const dayKey = `matjiplab:visits:day:${kstDay}`;
-  const monthKey = `matjiplab:visits:month:${kstMonth}`;
-  const totalKey = 'matjiplab:visits:total';
+  let incDay = false;
+  let incMonth = false;
+  let incTotal = false;
+
+  if (req.method === 'POST') {
+    let body = req.body;
+    if (typeof body === 'string') {
+      try {
+        body = JSON.parse(body);
+      } catch {
+        body = {};
+      }
+    }
+    body = body && typeof body === 'object' ? body : {};
+    incDay = body.day !== false;
+    incMonth = body.month !== false;
+    incTotal = body.total !== false;
+  }
 
   try {
-    if (req.method === 'POST') {
-      let body = req.body;
-      if (typeof body === 'string') {
-        try {
-          body = JSON.parse(body);
-        } catch {
-          body = {};
-        }
-      }
-      body = body && typeof body === 'object' ? body : {};
-
-      const incDay = body.day !== false;
-      const incMonth = body.month !== false;
-      const incTotal = body.total !== false;
-
-      const cmds = [
-        [incDay ? 'INCR' : 'GET', dayKey],
-        [incMonth ? 'INCR' : 'GET', monthKey],
-        [incTotal ? 'INCR' : 'GET', totalKey],
-      ];
-      if (incDay) cmds.push(['EXPIRE', dayKey, 60 * 60 * 24 * 45]);
-      if (incMonth) cmds.push(['EXPIRE', monthKey, 60 * 60 * 24 * 400]);
-
-      const [d, m, t] = await redisPipeline(cfg, cmds);
-      return res.status(200).json({
-        configured: true,
-        kstDay,
-        kstMonth,
-        day: Number(d) || 0,
-        month: Number(m) || 0,
-        total: Number(t) || 0,
-      });
+    const rpcRes = await fetch(`${supabaseUrl}/rest/v1/rpc/handle_visit`, {
+      method: 'POST',
+      headers: {
+        apikey: supabaseKey,
+        Authorization: `Bearer ${supabaseKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        p_day: kstDay,
+        p_month: kstMonth,
+        p_inc_day: incDay,
+        p_inc_month: incMonth,
+        p_inc_total: incTotal,
+      }),
+    });
+    if (!rpcRes.ok) {
+      return res.status(200).json({ configured: false, day: null, month: null, total: null });
     }
-
-    const [d, m, t] = await redisPipeline(cfg, [
-      ['GET', dayKey],
-      ['GET', monthKey],
-      ['GET', totalKey],
-    ]);
+    const data = await rpcRes.json();
     return res.status(200).json({
       configured: true,
       kstDay,
       kstMonth,
-      day: Number(d) || 0,
-      month: Number(m) || 0,
-      total: Number(t) || 0,
+      day: Number(data?.day) || 0,
+      month: Number(data?.month) || 0,
+      total: Number(data?.total) || 0,
     });
   } catch (err) {
     return res.status(200).json({ configured: false, day: null, month: null, total: null });
